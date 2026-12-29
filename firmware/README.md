@@ -62,35 +62,64 @@ The result is `build/candle/zephyr/zephyr.hex`. It uses 60% of the flash and 98%
 
 ## Flash
 
-### The programmer
+### The programmer: a Raspberry Pi Pico, about €2 to €4
 
-- It must speak SWD and **follow the voltage of the board**. The chip runs at 2.6 to 2.9 V and its pins may get at most 0.3 V more than that (data sheet, table 4.1). A programmer with fixed 3.3 V signals goes over that limit.
-- A J-Link with a VTref input is the safe choice. `probe-rs` also knows this exact chip and works with cheaper CMSIS-DAP programmers, but check their signal voltage first.
-- The board needs its battery while programming. **Never feed the VDD pad.** It only tells the programmer the voltage.
+A Pico or a clone with the RP2040 chip becomes a programmer with free firmware from Raspberry Pi. AliExpress had clones for $1 to $4 on 29 December 2026. You also need two resistors of 1 kΩ and two of 3.3 kΩ.
 
-### The pads
+Make the programmer once:
 
-Seen from below, with the row at the bottom, left to right:
+1. Download `debugprobe_on_pico.uf2` from the [Raspberry Pi releases](https://github.com/raspberrypi/debugprobe/releases/latest). For a Pico 2 take `debugprobe_on_pico2.uf2`.
+2. Hold BOOTSEL on the Pico while plugging it into USB. It shows up as a USB drive.
+3. Copy the file to that drive. The Pico restarts as a programmer.
+4. On Linux, allow your user to use it, once:
 
-| RST | CLK | GND | DIO | VDD |
-|---|---|---|---|---|
-| reset | SWCLK | ground | SWDIO | to VTref only |
+```bash
+echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2e8a", ATTR{idProduct}=="000c", MODE="0660", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/69-tealight.rules && sudo udevadm control --reload && sudo udevadm trigger
+```
 
-**Connect RST as well.** Once the firmware runs, the chip sleeps nearly always and the programming connection is off in sleep. The programmer then only gets in while it holds the chip in reset.
+### The wires
+
+The pads on the bottom of the board, with the row at the bottom, left to right: RST, CLK, GND, DIO, VDD. They are 2.54 mm apart, so a strip of spring pins or a 5-pin test clip with that spacing fits.
+
+```
+Pico GP2 ---[1 kΩ]---+--- CLK
+                     +---[3.3 kΩ]--- GND
+Pico GP3 ---[1 kΩ]---+--- DIO
+                     +---[3.3 kΩ]--- GND
+Pico GP1 ---------------- RST
+Pico GND ---------------- GND
+                          VDD: leave open
+```
+
+- **Don't leave out the resistors.** The Pico gives 3.3 V. The chip runs at 2.6 V until the firmware raises it, and its pins may get at most 0.3 V more than that (data sheet, table 4.1). The resistors make it about 2.5 V, which the chip still reads as high.
+- RST may get up to 3.8 V, so it needs no resistors. The Pico only pulls it low.
+- **The board runs on its battery.** Connect that first, then the programmer. Never feed the VDD pad.
+- Some guides for this chip use GP4 for reset. That is wrong for this Pico firmware: its source code says GP1.
 
 ### The command
 
-With [probe-rs](https://probe.rs/docs/getting-started/installation/):
-
 ```bash
-probe-rs download --chip EFR32BG22C112F352 --connect-under-reset --binary-format hex build/candle/zephyr/zephyr.hex
+./flash.sh
 ```
 
+It writes, reads back and starts the firmware. If it can't connect, try slower:
+
 ```bash
-probe-rs reset --chip EFR32BG22C112F352 --connect-under-reset
+SPEED=100 ./flash.sh
 ```
 
-With a J-Link, choose the device `EFR32BG22C112F352GM32` in J-Flash Lite and open the same hex file. None of this has been tried on a board yet.
+RST is a spare way in. The candle can be programmed while it sleeps, because the firmware keeps the programming connection on. That costs about 0.5 µA according to the chip manual.
+
+### Other programmers
+
+| Programmer | For this chip |
+|---|---|
+| DAPLink or other CMSIS-DAP stick | Should work with the same `flash.sh`. Use the same resistors if its signals are 3.3 V |
+| ESP32-S3 with CMSIS-DAP firmware | [One person did it](https://github.com/OpenDisplay/Firmware_Unified/issues/561) with this chip family, at 10 kHz and without RST. An ESP32-C3 can only do it over Wi-Fi |
+| ST-Link V2 clone | No report found for this chip. Made for STM32, and RST on most clones is not a usable reset. Take a Pico |
+| J-Link | Should work too, but expensive and not needed |
+
+**Not tried on our board yet.** Others have written this chip family [with a Pico 2 and OpenOCD](https://github.com/OpenEPaperLink/Tag_FW_EFR32xG22/issues/22), and `probe-rs` was [tested on an EFR32BG22C224](https://github.com/probe-rs/probe-rs/pull/1556). If `probe-rs` fails, OpenOCD is the second choice. It must be a version from after February 2026.
 
 ## First power-up
 
@@ -114,7 +143,7 @@ Do this with one board, before the others are assembled.
 6. **Look for the candle** with a Bluetooth app that shows characteristics, such as nRF Connect. Read the status and compare battery and supply voltage with a multimeter.
 7. **Read the LED current** in the status at full brightness. Under 5.6 mA at 2.9 V supply, this LED needs more voltage than the board can give and the flame is dimmer than planned. Under 1 mA it reports an LED fault.
 8. **Put 5 V on the dock contacts:** the flame goes out and the status says docked.
-9. **Measure the sleep current** after 40 seconds without a connection, flame off, programmer disconnected. Expect an average of tens of µA at most. Milliamps mean that it doesn't sleep.
+9. **Measure the sleep current** after 40 seconds without a connection, flame off. Disconnect the programmer and reconnect the battery first: a programmer can leave the chip in a mode that uses much more. Expect an average of tens of µA at most. Milliamps mean that it doesn't sleep.
 10. **Tune the crystal** if connections drop or fail: `ctune` in `boards/tealight/candle/tealight_candle.dts`. It has the value of the Silicon Labs kit now. The radio needs the frequency within 50 ppm, and measuring that takes a spectrum analyser or frequency counter.
 
 ## Tests

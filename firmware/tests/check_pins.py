@@ -62,9 +62,9 @@ def fake(cpu, address, size, what):
 
 
 FAKED = ('k_sem', 'z_impl_k_', 'k_mutex', 'z_impl_device_is_ready', 'pm_policy', 'sl_power_manager',
-         'k_timer', 'k_busy')
+         'sli_power_manager', 'sl_sleeptimer', 'sli_sleeptimer', 'k_timer', 'k_busy')
 for n, a in functions.items():
-    if n.startswith(FAKED):
+    if n.startswith(FAKED) and n != 'sl_power_manager_init':
         cpu.hook_add(UC_HOOK_CODE, fake, n, a, a + 1)
 
 
@@ -145,6 +145,10 @@ check((route & 3, route >> 16) == ('ABCD'.index(board['PWM'][0]), board['PWM'][1
       f"the LED timer is routed to {where('PWM')}")
 check(get(LETIMER + 36) == 127 and get(LETIMER + 28) == 0 and get(LETIMER + 8) & 0x4C == 0x0C,
       'LED timer: 128 counts, starts dark, normal polarity')
+
+# A programmer must be able to connect while the candle sleeps, also without the RST wire.
+call('sl_power_manager_init')
+check(get(base(0x50004000)[0] + 0x74) & 1, 'the programming connection stays on in sleep')
 
 port, pin = board['DOCK']
 slots = [i for i in range(4 * (pin // 4), 4 * (pin // 4) + 4)

@@ -28,12 +28,13 @@ Current work is v3.0. `archive/` is finished: leave it unchanged unless asked.
 - `route.py` and `finish.py` make a new routing. `finish.py <file>` overwrites `rt.json`.
 
 ## Firmware (`firmware/`)
-- `setup.sh` installs the tools in `~/.local/share/tealight-tools`, `build.sh` builds, `tests/run.sh` runs all tests. Run the tests after every change, also after a change in `design.py`.
+- `setup.sh` installs the tools in `~/.local/share/tealight-tools`, `build.sh` builds, `flash.sh` writes it to the board, `tests/run.sh` runs all tests. Run the tests after every change, also after a change in `design.py`.
 - All decisions are made on the system work queue (`src/main.c`). There is no room for another stack: 98% of the memory is used.
 - The radio library takes 6.6 KB with malloc while it runs. `tests/check_radio_memory.py` guards that.
 - `bt_le_adv_stop()` leads to the `recycled` callback. Never start advertising from there without a real disconnect: it once looped forever and the chip never slept.
 - Only pins on ports A and B work with timers and interrupts in deep sleep. Ports C and D just keep their state.
-- Programming needs the RST pad too: in deep sleep the SWD connection is off.
+- Programmer: a Raspberry Pi Pico (about €2 to €4) with resistors in CLK and DIO, and `flash.sh`. Not a J-Link, that is too expensive. Its 3.3 V is too high for the 2.6 V chip without the resistors.
+- The Silicon Labs start-up code keeps SWD on in deep sleep (EM2DBGEN, 0.5 µA). Keep it: `tests/check_pins.py` checks it. RST is then only a spare way in.
 - Data sheets: use the one of the EFR32BG22**C112**, not the family sheet. The Silicon Labs site refuses automatic downloads, so ask the owner.
 
 ## Housing scripts (`housing/tools/`)

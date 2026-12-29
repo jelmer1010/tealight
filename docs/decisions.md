@@ -28,6 +28,7 @@ Parts cost is €5.51 per candle, of which €0.80 for the board is an estimate.
 | First test | On the v3.0 board itself, no Explorer Kit | Owner's choice. Flash codes and a status message help to find faults |
 | Leaving the dock | Always lights the flame | Lifting is the only switch the candle has. v2.5 kept on or off |
 | Security | No pairing | A candle on a table. Anyone in range can control it |
+| Programmer | Raspberry Pi Pico with four resistors, €2 to €4 | A J-Link costs far more. The board needs no change |
 | Updates | Only through the programming pads | Updates over Bluetooth need room for a second copy |
 | LED brightness | Measured, then corrected with supply voltage and on-time | LEDs differ, and a lower supply saves battery |
 | Timing in sleep | The chip's own oscillator, corrected with the 38.4 MHz crystal | No extra crystal. 500 ppm is within what Bluetooth allows |
