@@ -15,7 +15,21 @@ config CANDLE_FAST_SECONDS
 	int "Seconds of fast advertising after a start or a lost connection"
 	default 30
 	help
-	  Easy to find first, then once per second to save the battery.
+	  Easy to find first, then less often to save the battery.
+
+config CANDLE_BROADCAST_MS
+	int "Milliseconds between broadcasts after that"
+	range 100 5000
+	default 500
+	help
+	  A command waits for the next broadcast. 1000 saves about 9 uA, which is
+	  2 % of the runtime, and makes the candle react twice as slowly.
+
+config CANDLE_IDLE_SECONDS
+	int "Seconds before a silent connection is ended"
+	default 120
+	help
+	  There is one connection. A forgotten phone would block Home Assistant.
 
 # Start values for the emulator, see tests/run.sh
 config SIM_START_DOCKED

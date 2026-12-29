@@ -19,7 +19,8 @@ BASE = '7ea11e%02x-5c3b-4f6a-9d0e-3b1c5a9f2d4e'
 SERVICE, FLAME, COMMAND, STATUS = (UUID(BASE % i) for i in range(4))
 CHECK = 5.5  # CONFIG_CANDLE_CHECK_SECONDS in the emulator, which runs at 0.8 x real time
 SAVE = 6.5  # CONFIG_CANDLE_SAVE_SECONDS, likewise
-DOCKED, LOW, LED_FAULT, STORED = 1, 2, 4, 8
+IDLE = 27.5  # CONFIG_CANDLE_IDLE_SECONDS, likewise
+DOCKED, LOW, LED_FAULT, STORED, ON = 1, 2, 4, 8, 16
 
 
 class Candle:
@@ -88,6 +89,15 @@ class Candle:
         await self.phone.stop_scanning()
         return self.count
 
+    async def heard(self, seconds=1.5):
+        """The state from the broadcast, as Home Assistant reads it."""
+        await self.scan(seconds)
+        for uuid, data in self.seen.data.get_all(AdvertisingData.SERVICE_DATA_128_BIT_UUID):
+            if uuid == SERVICE:
+                return dict(zip(('version', 'flags', 'brightness', 'flicker', 'percent', 'battery',
+                                 'led', 'reset'), struct.unpack('<BBBBBHHB', data)))
+        raise RuntimeError(f'no state in {self.seen.data}')
+
     async def connect(self):
         await self.scan(1.5)
         if not self.seen:
@@ -127,9 +137,6 @@ async def rejected(call):
 async def basics(c):
     c.set('b3900')
     await c.scan(2)
-    data = c.seen.data if c.seen else None
-    c.check(data and SERVICE in (data.get(
-        AdvertisingData.COMPLETE_LIST_OF_128_BIT_SERVICE_CLASS_UUIDS) or []), 'service is advertised')
     c.check(c.count >= 8, f'easy to find after the start: {c.count} times in 2 s')
     r = await c.report()
     c.check(r['mean'] > 0, f"burns without a connection, on-time {r['mean']}/128")
@@ -202,6 +209,42 @@ async def dock(c):
     c.check((await c.report())['pwm'] == 0, 'flash command starts dark')
     await asyncio.sleep(4)
     c.check((await c.report())['pwm'] > 0, 'burns again after flashing')
+
+
+async def broadcast(c):
+    """Home Assistant reads the state without a connection."""
+    s = await c.heard()
+    c.check(s | {'led': 0} == {'version': 1, 'flags': ON, 'brightness': 230, 'flicker': 128,
+                               'percent': 66, 'battery': 3900, 'led': 0, 'reset': 1}, f'state after the start {s}')
+    await c.connect()
+    led = (await c.state())['led']
+    c.check(led > 1000 and abs(s['led'] - led) <= 50, f'LED current too: {led} uA')
+    await c.write(0, 77, 5)
+    await c.connection.disconnect()
+    s = await c.heard()
+    c.check((s['flags'], s['brightness'], s['flicker']) == (0, 77, 5), f'new setting {s}')
+    c.set('d1')
+    c.check((await c.heard())['flags'] == DOCKED, 'docked')
+    c.set('d0')
+    c.check((await c.heard())['flags'] == ON, 'lifted off, burning again')
+    c.set('b3903')  # noise must not change the message
+    await asyncio.sleep(CHECK)
+    c.check((await c.heard())['battery'] == 3900, 'battery in steps of 10 mV')
+    c.set('b3340')
+    await asyncio.sleep(CHECK)
+    s = await c.heard()
+    c.check(s['flags'] == ON | LOW and s['battery'] == 3340 and s['percent'] < 20, f'battery low {s}')
+
+
+async def idle(c):
+    """A forgotten phone must not block Home Assistant."""
+    await c.connect()
+    await asyncio.sleep(0.6 * IDLE)
+    await c.state()
+    await asyncio.sleep(0.6 * IDLE)
+    c.check(not c.gone.is_set(), 'a connection in use stays')
+    await asyncio.wait_for(c.gone.wait(), 0.7 * IDLE)
+    c.check((await c.heard())['flags'] == ON, 'a silent one is ended, and the broadcast is back')
 
 
 async def store(c):
@@ -289,7 +332,7 @@ async def alone(c):
     radio = c.controller.le_legacy_advertiser
     c.check(radio.advertising_interval_min < 200, 'fast advertising at first')
     await asyncio.sleep(7)
-    c.check(radio.enabled and radio.advertising_interval_min >= 1000, 'then once per second')
+    c.check(radio.enabled and radio.advertising_interval_min >= 500, 'then twice per second')
     sent.clear()
     await asyncio.sleep(9)
     c.check(not sent, f'and the radio is left alone: {len(sent)} commands in 9 s')
@@ -299,7 +342,7 @@ async def alone(c):
     await asyncio.sleep(1)
     c.check(radio.enabled and radio.advertising_interval_min < 200, 'fast again after the dock')
     await asyncio.sleep(7)
-    c.check(radio.enabled and radio.advertising_interval_min >= 1000, 'and slow again')
+    c.check(radio.enabled and radio.advertising_interval_min >= 500, 'and slow again')
     c.check(len(sent) < 15, f'without restarting over and over: {len(sent)} commands')
     await c.connect()
     await c.connection.disconnect()
@@ -307,7 +350,7 @@ async def alone(c):
     c.check(radio.enabled and radio.advertising_interval_min < 200, 'fast after a lost connection')
     sent.clear()
     await asyncio.sleep(9)
-    c.check(radio.enabled and radio.advertising_interval_min >= 1000 and len(sent) < 8,
+    c.check(radio.enabled and radio.advertising_interval_min >= 500 and len(sent) < 8,
             f'then slow: {len(sent)} commands')
 
 
@@ -360,7 +403,7 @@ async def restart(c):
     c.check((await c.report())['fed'] > 0, 'the watchdog is still fed')
 
 
-SCENARIOS = {f.__name__: f for f in (basics, dock, store, empty, led, interval, alone, restart)}
+SCENARIOS = {f.__name__: f for f in (basics, broadcast, idle, dock, store, empty, led, interval, alone, restart)}
 
 
 async def one(name, port):
