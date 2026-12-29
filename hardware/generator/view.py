@@ -6,7 +6,7 @@ for l in(0,1):
     if l==0:
         for r,n,net,x,y,w,h in PADS:z=win('r',(x,y,w/2,h/2),0);im[z]=(232,192,96)
     else:
-        for j,(n,x,y,d) in BP.items():z=win('c',(x,y,d/2),0);im[z][dist('c',(x,y,d/2),z)<=0]=(232,192,96)
+        for j,(n,x,y,d) in BP.items():_,k,g=bp(j);z=win(k,g,0);im[z][dist(k,g,z)<=0]=(232,192,96)
     for v in VI:z=win('c',(v[1],v[2],.15),0);im[z]=(20,20,20)
     B=A[l];B.imshow(im,extent=(-M,M,M,-M),interpolation='nearest');B.set_xlim(-18.5,18.5);B.set_ylim(18.5,-18.5)
     if l==0:

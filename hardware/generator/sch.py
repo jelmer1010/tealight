@@ -23,6 +23,7 @@ SY['NMOS']=([pl((-1,0),(-.2,0)),pl((-.2,.9),(-.2,-.9),w=.3),pl((.1,1),(.1,.5),w=
 SY['XTAL']=([rc(-.8,.35,.8,-.35),pl((-.7,.6),(.7,.6),w=.3),pl((-.7,-.6),(.7,-.6),w=.3),pl((1,.9),(1.2,.9),(1.2,-1.3),(1,-1.3))],[('1',0,2,270,1.4,'1'),('3',0,-2,90,1.4,'3'),('2',2,0,180,.8,'2'),('4',2,-1,180,.8,'4')],0,0)
 SY['ANT']=([pl((0,-1),(0,1.4)),pl((-.9,1.4),(0,.4),(.9,1.4)),pl((1.2,-1),(1.2,-.2),(0,-.2))],[('1',0,-2,90,1,'FEED'),('2',1.2,-2,90,1,'GND')],0,0)
 SY['ANT']=([pl((0,-1),(0,1.4)),pl((-.9,1.4),(0,.4),(.9,1.4)),pl((2,-1),(2,-.2),(0,-.2))],[('1',0,-2,90,1,'FEED'),('2',2,-2,90,1,'GND')],0,0)
+SY['D_CC']=([g for s in(-1,1) for g in(pl((s,-1),(s,-.55)),pl((s-.5,-.55),(s+.5,-.55),(s,.25),(s-.5,-.55)),pl((s-.5,.05),(s-.5,.25),(s+.5,.25),(s+.5,.45)),pl((s,.25),(s,.8),(0,.8)))]+[pl((0,.8),(0,1))],[('1',-1,-2,90,1,'A1'),('2',1,-2,90,1,'A2'),('3',0,2,270,1,'K')],0,0)
 SY['PAD_R']=([ci(-.3,0,.6,'background')],[('1',2,0,180,1.7,'1')],0,0)
 SY['GND']=([pl((-.7,-.6),(.7,-.6)),pl((-.4,-.85),(.4,-.85)),pl((-.12,-1.1),(.12,-1.1))],[('1',0,0,270,.6,'GND')],0,'GND')
 for n in('VCHG','VBAT','VDD','VDCDC'):SY[n]=([pl((-.35,.6),(0,1),(.35,.6)),pl((0,.6),(0,1))],[('1',0,0,90,.6,n)],0,n)
@@ -80,21 +81,23 @@ for n,x,y in(('SW1',78.5,14),('SW2',61.5,52),('PROG',25.5,17),('LED_K',137,17),(
 w((87,44),(94,44));put('C15','C_V',91,46);gnd((91,48));put('L3','L_H',96,44);w((98,44),(103,44));put('C19','C_V',101,46);gnd((101,48));put('C16','C_H',105,44);w((107,44),(114,44));put('C17','C_V',110,46);gnd((110,48));put('AE1','ANT',114,42);w((116,44),(116,45));gnd((116,45))
 w((87,52),(95,52));w((87,56),(95,56));put('Y1','XTAL',95,54);w((97,54),(98,54),(98,56));w((97,55),(98,55));gnd((98,56))
 for n,y in(('RESETn',59),('SWCLK',61),('SWDIO',63),('DOCK',66),('PWM',68),('VSEL1',70),('VSEL2',72),('VBAT_S',74),('ISENSE',76)):w((87,y),(89,y));lb(n,89,y,'r')
-# 6 programming pads
-tx('6  Programming pads',112,56.5,2.6,1)
-for i,(j,n) in enumerate((('J3','VDD'),('J4','SWDIO'),('J5','GND'),('J6','SWCLK'),('J7','RESETn'))):
-    y=62+3*i;put(j,'PAD_R',114,y)
-    if n in('VDD','GND'):w((116,y),(119,y));pw(n,119,y)
-    else:w((116,y),(118,y));lb(n,118,y,'r')
+# 6 programming contacts
+tx('6  Programming contacts, 6-pin clamp',112,55,2.6,1)
+for j,y in(('J3',60),('J4',62),('J5',67.5),('J6',71.5),('J7',74),('J8',76.5)):put(j,'PAD_R',114,y)
+w((116,60),(119,60));pw('VCHG',119,60);w((116,62),(119,62));gnd((119,62))
+w((116,67.5),(118,67.5));put('R10','R_H',120,67.5);w((122,67.5),(132,67.5));lb('SWDIO',132,67.5,'r');lb('PRG_DIO',116.2,67.5,'n')
+w((116,71.5),(118,71.5));put('R11','R_H',120,71.5);w((122,71.5),(132,71.5));lb('SWCLK',132,71.5,'r');lb('PRG_CLK',116.2,71.5,'n')
+w((116,74),(132,74));lb('RESETn',132,74,'r')
+put('D1','D_CC',127,62.5);w((126,64.5),(126,67.5));w((128,64.5),(128,71.5));pw('VDD',127,60.5)
 # 7 flags
 tx('Power flags (no parts)',112,79.5,1.6)
 for i,n in enumerate(('VCHG','VBAT','VDD','VDCDC','GND')):
     x=114+7*i;E_.append((f'#FLG{i+1:02d}','PWR_FLAG',x,84,None))
     if n=='GND':w((x,84),(x,85));gnd((x,85))
     else:w((x,84),(x+2.0,84));pw(n,x+2,84)
-tx('Notes, v3.0\\n\\n1. VSEL1 and VSEL2 set the supply: 00 = 2.6 V, 01 = 2.7 V, 10 = 2.8 V, 11 = 2.9 V (VSEL2 VSEL1).\\n    R6 and R7 give 2.6 V until the firmware takes over. The LED runs from the same supply.\\n2. PA05 dims the LED with the low-power timer. PD00 measures the LED current across R9 (22 ohm).\\n3. PA04 is high on the dock. It can wake the chip, so leaving the dock starts pairing.\\n4. PC03 measures half the battery voltage. The divider draws about 2 uA.\\n5. The chip makes its own 1.8 V (VDCDC) for the radio and the core.\\n6. C15, L3, C19 and C16 are the matching circuit of the EFR32BG22C112 data sheet. C17 stays empty until the antenna is tuned.\\n7. The charger must be the TPOWER version (4.2 V). The dock shows the charging state from its own current.',5,89,1.6)
+tx('Notes, v3.0\\n\\n1. VSEL1 and VSEL2 set the supply: 00 = 2.6 V, 01 = 2.7 V, 10 = 2.8 V, 11 = 2.9 V (VSEL2 VSEL1).\\n    R6 and R7 give 2.6 V until the firmware takes over. The LED runs from the same supply.\\n2. PA05 dims the LED with the low-power timer. PD00 measures the LED current across R9 (22 ohm).\\n3. PA04 is high on the dock. It can wake the chip, so leaving the dock starts pairing.\\n4. PC03 measures half the battery voltage. The divider draws about 2 uA.\\n5. The chip makes its own 1.8 V (VDCDC) for the radio and the core.\\n6. C15, L3, C19 and C16 are the matching circuit of the EFR32BG22C112 data sheet. C17 stays empty until the antenna is tuned.\\n7. R10, R11 and D1 let a 3.3 V programmer drive the 2.6 V chip. The clamp also gives 5 V, so a board without battery can be programmed.\\n8. The charger must be the TPOWER version (4.2 V). The dock shows the charging state from its own current.',5,89,1.6)
 P2=dict(P);P2['AE1']=('2.4 GHz','ANT_MIFA',{'1':'ANT','2':G},'Printed antenna, TI AN043','',False)
-for j,(n,x,y,d) in BP.items():P2[j]=(BPN[j],'PAD_%g'%d,{'1':n},'Contact pad, bottom side','',False)
+for j,(n,x,y,d) in BP.items():P2[j]=(BPN[j],'PAD_%g'%d+('x%g'%(d+BL[j]) if j in BL else ''),{'1':None if n.startswith('NC_') else n},'Contact pad, bottom side','',False)
 def pins(e):
     ref,kind,x,y,_=e;return [(n,x+px,y-py) for n,px,py,a,l,t in SY[kind][1]]
 def split():
@@ -112,7 +115,7 @@ def kname(n):
     return '/'+n if n in LOCAL else n
 def open_name(ref,n):
     kind=next(e[1] for e in E_ if e[0]==ref);t=next(p[5] for p in SY[kind][1] if p[0]==n)
-    return f'unconnected-({ref}-{t}-Pad{n})'
+    return f'unconnected-({ref}-Pad{n})' if t in('','~',n) else f'unconnected-({ref}-{t}-Pad{n})'
 def netlist():
     """nets from the drawing alone: wires, junction points, labels, power symbols"""
     par={};fd=lambda a:a if par.setdefault(a,a)==a else fd(par[a])

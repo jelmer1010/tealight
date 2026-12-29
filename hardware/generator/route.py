@@ -6,7 +6,7 @@ ax=np.round((np.arange(N)-H)*res,3);X,Y=np.meshgrid(ax,ax,indexing='ij');RR=np.h
 PAD=[(n,x,y,w,h,net or f'NC_{r}_{n}',r) for r in P for n,x,y,w,h,net in pads(r,pos[r])]
 rect=lambda x,y,w,h:np.hypot(np.maximum(abs(X-x)-w/2,0),np.maximum(abs(Y-y)-h/2,0))
 padd=[rect(p[1],p[2],p[3],p[4]) for p in PAD]
-bpd={j:np.maximum(np.hypot(X-x,Y-y)-d/2,0) for j,(n,x,y,d) in BP.items()}
+bpd={j:np.maximum(np.hypot(X-x,np.maximum(abs(Y-y)-BL.get(j,0)/2,0))-d/2,0) for j,(n,x,y,d) in BP.items()}
 anyp=np.min(padd,axis=0)
 def segd(a,b):
     dx,dy=b[0]-a[0],b[1]-a[1];L=dx*dx+dy*dy;t=np.clip(((X-a[0])*dx+(Y-a[1])*dy)/L,0,1) if L else 0
@@ -21,6 +21,7 @@ FIX_T=[('RF_IC',0,(-4.6, -4.6),(-4.6, -5.2),0.24),('RF_IC',0,(-4.6, -5.2),(-4.88
 ('SW2',0,(-6.2,-.6),(-6.2,-.2),.2),('SW2',0,(-6.2,-.2),(-6.4,0),.2),('SW2',0,(-6.4,0),(-8.2,0),.3),('SW2',0,(-8.2,0),(-8.4,.2),.3),('GND',0,(-4.2,-4.6),(-4.2,-3.8),.2),('GND',0,(-5.4,-.6),(-5.4,-1.4),.2),('GND',0,(5.95,2.35),(5.0,2.35),.2),('GND',0,(5.95,1.85),(5.0,1.85),.2),('GND',0,(4.05,1.85),(5.0,1.85),.2)]
 FIX_V=[('GND',U3x+dx,U3y+dy) for dx,dy in((0,0),(1.2,0),(-1.2,0),(0,1.2),(0,-1.2))]+[('GND',U2x,U2y),('GND',U2x,U2y+1.0),('GND',U2x,U2y-1.0)]
 class Fail(Exception):pass
+KEEP={}
 def attempt(order,verbose=False):
     tr=[];vias=[]
     addt=lambda n,l,a,b,w:tr.append((n,l,a,b,w,segd(a,b)));addv=lambda n,x,y:vias.append((n,x,y,np.hypot(X-x,Y-y)))
@@ -28,14 +29,20 @@ def attempt(order,verbose=False):
     for v in FIX_V:addv(*v)
     def masks(net,w):
         CL=.15 if net in('XI','XO','PAVDD') else .16
-        F=EDGE.copy();B=EDGE.copy();V=EDGE.copy()
-        for p,d in zip(PAD,padd):
-            if p[5]!=net:F|=d<CL+w/2-1e-6;V|=d<VR+CL
-        V|=anyp<VR+.05
-        for j,d in bpd.items():
-            if BP[j][0]!=net:B|=d<CL+.05+w/2;V|=d<VR+CL+.05
-            else:V|=(d<=VR+.02)&(np.hypot(X-BP[j][1],Y-BP[j][2])<BP[j][3]/2+VR+.02) if BP[j][3]<3 else False
-        if net!=G:B|=QUIET;V|=QUIET&(rect(-4.8,-2.6,5.4,5.4)<=0)
+        nt,nv=len(FIX_T),len(FIX_V)
+        if (net,w) not in KEEP:KEEP[net,w]=layers(net,w,CL,tr[:nt],vias[:nv],True)
+        K=KEEP[net,w];M=layers(net,w,CL,tr[nt:],vias[nv:],False)
+        return tuple(a|b for a,b in zip(K,M))
+    def layers(net,w,CL,tr,vias,base):
+        F,B,V=(EDGE.copy() if base else np.zeros((N,N),bool) for _ in range(3))
+        if base:
+            for p,d in zip(PAD,padd):
+                if p[5]!=net:F|=d<CL+w/2-1e-6;V|=d<VR+CL
+            V|=anyp<VR+.05
+            for j,d in bpd.items():
+                if BP[j][0]!=net:B|=d<CL+.05+w/2;V|=d<VR+CL+.05
+                elif BP[j][3]<3:V|=d<=VR+.02
+            if net!=G:B|=QUIET;V|=QUIET&(rect(-4.8,-2.6,5.4,5.4)<=0)
         for t in tr:
             if t[0]!=net:
                 m=t[5]<CL+(w+t[4])/2-1e-6
@@ -114,7 +121,7 @@ def attempt(order,verbose=False):
             pth=commit(net,*r,w);tree|=set(pth);absorb()
     return tr,vias
 gn=[f'GND#{k}' for k,p in enumerate(PAD) if p[5]==G and not(p[6] in('U3','U2'))]
-sig=sorted({p[5] for p in PAD if p[5]!=G and not p[5].startswith('NC_')}|{b[0] for b in BP.values() if b[0]!=G})
+sig=sorted({p[5] for p in PAD if p[5]!=G and not p[5].startswith('NC_')}|{b[0] for b in BP.values() if b[0]!=G and not b[0].startswith('NC_')})
 def hp(n):
     q=[p[1:3] for p in PAD if p[5]==n]+[b[1:3] for b in BP.values() if b[0]==n]
     return max(p[0] for p in q)-min(p[0] for p in q)+max(p[1] for p in q)-min(p[1] for p in q)

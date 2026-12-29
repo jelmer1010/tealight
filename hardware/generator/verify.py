@@ -74,6 +74,7 @@ def main():
     for r,n,nt,x,y,w,h,sh,ly in PD:
         for l in((0,1) if '*.Cu' in ly else (0,) if 'F.Cu' in ly else (1,)):
             if sh=='circle':dsk(D[l],x,y,w/2)
+            elif sh=='oval':dsk(D[l],x,y-h/2+w/2,w/2);dsk(D[l],x,y+h/2-w/2,w/2);D[l].rectangle([*c(x-w/2,y-h/2+w/2),*c(x+w/2,y+h/2-w/2)],fill=1)
             else:D[l].rectangle([*c(x-w/2,y-h/2),*c(x+w/2,y+h/2)],fill=1)
     segs=[]
     for g in ch(b,'segment'):

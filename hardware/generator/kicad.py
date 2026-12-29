@@ -15,6 +15,9 @@ def fpbody(name,nm,ang,key):
     s=[]
     nt=lambda v:f' (net {ni[v]} {q(kname(v))})' if v else ''
     if name.startswith('PAD_'):
+        if 'x' in name:
+            d,h_=map(float,name[4:].split('x'));a_,b_=d/2+.25,h_/2+.25
+            return [f'(pad "1" smd oval (at 0 0) (size {f(d)} {f(h_)}) (layers "B.Cu" "B.Mask"){nt(nm.get("1"))} (uuid {q(U(key+"p1"))}))',f'(fp_rect (start {f(-a_)} {f(-b_)}) (end {f(a_)} {f(b_)}) (stroke (width 0.05) (type solid)) (fill none) (layer "B.CrtYd") (uuid {q(U(key+"c"))}))']
         d=float(name[4:]);return [f'(pad "1" smd circle (at 0 0) (size {f(d)} {f(d)}) (layers "B.Cu" "B.Mask"){nt(nm.get("1"))} (uuid {q(U(key+"p1"))}))',f'(fp_circle (center 0 0) (end {f(d/2+.25)} 0) (stroke (width 0.05) (type solid)) (fill none) (layer "B.CrtYd") (uuid {q(U(key+"c"))}))']
     if name=='ANT_MIFA':
         pts=' '.join(f'(xy {f(x-FEED[0])} {f(y-FEED[1])})' for x,y in ANT)
@@ -143,7 +146,7 @@ if __name__=='__main__':
         elif kd=='ANT':pr=[('Reference',ref,x+2.6,y-1.3,'',' (justify left)'),('Value',val,x+2.6,y-.4,'',' (justify left)')]
         elif kd=='XTAL':pr=[('Reference',ref,x-1.4,y-.45,'',' (justify right)'),('Value',val,x-1.4,y+.5,'',' (justify right)')]
         else:
-            o={'NMOS':1.6,'LED_V':-1.3,'BAT_V':1.5}.get(kd,1.1);ju=' (justify right)' if o<0 else ' (justify left)';pr=[('Reference',ref,x+o,y-.45,'',ju),('Value',val,x+o,y+.5,'',ju)]
+            o={'NMOS':1.6,'LED_V':-1.3,'BAT_V':1.5,'D_CC':1.9}.get(kd,1.1);ju=' (justify right)' if o<0 else ' (justify left)';pr=[('Reference',ref,x+o,y-.45,'',ju),('Value',val,x+o,y+.5,'',ju)]
         if not pwr:pr+=[('Footprint','tealight:'+P2[ref][1],x,y,H,''),('Datasheet','',x,y,H,''),('Description',P2[ref][3],x,y,H,''),('MPN',P2[ref][4],x,y,H,'')]
         dnp='yes' if not pwr and P2[ref][5] else 'no';nb='no' if pwr or kd in('PAD_R','ANT') else 'yes'
         s.append(f'(symbol (lib_id {q("tealight:"+kd)}) (at {mm(x)} {mm(y)} 0) (unit 1) (exclude_from_sim no) (in_bom {nb}) (on_board yes) (dnp {dnp}) (uuid {q(U("sym"+ref))}) '+' '.join(f'(property {q(a)} {q(c)} (at {mm(X_)} {mm(Y_)} 0) {eff(1.27,j,h)})' for a,c,X_,Y_,h,j in pr)+' '+' '.join(f'(pin {q(m[0])} (uuid {q(U("sp"+ref+m[0]))}))' for m in SY[kd][1])+f' (instances (project "tealight" (path "/{ROOT}" (reference {q(ref)}) (unit 1)))))')

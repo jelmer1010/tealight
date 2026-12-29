@@ -18,7 +18,7 @@ Goals: long runtime, under €8 in parts per candle, 1800 K light with CRI 90 or
 | Board | 36 mm, 2 layers, 0.8 mm | |
 | Antenna matching | The circuit and values of the chip's data sheet | Our first version differed and lost about 0.3 dB on paper |
 
-Parts cost is €5.51 per candle, of which €0.80 for the board is an estimate. Shell, wire, shipping and VAT are not included.
+Parts cost is €5.53 per candle, of which €0.80 for the board is an estimate. Shell, wire, shipping and VAT are not included.
 
 ## Firmware (29 December 2026)
 
@@ -28,8 +28,10 @@ Parts cost is €5.51 per candle, of which €0.80 for the board is an estimate.
 | First test | On the v3.0 board itself, no Explorer Kit | Owner's choice. Flash codes and a status message help to find faults |
 | Leaving the dock | Always lights the flame | Lifting is the only switch the candle has. v2.5 kept on or off |
 | Security | No pairing | A candle on a table. Anyone in range can control it |
-| Programmer | Raspberry Pi Pico with four resistors, €2 to €4 | A J-Link costs far more. The board needs no change |
-| Updates | Only through the programming pads | Updates over Bluetooth need room for a second copy |
+| Programmer | Raspberry Pi Pico, €2 to €4, or a DAPLink | A J-Link costs far more |
+| Programming contacts | Six in one row, 2.54 mm, for a cheap 6-pin PCB clamp | Owner's choice. One of them gives 5 V, so a bare board needs no battery. One stays empty, so a reversed clamp does no harm |
+| Level of the programmer | 4.7 kΩ in series and a double Schottky diode to the supply, on the board | 3.3 V is too much for the 2.6 V chip. Resistors to ground would draw about 55 µA all the time, through the pull-up inside the chip |
+| Updates | Only through the programming contacts | Updates over Bluetooth need room for a second copy |
 | LED brightness | Measured, then corrected with supply voltage and on-time | LEDs differ, and a lower supply saves battery |
 | Timing in sleep | The chip's own oscillator, corrected with the 38.4 MHz crystal | No extra crystal. 500 ppm is within what Bluetooth allows |
 
@@ -73,7 +75,7 @@ Estimates at 4 hours a day, 90% brightness and 400 to 450 mAh usable. The script
 | Matter over Thread, ESP32-C6, asks every 15 s | 23–25 days | about €5.90 |
 | Same, asks every 1 to 2 s | 18–22 days | about €5.90 |
 
-These costs were estimated before the board was drawn. The finished BOM comes to €5.51.
+These costs were estimated before the board was drawn. The finished BOM comes to €5.53.
 The ESP32-H21 may be an option later. It was not on sale when this was decided.
 
 ## Housing

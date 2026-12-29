@@ -72,7 +72,7 @@ body_h = z_deck + deck;
 bx = batt_l / 2 + batt_side;
 by = batt_w / 2 + batt_side;
 contacts = [[-7.5, -4.6, 6], [7.5, -4.6, 6]]; // 5 V (left) and ground (right), seen from above
-prog_pads = [for (i = [-2 : 2]) [2.54 * i, -12, 1.9]]; // VDD, DIO, GND, CLK, RST
+prog_pads = [for (i = [0 : 5]) [2.54 * i - 6.35, -13.5, 1.9, 1.1]]; // 5V, GND, DIO, CLK, RST, empty: width 1.9, length 1.9 + 1.1
 
 // ---- checks
 diag = norm([batt_l / 2, batt_w / 2]);
