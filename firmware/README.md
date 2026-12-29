@@ -125,7 +125,7 @@ Shop pages don't say how far the pins of a clamp are from its edge. The contacts
 ./flash.sh
 ```
 
-It writes, reads back and starts the firmware. If it can't connect, try slower:
+It writes, reads back and starts the firmware. The first time it downloads `probe-rs`, the program that does this. If it can't connect, try slower:
 
 ```bash
 SPEED=100 ./flash.sh

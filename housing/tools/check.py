@@ -47,7 +47,7 @@ if __name__=='__main__':
     for r in(.22,.3,.42):t=thin(S,r);l,n=nd.label(t);sz=np.bincount(l.ravel())[1:]*st**3;print('thinner than %.2f mm: %.2f mm3 in'%(2*r,t.sum()*st**3),[(round(float(sz[i]),2),[round(float(q),1) for q in (np.array(nd.center_of_mass(t,l,i+1))[[2,1,0]]*st+np.array([-20,-20,-.2]))]) for i in np.argsort(-sz)[:5]] if n else '')
     print('shell upside down: longest unsupported reach mm, layer, list',unsupported(S[::-1][3:]))
     # flame
-    af=grid([-6,-6,-.2],[6,6,12.4]);F=vox(M('flame'),af);np.save('flame.npy',F);print('flame pieces',pieces(F)[:3],'overhang',unsupported(F[2:])[:2])
+    af=grid([-6,-6,-.2],[6,6,v('flame_h')+.4]);F=vox(M('flame'),af);np.save('flame.npy',F);print('flame pieces',pieces(F)[:3],'overhang',unsupported(F[2:])[:2])
     t=thin(F,.35);print('flame thinner than 0.7 mm: %.2f mm3'%(t.sum()*st**3));hol=~F;l,n=nd.label(np.pad(hol,1,constant_values=True));print('closed holes in flame',n-1)
     inn=nd.binary_fill_holes(F.any(1).any(1));G=vox(M('flame_plug'),af);LD=scad.xf(M('led_and_wick'),(np.eye(3),np.array([0,0,-(v('body_h')+v('wick_gap'))])));LV=vox(LD,af);print('plug hits flame',int((F&G).sum()),'LED hits flame',int((F&LV).sum()),'wick hits plug',int((G&LV).sum()))
     import sys

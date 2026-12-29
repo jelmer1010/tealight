@@ -7,8 +7,8 @@ L1 L2,2,2.2uH,L2520,FTC252012S2R2MBCA,Power inductor 2.5x2.0 mm,LCSC,C5832372,0.
 R6 R7 R2 R3 R8,5,1M,0603,0603WAF1004T5E,Start voltage 2.6 V,LCSC,C22935,0.002,USD,estimate,0.009,fit
 U3,1,EFR32BG22C112,QFN32_4x4,EFR32BG22C112F352GM32-C,Bluetooth LE chip,Mouser,EFR32BG22C112F352GM32-CR,1.42,USD,listed 10+,1.221,fit
 C4 C5,2,4.7u,0603,CL10A475KO8NNNC,X5R 16 V,LCSC,C19666,0.02,USD,estimate,0.034,fit
-C6,1,1u,0402,CL05A105KA5NQNC,X5R 25 V,LCSC,"C52923, check number",0.01,USD,estimate,0.009,fit
-C8 C9 C11 C13 C18,5,100n,0402,CL05B104KO5NNNC,X7R 16 V,LCSC,"C1525, check number",0.005,USD,estimate,0.021,fit
+C6,1,1u,0402,CL05A105KA5NQNC,X5R 25 V,LCSC,C52923,0.01,USD,estimate,0.009,fit
+C8 C9 C11 C13 C18,5,100n,0402,CL05B104KO5NNNC,X7R 16 V,LCSC,C1525,0.005,USD,estimate,0.021,fit
 FB1 FB2,2,1k@100MHz,0603,BLM18AG102SN1D,Ferrite bead,LCSC,C85824,0.0074,USD,listed 100+,0.013,fit
 C12 C14,2,120p,0402,,C0G 50 V,LCSC,C695379 (CGA2B2C0G1H121JT0Y0F),0.01,USD,estimate,0.017,fit
 Y1,1,38.4MHz,XTAL3225,,"Crystal, 10 pF load, max 60 ohm",LCSC,C5241174 (E3SB38E0X1806E),0.1388,USD,listed 5+,0.119,fit
@@ -24,5 +24,4 @@ BT1,1,LiPo 500 mAh,on wires,902030 500mAh with PCM,"902030 LiPo with protection,
 LED1,1,1800K CRI90,on wires,L128-1890HA35000B1,Flame LED on wires: 1=+ 2=-,Mouser,997-L1281890HA35B1,0.196,GBP,listed 1+,0.225,fit
 D1,1,BAT54C,SOT-23,BAT54C,"Double Schottky diode, common cathode",LCSC,C2828464,0.0118,USD,listed 50+,0.010,fit
 PCB,1,"36 mm, 2 layers, 0.8 mm, ENIG",,,,PCB maker,,0.8,EUR,estimate,0.800,
-Washer,1,"M3, 9 x 0.8 mm",DIN 9021,,"Steel, on the bottom, for the magnet in the dock",DIY shop,,0.02,EUR,estimate,0.020,
-,,,,,"Total without shell, wire, shipping, VAT and minimum quantities. USD 0.86, GBP 1.15 to EUR.",,,,,,5.55,
+,,,,,"Total without shell, wire, shipping, VAT and minimum quantities. USD 0.86, GBP 1.15 to EUR.",,,,,,5.53,

@@ -20,13 +20,3 @@ west update --narrow -o=--depth=1 hal_silabs cmsis cmsis_6 mbedtls tf-psa-crypto
 pip install -r zephyr/scripts/requirements-base.txt
 west sdk install -t arm-zephyr-eabi
 west blobs fetch hal_silabs # the radio library of Silicon Labs
-# the program that writes the firmware to the board
-if [ ! -x probe-rs ]; then
-	name=probe-rs-tools-x86_64-unknown-linux-gnu
-	curl -sSfL -o probe-rs.tar.xz \
-		https://github.com/probe-rs/probe-rs/releases/download/v0.32.0/$name.tar.xz
-	echo "c2ccc46049e52a5d403ef212078cd637ecda55b662708327960558f83e851ff5  probe-rs.tar.xz" |
-		sha256sum -c
-	tar xf probe-rs.tar.xz --strip-components=1 $name/probe-rs
-	rm probe-rs.tar.xz
-fi

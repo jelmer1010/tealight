@@ -1,4 +1,4 @@
-"""Checks the dock with all boards and candles in place. usage: check.py <folder made by export.sh>  (needs trimesh and manifold3d)"""
+"""Checks the docks for 12, 6 and 3 candles with all boards and candles in place. usage: check.py <folder made by export.sh>  (needs trimesh and manifold3d)"""
 import sys, re, numpy as np, trimesh, manifold3d as m3
 D = sys.argv[1]+'/'; P = 40.5; bad = 0
 def load(n, *move):
@@ -8,28 +8,27 @@ def show(name, v, ok):
     global bad; bad += not ok; print(('ok     ' if ok else 'WRONG  ')+name, v)
 def hit(name, a, b, allow=.02):
     i = a ^ b; v = i.volume(); show(f'{name}: overlap', f'{v:.2f} mm3'+('' if v <= allow else ' at '+str(np.round(i.bounding_box(), 1))), v <= allow)
-tray = load('tray', 0, 0, -1.4); base = load('base', 0, 0, -8.4)
-strip = load('strip'); strips = [strip.translate([P*i, 0, 0]) for i in range(4)]
-inside = load('candle_inside'); shell = load('shell'); h = shell.bounding_box()[5]; shell = shell.rotate([180, 0, 0]).translate([0, 0, h])
-cells = [(P*i, P*j) for i in range(4) for j in range(3)]
-magnet = m3.Manifold.cylinder(2, 4, 4, 64); mags = [magnet.translate([x, y+1.8, -2.7]) for x, y in cells]
-for n, m in (('tray', tray), ('base', base)): b = m.bounding_box(); print(f'{n}: {b[3]-b[0]:.1f} x {b[4]-b[1]:.1f} x {b[5]-b[2]:.1f} mm, {m.volume()/1000:.0f} cm3, {len(m.decompose())} piece(s)'); show(n+' is one piece', '', len(m.decompose()) == 1)
-hit('tray and base', tray, base)
-for i, s in enumerate(strips): hit(f'tray and board {i+1}', tray, s); hit(f'base and board {i+1}', base, s) # every board is tested with the USB parts
-hit('board and board', strips[0], strips[1])
-for k in (0, 4, 11):
-    x, y = cells[k]; hit(f'magnet {k+1} and tray', tray, mags[k]); hit(f'magnet {k+1} and base', base, mags[k]); hit(f'magnet {k+1} and boards', strips[k//3], mags[k])
-for (x, y) in cells:
-    s = shell.translate([x, y, 0]); c = inside.translate([x, y, 0])
-    if (x, y) in (cells[0], cells[4], cells[11]):
-        hit(f'candle at {x:.0f},{y:.0f} and tray', tray, s+c); hit(f'candle at {x:.0f},{y:.0f} and pins, LEDs', strips[int(x/P)], s, .02)
-# turned the wrong way, the key must keep the candle up
-w = shell.rotate([0, 0, 90]); lift = next(z for z in np.arange(0, 5, .1) if (tray ^ w.translate([0, 0, z])).volume() < .02); show('candle turned a quarter stays up', f'{lift:.1f} mm', lift > 1)
-gap = lambda a, b, r=5: a.min_gap(b, r)
-c = shell.translate([0, 0, .001])
-show('board of the candle above the pins without pressing', f'{gap(inside.translate([0, 0, 1]), strips[0]):.2f} mm, pressed in 0.6 mm when seated', True)
-plug = m3.Manifold.cube([12.4, 30, 6.5], False).translate([P-6.2, -19.1-30, -4.6-3.25]); hit('plug 12.4 x 6.5 mm and tray', tray, plug); hit('plug 12.4 x 6.5 mm and base', base, plug)
-wires = m3.Manifold.cylinder(15.9, .9, .9, 24).rotate([0, 90, 0]); hit('wires between the boards and base', base, m3.Manifold.batch_boolean([wires.translate([17.1+P*i, y, -4]) for i in range(3) for y in (14, 19)], m3.OpType.Add))
-hit('wires and board parts', strips[1], m3.Manifold.batch_boolean([wires.translate([17.1, y, -4]) for y in (14, 19)], m3.OpType.Add))
+join = lambda l: m3.Manifold.batch_boolean(l, m3.OpType.Add)
+strip = load('strip'); inside = load('candle_inside'); shell = load('shell'); h = shell.bounding_box()[5]; shell = shell.rotate([180, 0, 0]).translate([0, 0, h])
+SKIN, DEEP, PRESS, LEAN = 1.6, 8.4, .4, .963     # floor of the tray, depth of the base, extra height of the pins, angle of a candle that rests on them (calc/contact.py)
+wire = m3.Manifold.cylinder(15.9, .9, .9, 24).rotate([0, 90, 0])
+def rest(m): return m.translate([0, -19.2, 0]).rotate([-LEAN, 0, 0]).translate([0, 19.2, 0])  # lifted at the front by the pins, the back of the rim on the floor
+for B in (4, 2, 1):
+    print(f'--- dock for {3*B} candles'); U = (B-1)//2
+    tray = load(f'tray_{3*B}', 0, 0, -SKIN); base = load(f'base_{3*B}', 0, 0, -DEEP); strips = [strip.translate([P*i, 0, 0]) for i in range(B)]
+    for n, m in (('tray', tray), ('base', base)): b = m.bounding_box(); print(f'{n}: {b[3]-b[0]:.1f} x {b[4]-b[1]:.1f} x {b[5]-b[2]:.1f} mm, {m.volume()/1000:.0f} cm3'); show(n+' in one piece', '', len(m.decompose()) == 1)
+    hit('tray and base', tray, base)
+    for i, s in enumerate(strips): hit(f'tray and board {i+1}', tray, s); hit(f'base and board {i+1}', base, s)  # every board is tested with the USB parts
+    if B > 1: hit('board and board', strips[0], strips[1])
+    for i in range(B):
+        for j in range(3):
+            if j not in (0, 2) and i: continue
+            c = (shell+inside).translate([0, 0, .001]); r = rest(shell+inside); q = [P*i, P*j, 0]
+            hit(f'candle {i+1},{j+1} flat on the floor and tray', tray, c.translate(q)); hit(f'candle {i+1},{j+1} resting on the pins and tray', tray, r.translate(q)); hit(f'candle {i+1},{j+1} resting on the pins and board', strips[i], r.translate(q))
+    down = next(z for z in np.arange(0, 1, .01) if (rest(inside).translate([0, 0, -z]) ^ strips[0]).volume() > 1e-4); show('a resting candle touches the pins, distance', f'{down:.2f} mm', down < .05)
+    w = shell.rotate([0, 0, 90]); lift = next(z for z in np.arange(0, 5, .1) if (tray ^ w.translate([0, 0, z])).volume() < .02); show('candle turned a quarter stays up', f'{lift:.1f} mm', lift > 1)
+    plug = m3.Manifold.cube([12.4, 30, 6.5], False).translate([P*U-6.2, -19.1-30, -SKIN-1.6-1.6-3.25]); hit('plug 12.4 x 6.5 mm and tray', tray, plug); hit('plug 12.4 x 6.5 mm and base', base, plug)
+    if B > 1:
+        ws = join([wire.translate([17.1+P*i, y, -SKIN-2.6]) for i in range(B-1) for y in (14, 19)]); hit('wires between the boards and base', base, ws); hit('wires and board parts', join(strips), ws)
 led = strip.trim_by_plane([0, 0, 1], 5).bounding_box(); show('LED sticks out', f'{led[5]-5:.1f} mm', led[5]-5 > 2)
 print('everything fits' if not bad else f'{bad} problems'); sys.exit(bool(bad))

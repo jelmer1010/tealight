@@ -1,4 +1,4 @@
-"""Charging strip for 3 candles: parts, nets and prices. A dock has four of these boards.
+"""Charging strip for 3 candles: parts, nets and prices. A dock has four, two or one of these boards.
 Coordinates in mm: the middle candle is at 0,0, y points down (KiCad) to the front of the dock, seen from above."""
 PITCH = 40.5                          # distance between candles; 100 mm is the limit for the cheap board price
 X0, X1, Y0, Y1 = -9.2, 18.8, -37.6, 59.2  # edges of the board
@@ -31,5 +31,4 @@ POS = {
  'R8': (4.6, -17.6, 270, 'B'), 'R1': (6.8, -18.3, 270, 'B'), 'R3': (9.3, -18.3, 270, 'B'), 'R2': (11.8, -18.3, 270, 'B'),
  'R4': (13.4, -26, 0, 'B'), 'R5': (11.4, 15, 0, 'B'), 'R6': (12.4, 55.5, 0, 'B'),
 }
-HOLES = [(0, -1.8, 4.3), (0, 38.7, 4.3)]  # the magnets of candles 2 and 3 stick through the board
-BOARDS, SETS = 4, 5                   # boards in a dock, boards in the smallest order
+SIZES = 1, 2, 4                       # boards in the docks for 3, 6 and 12 candles; five boards is the smallest order

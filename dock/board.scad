@@ -1,6 +1,5 @@
 // Written by generator/scad.py from the board design. Don't edit.
 pcb_x = [-9.2, 18.8]; pcb_y = [-18.7, 78.1]; pcb_h = 1.6;
-pcb_holes = [[0, 42.3, 4.3], [0, 1.8, 4.3]]; // x, y, radius
 pcb_pins = [[-7.5, 76.4], [7.5, 76.4], [-7.5, 35.9], [7.5, 35.9], [-7.5, -4.6], [7.5, -4.6]];
 pcb_leds = [[17.5, 66.0], [17.5, 25.5], [17.5, -15.0]]; // middle lead
 pcb_wires = [[-7.5, 14.0], [-7.5, 19.0], [17.1, 14.0], [17.1, 19.0]]; // 5 V and ground on the left, 5 V and ground on the right
