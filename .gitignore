@@ -25,3 +25,8 @@ firmware/build/
 # ESPHome builds
 .esphome/
 .pytest_cache/
+
+# Dock: made by the scripts
+dock/generator/board.json
+dock/generator/route_?.json
+dock/calc/copper.json

@@ -1,6 +1,7 @@
 # realistic pictures of the board, drawn from the same data as the KiCad file
 import math,subprocess,sys
-import kicad;from kicad import FILL;from geom import *;from labels import LAB
+import kicad;from kicad import FILL;from geom import *;from labels import LAB,RING
+WASH=f'<circle cx="{RING[0]}" cy="{RING[1]}" r="{RING[2]}" fill="none" stroke="#f2f2ee" stroke-width=".15"/>'
 OUT='../pictures/'
 MASK='#0d5236';CU='#17714a';EDGE='#083623';GOLD='#d9b65c';SILK='#f2f4ef'
 p2=lambda P_:'M'+' L'.join(f'{x:.3f} {y:.3f}' for x,y in P_)+'Z'
@@ -64,7 +65,7 @@ if __name__=='__main__':
     C=[call(4.8,-13.0,21,-14.5,'Printed 2.4 GHz antenna','no copper or battery here'),call(2.3,-4.9,21,-8.5,'38.4 MHz crystal','for the radio'),call(5.7,.8,21,-2.5,'Step-down converter','TPS62740, 2.6 to 2.9 V'),call(10.6,9.9,21,4.5,'LED driver','transistor and current sense'),call(8.4,14.7,21,11.5,'LED wires','solder after reflow'),
        call(-4.88,-7.16,-21,-14.5,'Radio matching','4 parts, 1 spare spot','end'),call(-6.4,-4.2,-21,-7.5,'Bluetooth chip','EFR32BG22, 4 x 4 mm','end'),call(-11.2,7.7,-21,3.5,'Battery charger','TP4057, about 210 mA','end'),call(-8.3,14.7,-21,10.5,'Battery wires','solder last','end'),call(0,16.8,-21,16.5,'Notch','fixes the position in the shell','end')]
     save('board_top',top+C,(-38,-19.5,76,39),1900)
-    fl=['<g transform="scale(-1 1)">']+side(1)+[text(t,x,y,a,z,flip=True) for t,x,y,a,ly,z in LAB if ly=='B']+['</g>']
+    fl=['<g transform="scale(-1 1)">']+side(1)+[text(t,x,y,a,z,flip=True) for t,x,y,a,ly,z in LAB if ly=='B']+[WASH,'</g>']
     D=[call(-7.5,4.6,-21,-6,'Ground','dock contact, 6 mm','end') if 0 else '']
-    D=[call(7.5,4.6,21,-2,'5 V dock contact','6 mm pad'),call(-7.5,4.6,-21,-2,'Ground dock contact','6 mm pad','end'),call(-6.35,13.5,-21,10.5,'Programming contacts','for a 6-pin clamp, 2.54 mm','end'),call(12,-3,21,-10,'Flat side','no parts, sits flat on the heater')]
+    D=[call(7.5,4.6,21,-2,'5 V dock contact','6 mm pad'),call(-7.5,4.6,-21,-2,'Ground dock contact','6 mm pad','end'),call(-6.35,13.5,-21,10.5,'Programming contacts','for a 6-pin clamp, 2.54 mm','end'),call(12,-3,21,-10,'Flat side','no parts, sits flat on the heater'),call(-3.6,-4.8,-21,-10,'Steel washer','the magnet in the dock holds it','end')]
     save('board_bottom',fl+D,(-38,-19.5,76,39),1900)

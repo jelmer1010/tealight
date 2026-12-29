@@ -1,0 +1,16 @@
+Part,References,Per dock,LCSC,Price each (USD),Per dock (USD),Smallest order,Note
+spring pin,J1 J2 J3 J4 J5 J6,24,C5221287,0.1327,3.185,5,"YTC1P-2010-01, 3 mm, 30 g, 1 A"
+0.5,R1 R2 R3,12,C25340,0.0091,0.109,50,"Measures the charge current, 1%"
+1k,R4 R5 R6 R8,16,C21190,0.0015,0.024,100,Several uses
+330k,R7,4,C23137,0.0017,0.007,100,Threshold 15 mV
+red/green,D1 D2 D3,12,C2895554,0.0467,0.56,10,"XL-B324SURUGW, 3 mm, shared plus side"
+LM339,U1,4,C5236695,0.0908,0.363,5,"Four comparators, UMW LM339DR"
+100n,C1,4,C14663,0.0043,0.017,100,X7R 50 V
+1A,F1,4,C70082,0.0494,0.198,10,"Resettable fuse, nSMD100-16V"
+USB-C,J11,1,C456012,0.0371,0.037,10,"SHOU HAN TYPE-C 6P, power only"
+5.1k,R9 R10,2,C23186,0.0014,0.003,100,Asks the charger for 5 V
+10u,C2,1,C15850,0.0222,0.022,20,X5R 25 V
+Board,,5,,0.42,2.1,,"28 x 96.8 mm, 2 layers, 1.6 mm. Five is the smallest order, one is spare"
+Magnet 8 x 2 mm,,12,,0.06,0.72,,"Neodymium N35, round"
+Screw M3 x 8,,7,,0.02,0.14,,"For plastic, or an M3 machine screw"
+Wire 0.5 mm2,,1,,0.1,0.1,,"About 15 cm, two colours"
