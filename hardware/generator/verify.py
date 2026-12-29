@@ -52,7 +52,7 @@ def main():
         ref=[p[2] for p in ch(fp,'property') if p[1]=='Reference'][0];a=[F(v) for v in ch(fp,'at')[0][1:]]+[0];t=math.radians(a[2])
         for p in ch(fp,'pad'):
             if p[1]=='':continue
-            z=[F(v) for v in ch(p,'at')[0][1:]]+[0];x=a[0]+z[0]*math.cos(t)+z[1]*math.sin(t)-100;y=a[1]-z[0]*math.sin(t)+z[1]*math.cos(t)-100;w,h=map(F,ch(p,'size')[0][1:]);n=ch(p,'net');n=n[0][2] if n else None
+            z=[F(v) for v in ch(p,'at')[0][1:]]+[0];x=a[0]+z[0]*math.cos(t)+z[1]*math.sin(t)-100;y=a[1]-z[0]*math.sin(t)+z[1]*math.cos(t)-100;w,h=map(F,ch(p,'size')[0][1:]);n=ch(p,'net');n=n[0][2] if n and not n[0][2].startswith('unconnected-') else None
             if round(z[2]%180)==90:w,h=h,w
             PD.append((ref,p[1],n,x,y,w,h,p[3],ch(p,'layers')[0][1:]))
         for g in ch(fp,'fp_poly'):poly=[(a[0]+F(q[1])-100,a[1]+F(q[2])-100) for q in ch(ch(g,'pts')[0],'xy')]

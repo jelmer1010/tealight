@@ -75,6 +75,8 @@ for y,c1,c2,fb in((67,'C12','C11','FB1'),(74,'C14','C13','FB2')):
     w((63,y),(49,y));put(c1,'C_V',59,y+2);gnd((59,y+4));put(c2,'C_V',53,y+2);gnd((53,y+4));put(fb,'FB_H',47,y);w((45,y),(43,y));pw('VDCDC',43,y)
 w((63,79),(62,79),(62,82));w((63,80),(62,80));w((63,81),(62,81));gnd((62,82))
 lb('RFVDD',55.5,67,'n');lb('PAVDD',55.5,74,'n')
+# names for the remaining nets, so that KiCad and the board use the same ones
+for n,x,y in(('SW1',78.5,14),('SW2',61.5,52),('PROG',25.5,17),('LED_K',137,17),('DEC',58.5,59),('RF_IC',87.5,44),('RF_M',93.5,44),('RF_50',101.5,44),('ANT',107.5,44),('XI',90,52),('XO',90,56)):lb(n,x,y,'n')
 w((87,44),(89,44));put('L3','L_H',91,44);w((93,44),(97,44));put('C15','C_V',95,46);gnd((95,48));put('L4','L_H',99,44);w((101,44),(103,44));put('C16','C_H',105,44);w((107,44),(114,44));put('C17','C_V',110,46);gnd((110,48));put('AE1','ANT',114,42);w((116,44),(116,45));gnd((116,45))
 w((87,52),(95,52));w((87,56),(95,56));put('Y1','XTAL',95,54);w((97,54),(98,54),(98,56));w((97,55),(98,55));gnd((98,56))
 for n,y in(('RESETn',59),('SWCLK',61),('SWDIO',63),('DOCK',66),('PWM',68),('VSEL1',70),('VSEL2',72),('VBAT_S',74),('ISENSE',76)):w((87,y),(89,y));lb(n,89,y,'r')
@@ -95,6 +97,22 @@ P2=dict(P);P2['AE1']=('2.4 GHz','ANT_MIFA',{'1':'ANT','2':G},'Printed antenna, T
 for j,(n,x,y,d) in BP.items():P2[j]=(BPN[j],'PAD_%g'%d,{'1':n},'Contact pad, bottom side','',False)
 def pins(e):
     ref,kind,x,y,_=e;return [(n,x+px,y-py) for n,px,py,a,l,t in SY[kind][1]]
+def split():
+    """KiCad joins wires only at their ends: cut every wire where a pin or another wire touches it"""
+    r=lambda p:(round(p[0],3),round(p[1],3))
+    pts={r(z) for w_ in W_ for z in w_}|{r(p[1:]) for e in E_ for p in pins(e)};out=[]
+    for a,b in W_:
+        a,b=r(a),r(b);on=[p for p in pts if (a[0]==b[0]==p[0] and min(a[1],b[1])<=p[1]<=max(a[1],b[1])) or (a[1]==b[1]==p[1] and min(a[0],b[0])<=p[0]<=max(a[0],b[0]))]
+        on.sort(key=lambda p:math.dist(a,p));out+=list(zip(on,on[1:]))
+    W_[:]=out
+split()
+LOCAL={l[0] for l in LB if l[3]=='n'}
+def kname(n):
+    """net name as KiCad derives it from the schematic: a local label gets the sheet path"""
+    return '/'+n if n in LOCAL else n
+def open_name(ref,n):
+    kind=next(e[1] for e in E_ if e[0]==ref);t=next(p[5] for p in SY[kind][1] if p[0]==n)
+    return f'unconnected-({ref}-{t}-Pad{n})'
 def netlist():
     """nets from the drawing alone: wires, junction points, labels, power symbols"""
     par={};fd=lambda a:a if par.setdefault(a,a)==a else fd(par[a])

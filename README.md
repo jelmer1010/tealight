@@ -8,7 +8,7 @@ Rechargeable LED candle for Home Assistant: a 36 mm round board, a 902030 batter
 
 | Part | State |
 |---|---|
-| Board v3.0 | Schematic and layout drawn, not yet checked in KiCad (ERC/DRC), not ordered |
+| Board v3.0 | Schematic and layout drawn, checked in KiCad 9.0.2 (ERC/DRC), not ordered |
 | Housing | OpenSCAD model finished, not yet opened in OpenSCAD or printed |
 | Candle firmware (BLE) | Not started |
 | ESPHome controller (BLE) | Not started. The v2.5 one uses 433 MHz |

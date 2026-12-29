@@ -7,11 +7,13 @@ O='../kicad';
 if __name__=='__main__':shutil.rmtree(O,ignore_errors=True)
 os.makedirs(O+'/tealight.pretty',exist_ok=True)
 S0=100.0;DATE='2026-12-29';REV='3.0'
-nets=sorted({n for p in P2.values() for n in p[2].values() if n});ni={n:i+1 for i,n in enumerate(nets)};ROOT=U('root')
+for ref,p in P2.items(): # open pins get the name KiCad gives them
+    P2[ref]=(*p[:2],{n:v or open_name(ref,n) for n,v in p[2].items()},*p[3:])
+nets=sorted({n for p in P2.values() for n in p[2].values()});ni={n:i+1 for i,n in enumerate(nets)};ROOT=U('root')
 def eff(s,j='',hide=''):return f'(effects (font (size {f(s)} {f(s)}) (thickness {f(s*.15)})){j}{hide})'
 def fpbody(name,nm,ang,key):
     s=[]
-    nt=lambda v:f' (net {ni[v]} {q(v)})' if v else ''
+    nt=lambda v:f' (net {ni[v]} {q(kname(v))})' if v else ''
     if name.startswith('PAD_'):
         d=float(name[4:]);return [f'(pad "1" smd circle (at 0 0) (size {f(d)} {f(d)}) (layers "B.Cu" "B.Mask"){nt(nm.get("1"))} (uuid {q(U(key+"p1"))}))',f'(fp_circle (center 0 0) (end {f(d/2+.25)} 0) (stroke (width 0.05) (type solid)) (fill none) (layer "B.CrtYd") (uuid {q(U(key+"c"))}))']
     if name=='ANT_MIFA':
@@ -92,7 +94,7 @@ for l in(0,1):
 if __name__=='__main__':
     b=['(kicad_pcb (version 20240108) (generator "tealight_gen") (generator_version "8.0")','(general (thickness 0.8) (legacy_teardrops no))','(paper "A4")',f'(title_block (title "LED tealight candle") (date "{DATE}") (rev "{REV}"))',
     '(layers (0 "F.Cu" signal) (31 "B.Cu" signal) (34 "B.Paste" user) (35 "F.Paste" user) (36 "B.SilkS" user "B.Silkscreen") (37 "F.SilkS" user "F.Silkscreen") (38 "B.Mask" user) (39 "F.Mask" user) (40 "Dwgs.User" user "User.Drawings") (41 "Cmts.User" user "User.Comments") (44 "Edge.Cuts" user) (45 "Margin" user) (46 "B.CrtYd" user "B.Courtyard") (47 "F.CrtYd" user "F.Courtyard") (48 "B.Fab" user) (49 "F.Fab" user))',
-    '(setup (pad_to_mask_clearance 0.05) (allow_soldermask_bridges_in_footprints yes) (aux_axis_origin 100 100))','(net 0 "")']+[f'(net {i} {q(n)})' for n,i in ni.items()]
+    '(setup (pad_to_mask_clearance 0.05) (allow_soldermask_bridges_in_footprints yes) (aux_axis_origin 100 100))','(net 0 "")']+[f'(net {i} {q(kname(n))})' for n,i in ni.items()]
     b+=[footprint(p[1],r) for r,p in P2.items()]
     # outline: circle with a rounded notch
     hw=NW/2;r_=hw;yb=math.sqrt(BR*BR-hw*hw);yt=BR-ND+0 # notch floor is a half circle of radius 1
@@ -147,7 +149,7 @@ if __name__=='__main__':
         s.append(f'(symbol (lib_id {q("tealight:"+kd)}) (at {mm(x)} {mm(y)} 0) (unit 1) (exclude_from_sim no) (in_bom {nb}) (on_board yes) (dnp {dnp}) (uuid {q(U("sym"+ref))}) '+' '.join(f'(property {q(a)} {q(c)} (at {mm(X_)} {mm(Y_)} 0) {eff(1.27,j,h)})' for a,c,X_,Y_,h,j in pr)+' '+' '.join(f'(pin {q(m[0])} (uuid {q(U("sp"+ref+m[0]))}))' for m in SY[kd][1])+f' (instances (project "tealight" (path "/{ROOT}" (reference {q(ref)}) (unit 1)))))')
         if not pwr:
             for n,X_,Y_ in pins((ref,kd,x,y,0)):
-                if P2[ref][2].get(n) is None:s.append(f'(no_connect (at {mm(X_)} {mm(Y_)}) (uuid {q(U("nc"+ref+n))}))')
+                if P2[ref][2][n].startswith('unconnected-'):s.append(f'(no_connect (at {mm(X_)} {mm(Y_)}) (uuid {q(U("nc"+ref+n))}))')
     r=lambda p:(round(p[0],3),round(p[1],3));ends={}
     for i,(a,c) in enumerate(W_):
         s.append(f'(wire (pts (xy {mm(a[0])} {mm(a[1])}) (xy {mm(c[0])} {mm(c[1])})) (stroke (width 0) (type default)) (uuid {q(U(f"w{i}"))}))')
@@ -166,3 +168,6 @@ if __name__=='__main__':
     cl=lambda n,w_,pr:{"name":n,"clearance":.14,"track_width":w_,"via_diameter":.5,"via_drill":.3,"microvia_diameter":.3,"microvia_drill":.1,"diff_pair_gap":.25,"diff_pair_width":.2,"diff_pair_via_gap":.25,"line_style":0,"wire_width":6,"bus_width":12,"pcb_color":"rgba(0, 0, 0, 0.000)","schematic_color":"rgba(0, 0, 0, 0.000)","priority":pr}
     json.dump({"board":{"design_settings":{"defaults":{},"rules":{"min_clearance":.13,"min_track_width":.2,"min_via_diameter":.5,"min_via_annular_width":.1,"min_through_hole_diameter":.3,"min_hole_to_hole":.25,"min_hole_clearance":.2,"min_copper_edge_clearance":.3},"track_widths":[0,.2,.3,.4,.5],"via_dimensions":[{"diameter":0,"drill":0},{"diameter":.5,"drill":.3}]}},"meta":{"filename":"tealight.kicad_pro","version":1},"net_settings":{"classes":[cl("Default",.2,2147483647),cl("Power",.4,0)],"meta":{"version":3},"netclass_patterns":[{"netclass":"Power","pattern":n} for n in('GND','VBAT','VDD','VCHG','VDCDC')]},"schematic":{"legacy_lib_dir":"","legacy_lib_list":[]},"sheets":[[ROOT,"Root"]],"text_variables":{}},open(O+'/tealight.kicad_pro','w'),indent=2)
     print('written, junctions',len(J))
+    # ground fill: KiCad's own, if its Python module is there; otherwise the one calculated above stays
+    import subprocess
+    if subprocess.run(['/usr/bin/python3','fill.py',O+'/tealight.kicad_pcb']).returncode:print('NOTE: KiCad fill not used, press B in KiCad before making Gerbers')

@@ -19,10 +19,13 @@ Open `kicad/tealight.kicad_pro` in KiCad 8 or newer.
 
 ## Checked
 - 134 schematic pins against 134 board pads: no differences. No open nets and no unwanted shorts.
-- The antenna is connected to ground at one end on purpose. KiCad may mention this.
+- The antenna is connected to ground at one end on purpose.
+- KiCad 9.0.2, 29 December 2026: ERC 0 findings. DRC no unconnected pads, no clearance errors, and the net names match the schematic.
+- DRC still reports 6 overlapping courtyards around L3, L4 and C15 to C17. The radio parts are close together on purpose; the pads don't overlap. Place them carefully.
+- No via hole comes out inside a dock contact or programming pad.
 
 ## Not checked
-- KiCad was not available, so run ERC and DRC yourself before ordering.
+- Footprints against the real parts: print the board 1:1 and lay the parts on it before ordering.
 - Antenna tuning and range: only a real board can show these.
 - Firmware does not exist yet. Test it on a BGM220 Explorer Kit first.
 - No Gerber files yet: this version is for review.
