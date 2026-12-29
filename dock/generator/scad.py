@@ -12,7 +12,6 @@ for r, (x, y, a, s) in POS.items():
 pt = lambda k: [[POS[r][0], Y(POS[r][1])] for r in k]
 open('../board.scad', 'w').write(f'''// Written by generator/scad.py from the board design. Don't edit.
 pcb_x = [{X0}, {X1}]; pcb_y = [{Y(Y1)}, {Y(Y0)}]; pcb_h = 1.6;
-pcb_holes = {[[x, Y(y), r] for x, y, r in HOLES]}; // x, y, radius
 pcb_pins = {pt([f'J{i}' for i in range(1, 7)])};
 pcb_leds = {[[POS[f'D{i}'][0], Y(POS[f'D{i}'][1]-2.54)] for i in (1, 2, 3)]}; // middle lead
 pcb_wires = {pt(['J7', 'J8', 'J9', 'J10'])}; // 5 V and ground on the left, 5 V and ground on the right

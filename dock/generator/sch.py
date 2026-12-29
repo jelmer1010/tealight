@@ -37,7 +37,7 @@ for i, y in enumerate((34, 38, 42)): s.w((66, y), (68, y)); s.label(f'L{i+1}', 6
 s.text('6  Red = charging, green = full (or no candle)', 80, 24, 2.4, True)
 for i in range(3):
     x = 84+9*i; s.pw('5V', x, 30); s.put(f'R{4+i}', 'R_V', x, 32); s.w((x, 34), (x, 35)); s.put(f'D{i+1}', 'LED_RG', x, 37); s.w((x-1, 39), (x-1, 41), (x-2, 41)); s.label(f'L{i+1}', x-2, 41, 'l'); s.label(f'A{i+1}', x, 34.5); s.w((x+1, 39), (x+1, 40)); gnd((x+1, 40))
-s.text('Notes\n1. All four boards are the same. J11, R9, R10 and C2 go on one board only.\n2. R9 and R10 make any USB-C PD charger give 5 V, up to 3 A. No PD chip is needed.\n'
+s.text('Notes\n1. All boards are the same. J11, R9, R10 and C2 go on one board only.\n2. R9 and R10 make any USB-C PD charger give 5 V, up to 3 A. No PD chip is needed.\n'
        '3. A candle takes 213 mA and stops at about 21 mA. The LED turns green between 15 and 45 mA.\n4. R1, R2, R3 and R8 share one ground point, so other currents do not upset the 15 mV.\n5. Both colours share one resistor. While red is on, its 2 V is too low for green, so green goes out by itself.\n6. The fourth comparator is not used.', 6, 55, 1.6)
 s.write(O+'/dock', 'dock')
 for a, e in (('fp', 'dock.pretty'), ('sym', 'dock.kicad_sym')): open(f'{O}/{a}-lib-table', 'w').write(f'({a}_lib_table (version 7)\n  (lib (name "dock")(type "KiCad")(uri "${{KIPRJMOD}}/{e}")(options "")(descr ""))\n)\n')

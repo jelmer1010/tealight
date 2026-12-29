@@ -30,3 +30,6 @@ firmware/build/
 dock/generator/board.json
 dock/generator/route_?.json
 dock/calc/copper.json
+
+# Files of a release
+release/out/

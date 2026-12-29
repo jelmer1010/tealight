@@ -1,7 +1,7 @@
 """Routes the thin tracks of the charging strip on a 0.1 mm grid and adds ground holes. Reads board.json, writes route.json.
 usage: route.py <seconds> [seed]"""
 import sys, json, heapq, random, time, math, numpy as np
-from design import X0, X1, Y0, Y1, HOLES
+from design import X0, X1, Y0, Y1
 D = json.load(open('board.json')); g = .1; x0 = X0; NX, NY = int(round((X1-X0)/g))+1, int(round((Y1-Y0)/g))+1
 X, Y = np.meshgrid(x0+np.arange(NX)*g, Y0+np.arange(NY)*g, indexing='ij'); CL, WT, VR = .17, .2, .3
 def seg(x, y, X2, Y2, w):
@@ -19,7 +19,7 @@ for net, l, *a in D['tracks']: IT.append((net, [l], seg(*a)))
 for net, x, y in D['vias']: IT.append((net, [0, 1], seg(x, y, x, y, .6)))
 for net, l, p in D['zones']: IT.append((net, [l], poly(p)-.05))
 shell = rect(0, 56.7, 9.2, 5.4)  # metal of the USB socket: only ground below it
-edge = np.minimum.reduce([X-X0, X1-X, Y-Y0, Y1-Y]+[np.hypot(X-a, Y-b)-r for a, b, r in HOLES])
+edge = np.minimum.reduce([X-X0, X1-X, Y-Y0, Y1-Y])
 nets = sorted({p[2] for p in D['pads']}-{'GND', 'VBUS'}); nets = [n for n in nets if not n.startswith('unconnected')]
 def terminals(n):
     t = [[(l, i, j) for l in p[7] for i, j in np.argwhere((rect(*p[3:7]) if not p[8] else seg(p[3], p[4], p[3], p[4], p[5])) <= -.0 + 1e-6)] for p in D['pads'] if p[2] == n]

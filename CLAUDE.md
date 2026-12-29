@@ -7,9 +7,9 @@ Current work is v3.0. `archive/` is finished: leave it unchanged unless asked.
 1. ERC and DRC are done (KiCad 9.0.2): only 6 known courtyard overlaps around the radio parts remain. Rerun both after every board change. The ANT to GND connection is intended (antenna).
 2. Open `housing/tealight_housing.scad` in OpenSCAD, render it (F6), print `dock_test` and one shell.
 3. Before ordering: measure the LED voltage at 5 mA (`hardware/README.md`, "Not checked"). The firmware is written and goes straight onto the v3.0 board, without an Explorer Kit. It has never run on hardware.
-4. The charging dock has a first design in `dock/`, never built. Before ordering: print the board 1:1, and the tray to try the magnets, the pins and the lights.
+4. The charging dock has a first design in `dock/`, never built. Before ordering: print the board 1:1, and the tray for 3 candles to try the pins and the lights. A candle rests on the pins with only 8 g each (owner's choice, no magnets).
 5. Try the Home Assistant link with real candles: `home-assistant/README.md`. It has only run against emulated ones.
-6. Make Gerbers, BOM and placement files for ordering.
+6. Order files, STL files, firmware and the integration are in the GitHub release v3.0.0. Make a new release after changes, see "Release".
 
 ## Rules
 - Goals: long runtime first, parts under €8 per candle, 1800 K and CRI 90 or higher.
@@ -53,8 +53,15 @@ Current work is v3.0. `archive/` is finished: leave it unchanged unless asked.
 - `generator/make.sh` makes the board from `design.py`, plus the parts list and `board.scad`, and runs ERC and DRC (both must be 0). It overwrites `dock/kicad/`. `make.sh route` also searches new tracks.
 - After a change of the tracks: `/usr/bin/python3 calc/copper.py export`, then `python3 calc/copper.py`. The ground error must stay far below 15 mV. R1, R2, R3 and R8 must share one ground point.
 - After a change of the housing: `tools/export.sh <folder>`, then `tools/check.py <folder>`, then `tools/pictures.sh <folder>`. Python needs numpy, scipy, trimesh, manifold3d, vtk and Pillow.
+- `cols` in `tealight_dock.scad` is the number of boards: 4, 2 or 1. The scripts always handle all three sizes.
 - `tealight_dock.scad` includes the candle's model, so a change of the candle also changes the dock.
 - Boards must stay within 100 x 100 mm: above that the price more than doubles.
+
+## Release (`release/`)
+- `make.sh <version>` makes the four packages in `release/out` from the last commit and checks them. `print.md`, `firmware.md`, `boards.md` and `home-assistant.md` are the guides inside, `notes.md` is the text on GitHub.
+- Also set the version in `home-assistant/custom_components/tealight/manifest.json`. Mark a release as "pre-release" until a real candle has worked.
+- `firmware/flash.sh` and `home-assistant/flash-proxy.sh` must work on their own, outside the project: they are in the packages.
+- `gh` is in `~/.local/bin` on the owner's PC.
 
 ## Coordinates
 - Housing: seen from above, x to the right, y up, antenna at +y, board notch at -y, z = 0 is the table.
@@ -62,7 +69,7 @@ Current work is v3.0. `archive/` is finished: leave it unchanged unless asked.
 - Contacts, seen from above in housing coordinates: 5 V at (-7.5, -4.6), ground at (7.5, -4.6), both 6 mm.
 - Programming contacts at y = -13.5: 5V, GND, DIO, CLK, RST, empty at x = -6.35, -3.81, -1.27, 1.27, 3.81, 6.35. Each 1.9 x 3 mm.
 - Seen from below, left and right are swapped.
-- Steel washer on the candle: centre (0, 1.8), 9 mm wide. Dock: the front left candle is at 0,0 and the USB socket at -y.
+- Dock: the front left candle is at 0,0 and the USB socket at -y.
 
 ## Known limits
 - 902030 cells vary. The shell takes up to about 30.4 mm length at 20 mm width.

@@ -12,15 +12,15 @@ candles  ~~Bluetooth~~  ESP32-C3 with ESPHome  ~~Wi-Fi~~  Home Assistant with th
 
 An ESP32-C3 board is enough. It knows nothing about candles, so it needs no change when you add more.
 
-1. Copy `secrets.example.yaml` to `secrets.yaml` and fill it in. Git ignores that file.
-2. Install [ESPHome](https://esphome.io/guides/installing_esphome) and connect the ESP32 with USB.
-3. Write it to the board:
+1. Connect the ESP32 with USB and run in this folder, on Linux or macOS:
 
 ```bash
-esphome run tealight-proxy.yaml
+./flash-proxy.sh
 ```
 
-4. Home Assistant finds the new ESPHome device. Add it, with the `api_key` from `secrets.yaml`.
+It asks for your Wi-Fi, installs ESPHome if you don't have it, builds and writes. The first time takes longer: it downloads about 4 GB. Your Wi-Fi password and the passwords of the proxy go into `secrets.yaml`, which Git ignores. If you use ESPHome already: copy `secrets.example.yaml` to `secrets.yaml`, fill it in and run `esphome run tealight-proxy.yaml`.
+
+2. Home Assistant finds the new ESPHome device. Add it, with the key that the script shows. It is also in `secrets.yaml` as `api_key`.
 
 For a second one, change `name` and `friendly_name` at the top of the file first. If you already have an ESPHome Bluetooth proxy with `active: true`, that works too. Add the `build_flags` from our file to it, otherwise it hears only half of the broadcasts while it connects.
 

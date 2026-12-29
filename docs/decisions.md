@@ -12,7 +12,6 @@ Goals: long runtime, under €8 in parts per candle, 1800 K light with CRI 90 or
 | Charger | TP4057 | Cheap and small. No charge LED on the candle |
 | Charge indication | In the dock, from the current it delivers | Saves parts in the candle |
 | Charge current | 213 mA | 12 candles stay within the 3 A that a cheap USB-C power supply gives at 5 V |
-| Hold in the dock | Wide M3 steel washer under the board | About €0.02. The two spring pins would push the light candle up |
 | LED | L128-1890HA35000B1, 1800 K, CRI 90 | |
 | Battery | 902030, 500 mAh, with protection board | Easy to find, about €2 |
 | Contacts | Two 6 mm pads and an index groove in the housing | Replaces the concentric rings of v2.5 |
@@ -20,7 +19,7 @@ Goals: long runtime, under €8 in parts per candle, 1800 K light with CRI 90 or
 | Board | 36 mm, 2 layers, 0.8 mm | |
 | Antenna matching | The circuit and values of the chip's data sheet | Our first version differed and lost about 0.3 dB on paper |
 
-Parts cost is €5.55 per candle, of which €0.80 for the board is an estimate. Shell, wire, shipping and VAT are not included.
+Parts cost is €5.53 per candle, of which €0.80 for the board is an estimate. Shell, wire, shipping and VAT are not included.
 
 ## Firmware (29 December 2026)
 
@@ -65,14 +64,15 @@ First design, not built. More in [`../dock/README.md`](../dock/README.md).
 
 | Subject | Choice | Reason |
 |---|---|---|
-| Boards | Four identical ones of 28 x 96.8 mm, for 3 candles each | Within the cheap 100 x 100 mm offer: five for $2.10. One large board was $10.40, separate small boards for the pins about $5 on top of a main board |
+| Sizes | For 12, 6 and 3 candles, with 4, 2 and 1 board | Owner's choice. One model makes all three |
+| Boards | Identical ones of 28 x 96.8 mm, for 3 candles each | Within the cheap 100 x 100 mm offer: five for $2.10. One large board was $10.40, separate small boards for the pins about $5 on top of a main board |
 | Power | 5 V, 3 A from a USB-C PD charger, asked for with two resistors | A higher voltage needs a PD chip and a converter. The candles need 5 V |
 | Charge light | A red/green 3 mm LED per candle, in its front right corner | Owner's choice. A full candle can be swapped at a glance |
 | Two colours | One resistor for both. Red takes the voltage away from green | No extra parts. An empty place is green too |
 | Measuring | 0.5 Ω in the ground wire and an LM339 per board | Common, cheap parts. The charger chip has a status pin, but that would need a third contact |
 | Ground | The measuring resistors share one ground point | The current of the other boards shifted the level by up to 42 mV in the first layout, now 0.1 mV |
-| Holding the candle | 8 x 2 mm magnet below, steel washer on the candle | No clips, and it works with one hand |
-| Spring pins | Two per candle, 3 mm high | The index groove already prevents a reversed contact |
+| Holding the candle | Its own weight, no magnets | Owner's choice. About 8 g per pin by calculation: the candle rests on the tips of the pins. The first design had magnets and a steel washer |
+| Spring pins | Two per candle, 0.4 mm higher than the contacts | High enough to touch with all tolerances, low enough to lean only 1 degree. The index groove prevents a reversed contact |
 
 ## Radio options compared
 
@@ -92,15 +92,17 @@ Estimates at 4 hours a day, 90% brightness and 400 to 450 mAh usable. The script
 | Matter over Thread, ESP32-C6, asks every 15 s | 23–25 days | about €5.90 |
 | Same, asks every 1 to 2 s | 18–22 days | about €5.90 |
 
-These costs were estimated before the board was drawn. The finished BOM comes to €5.55.
+These costs were estimated before the board was drawn. The finished BOM comes to €5.53.
 The ESP32-H21 may be an option later. It was not on sale when this was decided.
 
 ## Housing
 
 - 39 mm across, the same width as the IKEA SKATGÅS tealight. The shape is our own.
+- The flame is 25 mm high and 8.6 mm wide on a 3 mm wick, 43 mm in total. It was 12 mm. The example is the rechargeable set of 4 with charging dock from HEMA: about 26 x 9 mm on a wick of almost 4 mm, measured from its photos.
+- The flame is hollow above the LED, so the light also reaches the tip.
 - The board snaps in from below. A key in the shell fits the board notch.
 - The dock key fits one position only, so 5 V can't reach the wrong pad.
-- The rim keeps the contacts 1 mm above the table. The washer for the dock is 0.8 mm thick, so it stays clear of the table too.
+- The rim keeps the contacts 1 mm above the table.
 - Snaps sit at the front and back, clear of the battery corners.
 
 ## Earlier versions

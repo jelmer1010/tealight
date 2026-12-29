@@ -106,8 +106,7 @@ if __name__=='__main__':
     b.append(f'(gr_line (start {f(S0-hw)} {f(S0+yb)}) (end {f(S0-hw)} {f(S0+yc)}) (stroke (width 0.1) (type default)) (layer "Edge.Cuts") (uuid {q(U("e2"))}))')
     b.append(f'(gr_arc (start {f(S0-hw)} {f(S0+yc)}) (mid {f(S0)} {f(S0+yc-r_)}) (end {f(S0+hw)} {f(S0+yc)}) (stroke (width 0.1) (type default)) (layer "Edge.Cuts") (uuid {q(U("e3"))}))')
     b.append(f'(gr_line (start {f(S0+hw)} {f(S0+yc)}) (end {f(S0+hw)} {f(S0+yb)}) (stroke (width 0.1) (type default)) (layer "Edge.Cuts") (uuid {q(U("e4"))}))')
-    from labels import LAB,RING
-    b.append(f'(gr_circle (center {f(S0+RING[0])} {f(S0+RING[1])}) (end {f(S0+RING[0]+RING[2])} {f(S0+RING[1])}) (stroke (width 0.15) (type default)) (fill no) (layer "B.SilkS") (uuid {q(U("washer"))}))')
+    from labels import LAB
     for i,(t,x,y,a,lay,z) in enumerate(LAB):b.append(f'(gr_text {q(t)} (at {f(S0+x)} {f(S0+y)}{" "+str(a) if a else ""}) (layer "{lay}.SilkS") (uuid {q(U(f"lb{i}"))}) {eff(z," (justify mirror)" if lay=="B" else "")})')
     b.append(f'(gr_rect (start {S0-15} {S0-10}) (end {S0+15} {S0+10}) (stroke (width 0.1) (type dash)) (fill none) (layer "Dwgs.User") (uuid {q(U("bat"))}))');b.append(f'(gr_text "battery 902030 above this area" (at 100 91) (layer "Dwgs.User") (uuid {q(U("batt"))}) {eff(.8)})')
     for i,(n,l,A,B,wd) in enumerate(TR):b.append(f'(segment (start {f(S0+A[0])} {f(S0+A[1])}) (end {f(S0+B[0])} {f(S0+B[1])}) (width {f(wd)}) (layer "{["F.Cu","B.Cu"][l]}") (net {ni[n]}) (uuid {q(U(f"t{i}"))}))')

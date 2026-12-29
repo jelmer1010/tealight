@@ -73,12 +73,10 @@ class Maker:
                 p.SetNet(s.net(con[r, p.GetNumber()]))
                 if p.GetNumber() == 'S1': p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
             fp.SetExcludedFromBOM(not PARTS[r][2])
-        for x, y, r in HOLES:
-            e = pcbnew.PCB_SHAPE(s.b, pcbnew.SHAPE_T_CIRCLE); e.SetCenter(P(x, y)); e.SetEnd(P(x+r, y)); e.SetLayer(pcbnew.Edge_Cuts); e.SetWidth(FromMM(.1)); s.b.Add(e)
         for a, c in (((X0, Y0), (X1, Y0)), ((X1, Y0), (X1, Y1)), ((X1, Y1), (X0, Y1)), ((X0, Y1), (X0, Y0))):
             e = pcbnew.PCB_SHAPE(s.b, pcbnew.SHAPE_T_SEGMENT); e.SetStart(P(*a)); e.SetEnd(P(*c)); e.SetLayer(pcbnew.Edge_Cuts); e.SetWidth(FromMM(.1)); s.b.Add(e)
     def power(s):
-        # VBUS: a wide area on top from the USB socket to the wire pads, around the hole for the magnet
+        # VBUS: a wide area on top from the USB socket to the wire pads
         s.zone('VBUS', F, [(-8.8, 24), (18.4, 24), (18.4, 29.2), (15.6, 29.2), (15.6, 50), (3.6, 50), (3.6, 53.2), (-3.6, 53.2), (-3.6, 50), (-5.8, 50), (-5.8, 29.2), (-8.8, 29.2)], 5, .25, True)
         for q in (-1, 1): s.track('VBUS', B, .6, (q*1.52, 52.9), (q*1.52, 51.6), (q*3.1, 51.6)); s.via('VBUS', (q*1.52, 51.6), (q*2.3, 51.6), (q*3.1, 51.6))
         s.track('VBUS', B, 1.2, (-.1, 21.3), (-.1, 25.2), (1.5, 25.2)); s.via('VBUS', (-.1, 25.2), (.7, 25.2), (1.5, 25.2)); s.track('VBUS', B, .5, (6.9, 49.45), (8.4, 48.9)); s.via('VBUS', (8.4, 48.9))
