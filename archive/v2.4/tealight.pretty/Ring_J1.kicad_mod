@@ -1,0 +1,8 @@
+(footprint "Ring_J1"
+  (version 20240108) (generator "tealight_gen") (generator_version "8.0")
+  (layer "B.Cu")
+  (property "Reference" "REF**" (at 0 0 0) (layer "B.Fab") (uuid "65e76d27-1e77-5858-9f33-a9d9fe14134a") (effects (font (size 0.6 0.6) (thickness 0.09)) (justify mirror)))
+  (property "Value" "Ring_J1" (at 0 1 0) (layer "B.Fab") (hide yes) (uuid "b21960c2-883b-576e-b6e5-d2f03daed01f") (effects (font (size 0.5 0.5) (thickness 0.075)) (justify mirror)))
+  (attr smd exclude_from_pos_files exclude_from_bom)
+  (pad "1" smd circle (at 0 0) (size 5.0 5.0) (layers "B.Cu" "B.Mask") (uuid "aed2c5f9-7970-5932-9308-86a91a4d7805"))
+)

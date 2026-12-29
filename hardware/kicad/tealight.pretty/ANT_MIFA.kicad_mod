@@ -1,0 +1,13 @@
+(footprint "ANT_MIFA"
+  (version 20240108) (generator "tealight_gen") (generator_version "8.0")
+  (layer "F.Cu")
+  (descr "Printed 2.4 GHz antenna, dimensions from Texas Instruments AN043 (SWRA117D)")
+  (property "Reference" "REF**" (at 0 0 0) (layer "F.Fab") (uuid "078c08a4-c27a-53b1-8bf1-52a295d767c5") (effects (font (size 0.5 0.5) (thickness 0.075))))
+  (property "Value" "ANT_MIFA" (at 0 1 0) (layer "F.Fab") (hide yes) (uuid "32753eb5-ec27-51c0-aff6-a82d174c0869") (effects (font (size 0.5 0.5) (thickness 0.075))))
+  (net_tie_pad_groups "1,2")
+  (attr smd exclude_from_pos_files exclude_from_bom)
+  (fp_poly (pts (xy 2.45 -2.51) (xy 4.45 -2.51) (xy 4.45 -5.15) (xy 7.15 -5.15) (xy 7.15 -2.51) (xy 9.15 -2.51) (xy 9.15 -5.15) (xy 11.85 -5.15) (xy 11.85 -0.71) (xy 11.35 -0.71) (xy 11.35 -4.65) (xy 9.65 -4.65) (xy 9.65 -2.01) (xy 6.65 -2.01) (xy 6.65 -4.65) (xy 4.95 -4.65) (xy 4.95 -2.01) (xy 1.95 -2.01) (xy 1.95 -4.65) (xy 0.25 -4.65) (xy 0.25 0.25) (xy -0.25 0.25) (xy -0.25 -4.65) (xy -1.65 -4.65) (xy -1.65 0.25) (xy -2.55 0.25) (xy -2.55 -5.15) (xy 2.45 -5.15)) (stroke (width 0) (type solid)) (fill solid) (layer "F.Cu") (uuid "8db14bde-a102-5bab-b4e0-986897f71575"))
+  (pad "1" connect rect (at 0 0) (size 0.5 0.5) (layers "F.Cu") (uuid "ac5e5b40-ce1f-5f2b-8431-1b618b0333c2"))
+  (pad "2" thru_hole circle (at -2.1 0) (size 0.5 0.5) (drill 0.3) (layers "*.Cu") (zone_connect 2) (uuid "58340400-a62d-535c-bb32-aebe172b6b95"))
+  (fp_rect (start -3.2 -5.6) (end 12.3 0.35) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (uuid "ee87ed29-c864-5b97-83bd-8770c2e84c23"))
+)

@@ -1,0 +1,11 @@
+(footprint "0805"
+  (version 20240108) (generator "tealight_gen") (generator_version "8.0")
+  (layer "F.Cu")
+  (property "Reference" "REF**" (at 0 0 0) (layer "F.Fab") (uuid "5385dcd2-0fa6-52d8-bf9b-5a3d53dadf87") (effects (font (size 0.5 0.5) (thickness 0.075))))
+  (property "Value" "0805" (at 0 1 0) (layer "F.Fab") (hide yes) (uuid "e0d954aa-a8db-54d7-92b4-9ae647bb5c24") (effects (font (size 0.5 0.5) (thickness 0.075))))
+  (attr smd)
+  (fp_rect (start -1.7 -0.875) (end 1.7 0.875) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (uuid "2667e4a0-a10b-55ce-9bd0-ac2bccd4a42c"))
+  (fp_rect (start -1 -0.625) (end 1 0.625) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab") (uuid "c9e5bd54-98e3-5729-ad7f-952a616b8007"))
+  (pad "1" smd roundrect (at -1 0) (size 1.15 1.4) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.2) (uuid "2a55d880-a6e7-5e98-a1cc-99c929933807"))
+  (pad "2" smd roundrect (at 1 0) (size 1.15 1.4) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.2) (uuid "97814c3b-9d01-56db-a42f-863a0d82594e"))
+)

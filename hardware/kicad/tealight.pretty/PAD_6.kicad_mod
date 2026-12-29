@@ -1,0 +1,9 @@
+(footprint "PAD_6"
+  (version 20240108) (generator "tealight_gen") (generator_version "8.0")
+  (layer "B.Cu")
+  (property "Reference" "REF**" (at 0 0 0) (layer "B.Fab") (uuid "dfd9f9b7-a38c-5593-b4eb-32b22cd35b42") (effects (font (size 0.5 0.5) (thickness 0.075)) (justify mirror)))
+  (property "Value" "PAD_6" (at 0 1 0) (layer "B.Fab") (hide yes) (uuid "cd51e320-ef81-59fd-876b-f6044e8a3f1e") (effects (font (size 0.5 0.5) (thickness 0.075)) (justify mirror)))
+  (attr smd exclude_from_pos_files exclude_from_bom)
+  (pad "1" smd circle (at 0 0) (size 6 6) (layers "B.Cu" "B.Mask") (uuid "2afa2778-36a3-544e-a00b-e20f14d84fc7"))
+  (fp_circle (center 0 0) (end 3.25 0) (stroke (width 0.05) (type solid)) (fill none) (layer "B.CrtYd") (uuid "daed13af-5c11-528f-9aa4-6adc7372b4e0"))
+)

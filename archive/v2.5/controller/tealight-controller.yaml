@@ -1,0 +1,177 @@
+# LED tealight controller (beta): ESP32-C3 + CC1101 module, for Home Assistant.
+# Keep tealight_protocol.h and candle.yaml in the same folder.
+substitutions:
+  house: "0x5C"          # pick your own number, 0x00..0xFF. Pair again after changing it.
+
+esphome:
+  name: tealight-controller
+  friendly_name: Tealights
+  includes:
+    - tealight_protocol.h
+  on_boot:
+    - priority: -100
+      then:
+        - cc1101.set_idle: radio
+        - delay: 3s
+        - lambda: tealight::queue.start(${house});
+
+esp32:
+  board: esp32-c3-devkitm-1
+  variant: esp32c3
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: "Tealight controller"
+    password: !secret fallback_password
+
+captive_portal:
+
+# ---- radio -------------------------------------------------------------
+# CC1101 module   1 GND   2 VCC (3.3 V only)   3 GDO0   4 CSN
+#                 5 SCK   6 MOSI               7 MISO   8 GDO2 (not used)
+spi:
+  clk_pin: GPIO4
+  miso_pin: GPIO5
+  mosi_pin: GPIO6
+
+cc1101:
+  id: radio
+  cs_pin: GPIO7
+  frequency: 433.92MHz
+  modulation_type: ASK/OOK
+  output_power: 10          # dBm; about the 10 mW allowed in the EU on this band
+  # Do not add gdo0_pin here: it conflicts with the transmitter pin below.
+
+remote_transmitter:
+  id: transmitter
+  pin: GPIO3                # to GDO0
+  carrier_duty_percent: 100%
+  non_blocking: true
+  on_transmit:
+    - cc1101.begin_tx: radio
+  on_complete:
+    - cc1101.set_idle: radio
+    - lambda: tealight::queue.done();
+
+interval:
+  - interval: 50ms
+    then:
+      - if:
+          condition:
+            lambda: return tealight::queue.next(millis());
+          then:
+            - lambda: |-
+                const auto &m = tealight::queue.message();
+                ESP_LOGI("tealight", "Send: command %u, channel %u, brightness %u, flicker %u",
+                         m.command, m.channel, m.brightness, m.flicker);
+            - remote_transmitter.transmit_raw:
+                transmitter_id: transmitter
+                code: !lambda return tealight::queue.pulses();
+                repeat:
+                  times: !lambda return tealight::REPEATS;
+                  wait_time: 0us
+
+# ---- candles -----------------------------------------------------------
+packages:
+  candle_1: !include {file: candle.yaml, vars: {channel: 1, name: "Candle 1"}}
+  candle_2: !include {file: candle.yaml, vars: {channel: 2, name: "Candle 2"}}
+  candle_3: !include {file: candle.yaml, vars: {channel: 3, name: "Candle 3"}}
+  candle_4: !include {file: candle.yaml, vars: {channel: 4, name: "Candle 4"}}
+  candle_5: !include {file: candle.yaml, vars: {channel: 5, name: "Candle 5"}}
+  candle_6: !include {file: candle.yaml, vars: {channel: 6, name: "Candle 6"}}
+  candle_7: !include {file: candle.yaml, vars: {channel: 7, name: "Candle 7"}}
+
+# ---- all candles at once (channel 0) ------------------------------------
+light:
+  - platform: monochromatic
+    id: candle_all
+    name: "All candles"
+    icon: mdi:candelabra
+    output: candle_all_output
+    gamma_correct: 1.0
+    default_transition_length: 0s
+    restore_mode: RESTORE_DEFAULT_OFF
+
+output:
+  - platform: template
+    id: candle_all_output
+    type: float
+    write_action:
+      - lambda: tealight::queue.brightness(0, state);
+      - script.execute: copy_to_all
+
+number:
+  - platform: template
+    id: flicker_all
+    name: "All candles flicker"
+    icon: mdi:fire
+    unit_of_measurement: "%"
+    min_value: 0
+    max_value: 100
+    step: 5
+    optimistic: true
+    restore_value: true
+    initial_value: 50
+    on_value:
+      - lambda: tealight::queue.flicker(0, x);
+      - script.execute: copy_to_all
+
+button:
+  - platform: template
+    name: "Store all candles"
+    icon: mdi:sleep
+    entity_category: config
+    on_press:
+      - lambda: tealight::queue.store(0);
+      - light.turn_off: candle_all
+  - platform: template
+    name: "Send all settings again"
+    icon: mdi:refresh
+    entity_category: config
+    on_press:
+      - lambda: tealight::queue.resend();
+
+script:
+  # Shows the "all candles" setting on every separate light, without sending it again.
+  - id: copy_to_all
+    mode: restart
+    then:
+      - if:
+          condition:
+            lambda: return tealight::queue.started();
+          then:
+            - lambda: |-
+                tealight::queue.mirror(true);
+                const bool on = id(candle_all).remote_values.is_on();
+                const float level = id(candle_all).remote_values.get_brightness();
+                light::LightState *lights[] = {id(candle_1), id(candle_2), id(candle_3), id(candle_4),
+                                               id(candle_5), id(candle_6), id(candle_7)};
+                for (auto *l : lights) {
+                  auto call = l->make_call();
+                  call.set_state(on);
+                  if (on)
+                    call.set_brightness(level);
+                  call.perform();
+                }
+                if (on) {
+                  number::Number *flickers[] = {id(flicker_1), id(flicker_2), id(flicker_3), id(flicker_4),
+                                                id(flicker_5), id(flicker_6), id(flicker_7)};
+                  for (auto *f : flickers)
+                    f->publish_state(id(flicker_all).state);
+                }
+            - delay: 200ms
+            - lambda: tealight::queue.mirror(false);

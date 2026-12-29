@@ -1,0 +1,24 @@
+References,Qty,Value,Package,Manufacturer part,Description,Supplier,Order number,Unit price,Currency,Price basis,EUR per candle,Alternative,Fit,Footprint
+D1,1,B5819W,SOD-123,B5819W SL,Schottky 40V 1A,LCSC,C8598,0.028,USD,listed,0.024,,Yes,tealight:SOD-123
+U1,1,TP4057,SOT-23-6,TP4057 (TPOWER),"Li-ion charger, 4.2 V TPOWER version",LCSC,C440390,0.0734,USD,"listed, 10+",0.063,,Yes,tealight:SOT-23-6
+C1 C2 C4,3,10u,0805,CL21A106KAYNNNE,X5R 25V,LCSC,C15850,0.08,USD,listed,0.206,,Yes,tealight:C_0805
+R2,1,4.3k,0603,0603WAF4301T5E,Charge current about 233 mA,LCSC,C23159,0.0018,USD,listed,0.002,,Yes,tealight:R_0603
+R3 R4 R1,3,470,0603,0603WAF4700T5E,Red LED current; Green LED current; UPDI series,LCSC,C23179,0.0023,USD,listed,0.006,,Yes,tealight:R_0603
+DS1,1,RED/GREEN,"1210, 4 pads",LTST-C155KGJRKT,"Bi-colour 1210, red=charging green=full",LCSC,C115448,0.08,USD,estimate; volume price $0.032,0.069,"TME, about $0.13",Yes,tealight:LED_1210_4P
+BT1,1,LiPo 500mAh,"off-board, wired",902030 500mAh with PCM,"902030 protected LiPo, wire pads: 1=+ 2=-",Your source,,2.0,EUR,your figure,2.000,,Yes,tealight:WirePads
+R5 R7 R8,3,10k,0603,0603WAF1002T5E,"Dock sense divider; Target voltage sense, limits short current; SDA pull-up",LCSC,C25804,0.0018,USD,listed,0.005,,Yes,tealight:R_0603
+R6,1,15k,0603,0603WAF1502T5E,Dock sense divider,LCSC,C22809,0.002,USD,estimate,0.002,,Yes,tealight:R_0603
+U2,1,XC6206P332MR,SOT-23,XC6206P332MR-G,"3.3 V LDO, 1 uA quiescent",LCSC,C5446,0.1118,USD,"listed, 5+",0.096,,Yes,tealight:SOT-23
+U3,1,ATtiny412-SSN,SOIC-8,ATTINY412-SSN,MCU,Farnell,3018708,0.349,GBP,"listed, 1+",0.401,"Mouser ATTINY412-SSN, EUR 0.497",Yes,tealight:SOIC-8
+C5 C7,2,100n,0603,CC0603KRX7R9BB104,MCU bypass X7R; RF bypass X7R,LCSC,C14663,0.014,USD,listed,0.024,,Yes,tealight:R_0603
+U4,1,CMT2210LB,SOIC-8,CMT2210LB-ESR,433.92 MHz OOK receiver,LCSC,C177240,0.3,USD,estimate; volume price $0.155,0.258,,Yes,tealight:SOIC-8
+C8,1,1n,0603,CL10B102KB8NNNC,RF bypass,LCSC,C1588,0.0089,USD,listed,0.008,,Yes,tealight:R_0603
+Y1,1,27.1383MHz,"3225, 4 pads",3225-27.1383-20-10-10/A,"3.2x2.5 mm crystal, 10 ppm",LCSC,C2981696,0.0954,USD,"listed, 5+",0.082,"LCSC 3TJ427138NYFBC, 12 pF",Yes,tealight:XTAL_3225
+L3,1,39nH,0603,SDCL1608C39NJTDF,"RF match, start value",LCSC,C74308,0.0111,USD,"listed, 20+",0.010,,Yes,tealight:R_0603
+C12,1,10p,0603,CL10C100JB8NNNC,"RF match C0G, start value",LCSC,C1634,0.01,USD,estimate,0.009,,Yes,tealight:R_0603
+L2,1,0R,0603,0603WAF0000T5E,"Antenna series match, 0R until tuned",LCSC,C21189,0.003,USD,estimate,0.003,,Yes,tealight:R_0603
+C13,1,DNP,0603,,Antenna shunt match,,,,,,0.00,,DNP,tealight:R_0603
+R11,1,100,0603,0603WAF1000T5E,"Flame LED current, tune on bench",LCSC,C22775,0.002,USD,estimate,0.002,,Yes,tealight:R_0603
+LED1,1,L128-1890HA35000B1,"off-board, wired",L128-1890HA35000B1,1800K LED on wick wires: 1=K 2=A,Mouser,997-L1281890HA35B1,0.196,GBP,"listed, 1+",0.225,"DigiKey, $0.22; LCSC C17341625 out of stock",Yes,tealight:WirePads
+PCB,1,"36 mm round, 4-layer, ENIG",,,,PCB maker,,1.5,EUR,"estimate, small quantity",1.500,,Yes,
+,,,,,"Total excluding shell, wire, shipping, VAT and minimum quantities. Assumes USD 0.86 and GBP 1.15 to EUR.",,,,,,4.99,,,

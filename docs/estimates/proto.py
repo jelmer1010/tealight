@@ -1,0 +1,15 @@
+import io,contextlib
+with contextlib.redirect_stdout(io.StringIO()): exec(open('compare.py').read())
+V=(.46,2.7,.90)
+A=5.11-.60-.52   # proposal without MCU and radio
+def r(n,radio,ml,mo,price,v=V): d=days(n,radio,ml,mo,*v); print(f'     BOM about EUR {A+price:.2f}')
+r('FSK 433, ATtiny816 + CMT2219A',f,15,1.2,1.12)
+r('FSK 433 two-way, CMT2300A',t,15,1.2,.60+.92+.06)
+r('BLE EFR32BG22, link 1 s, low-power timer PWM',10,30,1.5,1.42*E)
+r('BLE EFR32BG22, pessimistic 20 uA radio, 100 uA lit',20,100,1.5,1.42*E)
+r('BLE CH592F, PWM keeps its clock on (1.1 mA lit)',12,1100,1.5,.6741*E)
+r('BLE CH592F + ATtiny412 as PWM',12,40,2.5,.6741*E+.40)
+r('Thread nRF54L05, 1 s poll 16.3 uA',14.3,40,2.0,3.644*E)
+r('Thread ESP32-H2FH4S price only',14.3,40,2.0,2.338*E)
+W=(.46,3.1,.92)
+for dt,i in(('DTIM1',1400),('DTIM3',620),('DTIM10',310)): r('WiFi ESP32-C3 '+dt,i,0,0,1.9667*E,W)

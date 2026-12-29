@@ -1,0 +1,9 @@
+off: receiver 33 uA + processor 11 uA + regulator 1 uA = 45 uA; receiver on 11.0 ms/s
+stored: processor 0.1 uA + regulator 1 uA -> 47 years on paper; self-discharge decides
+LED peak current 5.2 mA; 4 hours lit per day
+brightness 100 %: LED 4.20 mA average, total 4.27 mA lit, 18.0 mAh/day -> 22-25 days (400-450 mAh usable), 94-105 h continuous
+brightness  90 %: LED 3.46 mA average, total 3.52 mA lit, 15.0 mAh/day -> 27-30 days (400-450 mAh usable), 114-128 h continuous
+brightness  80 %: LED 2.72 mA average, total 2.78 mA lit, 12.0 mAh/day -> 33-37 days (400-450 mAh usable), 144-162 h continuous
+brightness  70 %: LED 2.17 mA average, total 2.23 mA lit, 9.8 mAh/day -> 41-46 days (400-450 mAh usable), 179-201 h continuous
+brightness  50 %: LED 1.18 mA average, total 1.25 mA lit, 5.9 mAh/day -> 68-76 days (400-450 mAh usable), 321-361 h continuous
+brightness  30 %: LED 0.49 mA average, total 0.56 mA lit, 3.1 mAh/day -> 128-144 days (400-450 mAh usable), 719-809 h continuous

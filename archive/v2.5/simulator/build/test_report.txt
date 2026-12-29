@@ -1,0 +1,60 @@
+ok     unpaired candle breathes during the pairing window - 7 breaths in 15 s, peak 0.35
+ok     then burns as a normal candle - 0.66
+ok     power-up: no illegal instruction, address or clock 
+ok     PAIR stores channels 1-7 and blinks the channel number - 7/7
+ok     PAIR after the window is ignored 
+ok     PAIR inside the window changes the channel 
+ok     PAIR with channel 0 is refused 
+ok     an unpaired candle ignores SET 
+ok     pairing survives power loss 
+ok     SET brightness 120, flicker 0 
+ok     other channel ignored 
+ok     other house ignored 
+ok     wrong checksum ignored 
+ok     broadcast accepted 
+ok     brightness 0 switches the LED off 
+ok     and on again 
+ok     commands: no illegal instruction, address or clock 
+ok     flicker 0 gives steady light, also while the radio listens - largest change below 40 Hz: 4.3 %
+ok     brightness rises evenly - 0.008 0.008 0.023 0.039 0.063 0.125 0.235 0.352 0.531 0.687 0.835
+ok     400 commands, clock errors up to 10 %, distorted pulses: all received - 0 missed, reaction 0.52 s average, 1.12 s worst
+ok     same with a foreign pulse about every 60 ms - 100 % received from one burst
+ok     5 minutes of radio noise changes nothing 
+ok     noise hardly lengthens listening - receiver on 11.1 ms per second
+ok     noise: no illegal instruction, address or clock 
+ok     120 badly damaged bursts: only intact messages accepted - state {'on': 1, 'bri': 230, 'flick': 128, 'stored': 0, 'check': 61}
+ok     damaged bursts: no illegal instruction, address or clock 
+ok     LED goes out when docked - after 0.39 s
+ok     settings are received while docked, LED stays off 
+ok     undocking opens the pairing window 
+ok     then resumes the last setting - 0.105
+ok     bouncing contacts while docking are filtered 
+ok     docking: no illegal instruction, address or clock 
+ok     a candle that was off stays off after charging 
+ok     STORE: power-down 
+ok     stays asleep for 2 minutes, ignores SET - CPU current 0.10 uA
+ok     a touch shorter than 0.1 s does not wake it 
+ok     docking wakes it, LED off 
+ok     undocking: burns again 
+ok     storage: no illegal instruction, address or clock 
+ok     STORE is ignored while docked 
+ok     3.05 V: keeps burning 
+ok     2.95 V: switches off to protect the battery - after 36 s
+ok     charging wakes it 
+ok     burns after charging 
+ok     starting with an empty battery: sleeps at once 
+ok     low battery: no illegal instruction, address or clock 
+ok     a crash is ended by the watchdog within 4.5 s 
+ok     and the last setting is kept, without a pairing window 
+ok     no further resets 
+ok     10 minutes: every tick handled - 76800 of 76800
+ok     no watchdog reset 
+ok     stack never reaches the variables - 107 bytes free
+ok     LED never sticks on or off - longest pulse 3.1 ms
+ok     long run: no illegal instruction, address or clock 
+ok     brightness 240 with strong flicker: every tick handled - 30720 of 30720
+ok     brightness 255 with strong flicker: every tick handled - 30720 of 30720
+ok     pulses from the ESP32's own code are understood by the candle - 20/20
+ok     tests ran through all of the code - 1549 of 1560 instructions; not run: 68 2cc 2ce 3f0 3f2 692 6e6 7b4 a30 e0c e0e
+
+58 of 58 checks passed

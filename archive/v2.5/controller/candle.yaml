@@ -1,0 +1,47 @@
+# One candle channel. Included once per channel by tealight-controller.yaml.
+light:
+  - platform: monochromatic
+    id: candle_${channel}
+    name: "${name}"
+    icon: mdi:candle
+    output: candle_${channel}_output
+    gamma_correct: 1.0            # the candle does this itself
+    default_transition_length: 0s # the candle fades by itself
+    restore_mode: RESTORE_DEFAULT_OFF
+
+output:
+  - platform: template
+    id: candle_${channel}_output
+    type: float
+    write_action:
+      - lambda: tealight::queue.brightness(${channel}, state);
+
+number:
+  - platform: template
+    id: flicker_${channel}
+    name: "${name} flicker"
+    icon: mdi:fire
+    unit_of_measurement: "%"
+    min_value: 0
+    max_value: 100
+    step: 5
+    optimistic: true
+    restore_value: true
+    initial_value: 50
+    on_value:
+      - lambda: tealight::queue.flicker(${channel}, x);
+
+button:
+  - platform: template
+    name: "${name} pair"
+    icon: mdi:link-variant
+    entity_category: config
+    on_press:
+      - lambda: tealight::queue.pair(${channel});
+  - platform: template
+    name: "${name} store"
+    icon: mdi:sleep
+    entity_category: config
+    on_press:
+      - lambda: tealight::queue.store(${channel});
+      - light.turn_off: candle_${channel}

@@ -1,0 +1,11 @@
+(footprint "WirePads"
+  (version 20240108) (generator "tealight_gen") (generator_version "8.0")
+  (layer "F.Cu")
+  (property "Reference" "REF**" (at 0 0 0) (layer "F.Fab") (uuid "9660c885-d1cf-5bc7-a533-71d9244bea54") (effects (font (size 0.6 0.6) (thickness 0.09))))
+  (property "Value" "WirePads" (at 0 1 0) (layer "F.Fab") (hide yes) (uuid "58524627-b711-5255-8d42-fd59dc65a95c") (effects (font (size 0.5 0.5) (thickness 0.075))))
+  (attr smd)
+  (fp_rect (start -1.95 -0.95) (end 1.95 0.95) (stroke (width 0.05) (type solid)) (fill none) (layer "F.CrtYd") (uuid "ab5887cb-5434-50ad-ad14-101f429cf6f4"))
+  (fp_rect (start -1.65 -0.75) (end 1.65 0.75) (stroke (width 0.1) (type solid)) (fill none) (layer "F.Fab") (uuid "faac5d6c-5567-5770-bc91-8fd7e130a6b4"))
+  (pad "1" smd rect (at -1.1 0) (size 1.5 1.7) (layers "F.Cu" "F.Mask") (uuid "5b978999-0bfb-5526-8dc0-9575f5bf110c"))
+  (pad "2" smd roundrect (at 1.1 0) (size 1.5 1.7) (layers "F.Cu" "F.Mask") (roundrect_rratio 0.15) (uuid "cabd5717-d382-530c-92e6-ecd85b020431"))
+)

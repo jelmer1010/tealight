@@ -1,0 +1,53 @@
+# Decisions
+
+Goals: long runtime, under €8 in parts per candle, 1800 K light with CRI 90 or higher, control from Home Assistant.
+
+## v3.0 (29 December 2026)
+
+| Subject | Choice | Reason |
+|---|---|---|
+| Radio | Bluetooth LE | About the same runtime and cost as 433 MHz, but two-way |
+| Chip | EFR32BG22C112F352GM32 | Sleeps at very low current and includes the radio |
+| Power | TPS62740 step-down converter, 2.6 to 2.9 V | Longer runtime than the linear regulator in v2.5 |
+| Charger | TP4057 | Cheap and small. No charge LED on the candle |
+| Charge indication | In the dock, from the current it delivers | Saves parts in the candle |
+| LED | L128-1890HA35000B1, 1800 K, CRI 90 | |
+| Battery | 902030, 500 mAh, with protection board | Easy to find, about €2 |
+| Contacts | Two 6 mm pads and an index groove in the housing | Replaces the concentric rings of v2.5 |
+| Assembly | Parts placed by hand, reflowed on a small heater | All parts on top, flat bottom |
+| Board | 36 mm, 2 layers, 0.8 mm | |
+
+Parts cost is €5.47 per candle, of which €0.80 for the board is an estimate. Shell, wire, shipping and VAT are not included.
+
+## Radio options compared
+
+Estimates at 4 hours a day, 90% brightness and 400 to 450 mAh usable. The scripts are in `estimates/`.
+
+| Option | Runtime | Parts |
+|---|---|---|
+| v2.5: 433 MHz, linear regulator | 27–30 days | |
+| 433 MHz FSK, ATtiny816 + CMT2219A | 35–39 days | €5.11 |
+| **BLE, EFR32BG22 (chosen)** | **35–39 days** | **€5.21** |
+| Same, pessimistic radio current | 33–37 days | €5.21 |
+| BLE, CH592F | 26–29 days | €4.57 |
+| Thread, nRF54L05 | 34–38 days | €7.12 |
+| BLE, ESP32-C3 | 16–23 days | €5.74 |
+| BLE or Zigbee, ESP32-H2 | 22–29 days | €6.10 |
+| Wi-Fi, ESP32-C3 | 9–23 days | €5.68 |
+
+These costs were estimated before the board was drawn. The finished BOM comes to €5.47.
+The ESP32-H21 may be an option later. It was not on sale when this was decided.
+
+## Housing
+
+- 39 mm across, the same width as the IKEA SKATGÅS tealight. The shape is our own.
+- The board snaps in from below. A key in the shell fits the board notch.
+- The dock key fits one position only, so 5 V can't reach the wrong pad.
+- The rim keeps the contacts 1 mm above the table.
+- Snaps sit at the front and back, clear of the battery corners.
+
+## Earlier versions
+
+- **v1.0, v2.0:** design notes, in `history/`.
+- **v2.4:** first KiCad board with a TPS62120 converter.
+- **v2.5:** ATtiny412 and CMT2210LB at 433 MHz with an XC6206 regulator. Complete with firmware and controller, tested only in simulation.

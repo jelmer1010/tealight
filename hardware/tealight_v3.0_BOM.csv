@@ -1,0 +1,25 @@
+References,Qty,Value,Package,Manufacturer part,Description,Supplier,Order number,Unit price,Currency,Price basis,EUR per candle,Fit
+U1,1,TP4057,SOT-23-6,TP4057 (TPOWER),Li-ion charger 4.2 V,LCSC,C440390,0.0734,USD,listed 10+,0.063,fit
+C1 C2 C3,3,10u,0805,CL21A106KAYNNNE,X5R 25 V,LCSC,C15850,0.08,USD,v2.5 price,0.206,fit
+R1,1,4.3k,0603,0603WAF4301T5E,Charge current about 233 mA,LCSC,C23159,0.0018,USD,v2.5 price,0.002,fit
+U2,1,TPS62740,WSON12_2x3,TPS62740DSSR,"Step-down converter, 360 nA",LCSC,C128606,0.4968,USD,listed 10+,0.427,fit
+L1 L2,2,2.2uH,L2520,FTC252012S2R2MBCA,Power inductor 2.5x2.0 mm,LCSC,C5832372,0.0806,USD,listed 20+,0.139,fit
+R6 R7 R2 R3 R8,5,1M,0603,0603WAF1004T5E,Start voltage 2.6 V,LCSC,C22935,0.002,USD,estimate,0.009,fit
+U3,1,EFR32BG22C112,QFN32_4x4,EFR32BG22C112F352GM32-C,Bluetooth LE chip,Mouser,EFR32BG22C112F352GM32-CR,1.42,USD,listed 10+,1.221,fit
+C4 C5,2,4.7u,0603,CL10A475KO8NNNC,X5R 16 V,LCSC,C19666,0.02,USD,estimate,0.034,fit
+C6,1,1u,0402,CL05A105KA5NQNC,X5R 25 V,LCSC,"C52923, check number",0.01,USD,estimate,0.009,fit
+C8 C9 C11 C13 C18,5,100n,0402,CL05B104KO5NNNC,X7R 16 V,LCSC,"C1525, check number",0.005,USD,estimate,0.021,fit
+FB1 FB2,2,1k@100MHz,0603,BLM18AG102SN1D,Ferrite bead,LCSC,C85824,0.0074,USD,listed 100+,0.013,fit
+C12 C14,2,120p,0402,,C0G 50 V,LCSC,C695379 (CGA2B2C0G1H121JT0Y0F),0.01,USD,estimate,0.017,fit
+Y1,1,38.4MHz,XTAL3225,,"Crystal, 10 pF load, max 60 ohm",LCSC,C5241174 (E3SB38E0X1806E),0.1388,USD,listed 5+,0.119,fit
+L3 L4,2,2.7nH,0402,LQP/LQG series,RF inductor,LCSC,C162541 (LQG15HS2N7B02D),0.0418,USD,listed 20+,0.072,fit
+C15,1,1.2p,0402,,C0G +-0.1 pF,LCSC,C880658 (TCC0402COG1R2C500AT),0.01,USD,estimate,0.009,fit
+C16,1,18p,0402,,C0G,LCSC,C1549,0.008,USD,listed 100+,0.007,fit
+C17,1,DNP,0402,,"Antenna tuning, empty at first",,,,,,0.000,leave empty
+R4 R5,2,100k,0603,0603WAF1003T5E,Dock sense divider,LCSC,C25803,0.002,USD,estimate,0.003,fit
+Q1,1,AO3400A,SOT-23,AO3400A,"N-MOSFET, low gate voltage",LCSC,C20917,0.0802,USD,listed 5+,0.069,fit
+R9,1,22,0603,0603WAF220JT5E,LED current limit and measurement,LCSC,C23345,0.0032,USD,listed,0.003,fit
+BT1,1,LiPo 500 mAh,on wires,902030 500mAh with PCM,"902030 LiPo with protection, wires: 1=+ 2=-",Your source,,2.0,EUR,your figure,2.000,fit
+LED1,1,1800K CRI90,on wires,L128-1890HA35000B1,Flame LED on wires: 1=+ 2=-,Mouser,997-L1281890HA35B1,0.196,GBP,listed 1+,0.225,fit
+PCB,1,"36 mm, 2 layers, 0.8 mm, ENIG",,,,PCB maker,,0.8,EUR,estimate,0.800,
+,,,,,"Total without shell, wire, shipping, VAT and minimum quantities. USD 0.86, GBP 1.15 to EUR.",,,,,,5.47,
