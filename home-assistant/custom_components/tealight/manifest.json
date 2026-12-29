@@ -1,0 +1,19 @@
+{
+  "domain": "tealight",
+  "name": "LED tealight",
+  "bluetooth": [
+    {
+      "service_data_uuid": "7ea11e00-5c3b-4f6a-9d0e-3b1c5a9f2d4e",
+      "connectable": true
+    }
+  ],
+  "codeowners": ["@jelmerjan"],
+  "config_flow": true,
+  "dependencies": ["bluetooth_adapters"],
+  "documentation": "https://github.com/jelmerjan/tealight",
+  "integration_type": "device",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/jelmerjan/tealight/issues",
+  "requirements": [],
+  "version": "3.0.0"
+}

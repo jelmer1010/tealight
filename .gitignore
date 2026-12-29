@@ -21,3 +21,7 @@ secrets.yaml
 
 # Firmware builds
 firmware/build/
+
+# ESPHome builds
+.esphome/
+.pytest_cache/

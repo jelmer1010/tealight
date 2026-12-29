@@ -8,7 +8,7 @@ Current work is v3.0. `archive/` is finished: leave it unchanged unless asked.
 2. Open `housing/tealight_housing.scad` in OpenSCAD, render it (F6), print `dock_test` and one shell.
 3. Before ordering: measure the LED voltage at 5 mA (`hardware/README.md`, "Not checked"). The firmware is written and goes straight onto the v3.0 board, without an Explorer Kit. It has never run on hardware.
 4. Design the charging dock. It shows the charge state from its own output current.
-5. Move the ESPHome controller (ESP32-C3) from 433 MHz to BLE. The characteristics are in `firmware/README.md`.
+5. Try the Home Assistant link with real candles: `home-assistant/README.md`. It has only run against emulated ones.
 6. Make Gerbers, BOM and placement files for ordering.
 
 ## Rules
@@ -36,6 +36,13 @@ Current work is v3.0. `archive/` is finished: leave it unchanged unless asked.
 - Programmer: a Raspberry Pi Pico (about €2 to €4) with resistors in CLK and DIO, and `flash.sh`. Not a J-Link, that is too expensive. Its 3.3 V is too high for the 2.6 V chip without the resistors.
 - The Silicon Labs start-up code keeps SWD on in deep sleep (EM2DBGEN, 0.5 µA). Keep it: `tests/check_pins.py` checks it. RST is then only a spare way in.
 - Data sheets: use the one of the EFR32BG22**C112**, not the family sheet. The Silicon Labs site refuses automatic downloads, so ask the owner.
+
+## Home Assistant (`home-assistant/`)
+- `tests/run.sh` runs all tests (about three minutes), also after a change of the broadcast in `firmware/src/ble.c`. The layout is in `firmware/README.md` and in `custom_components/tealight/protocol.py`.
+- Never let the candles broadcast more often than once per second: the owner worries about disturbance with 20 to 50 candles.
+- Run one scenario with 20 candles at a time, and look at `uptime`. On an overloaded PC the times mean nothing. `COUNT=50` tests 50 candles.
+- Look up `bleak_retry_connector.BleakClientWithServiceCache` when connecting, not at import: Home Assistant replaces it.
+- The folder is not called `homeassistant`, because Python would confuse it with Home Assistant itself.
 
 ## Housing scripts (`housing/tools/`)
 - Run them from that folder. `scad.py` is a small OpenSCAD reader made for this project, because OpenSCAD was not available. With OpenSCAD installed, use that for rendering and STL export.

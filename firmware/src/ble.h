@@ -37,7 +37,7 @@ struct ble_events {
 };
 
 int ble_start(const struct ble_events *events);
-/* Easy to find for 30 s, after that twice per second. */
+/* Broadcast, once per second. */
 void ble_advertise(void);
 /* Radio silent, also breaks the connection. */
 void ble_stop(void);

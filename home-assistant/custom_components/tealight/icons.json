@@ -1,0 +1,14 @@
+{
+  "entity": {
+    "button": {
+      "find": { "default": "mdi:flash-alert" },
+      "store": { "default": "mdi:package-down" }
+    },
+    "light": {
+      "flame": { "default": "mdi:candle" }
+    },
+    "number": {
+      "flicker": { "default": "mdi:fire" }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 #!/bin/bash
-# All firmware tests, on a PC without hardware. Takes about a minute after the builds.
+# All firmware tests, on a PC without hardware. Takes about a minute and a half after the builds.
 #   logic      flame, PWM, supply and battery sums
 #   pins       the finished firmware sets the pins the way the board is wired
 #   memory     the real radio library starts within the memory reserved for it

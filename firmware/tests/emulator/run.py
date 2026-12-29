@@ -4,7 +4,7 @@ phone. Every scenario gets its own emulator; they run side by side.
 
 usage: run.py zephyr.elf qemu-system-arm [scenario ...]
 """
-import asyncio, logging, re, struct, sys
+import asyncio, logging, re, struct, sys, time
 from bumble.controller import Controller
 from bumble.core import UUID, AdvertisingData, ProtocolError
 from bumble.device import Device, Peer
@@ -45,12 +45,27 @@ class Candle:
             self.controller.le_legacy_advertiser.stop()
             return reset(command)
         self.controller.on_hci_reset_command = on_reset
+
+        # It takes the interval for milliseconds, but the unit is 0.625 ms.
+        def fire():
+            radio.send_advertising_data()
+            radio.timer_handle = asyncio.get_running_loop().call_later(
+                radio.advertising_interval_min * 0.625e-3, radio._on_timer_fired)
+        radio = self.controller.le_legacy_advertiser
+        radio._on_timer_fired = fire
         self.qemu = await asyncio.create_subprocess_exec(
+            'setpriv', '--pdeathsig', 'KILL',  # don't stay behind when this test is stopped
             QEMU, '-cpu', 'cortex-m33', '-machine', 'mps2-an521', '-m', '16', '-display', 'none',
             '-monitor', 'none', '-serial', 'stdio', '-serial', f'tcp:127.0.0.1:{self.port}',
             '-kernel', ELF, stdin=asyncio.subprocess.PIPE, stdout=asyncio.subprocess.PIPE,
             stderr=asyncio.subprocess.STDOUT)
         self.reader = asyncio.create_task(self.read())
+        handle = self.controller.on_hci_command_packet
+
+        def on_command(packet):
+            self.last_command = time.monotonic()
+            return handle(packet)
+        self.controller.on_hci_command_packet = on_command
         controller = Controller('phone', link=self.link)
         self.phone = Device(name='phone', host=Host(controller, AsyncPipeSink(controller)))
         self.phone.host.controller = controller
@@ -89,7 +104,7 @@ class Candle:
         await self.phone.stop_scanning()
         return self.count
 
-    async def heard(self, seconds=1.5):
+    async def heard(self, seconds=2.5):
         """The state from the broadcast, as Home Assistant reads it."""
         await self.scan(seconds)
         for uuid, data in self.seen.data.get_all(AdvertisingData.SERVICE_DATA_128_BIT_UUID):
@@ -99,7 +114,7 @@ class Candle:
         raise RuntimeError(f'no state in {self.seen.data}')
 
     async def connect(self):
-        await self.scan(1.5)
+        await self.scan(2.5)
         if not self.seen:
             raise RuntimeError('not found: ' + '\n'.join(self.log[-15:]))
         self.connection = await asyncio.wait_for(self.phone.connect(self.seen.address), 10)
@@ -136,8 +151,9 @@ async def rejected(call):
 
 async def basics(c):
     c.set('b3900')
-    await c.scan(2)
-    c.check(c.count >= 8, f'easy to find after the start: {c.count} times in 2 s')
+    await c.scan(4.5)
+    n = c.count / 2  # every broadcast comes with the name as a second message
+    c.check(4 <= n <= 6, f'heard after the start: {n:.0f} times in 4.5 s')
     r = await c.report()
     c.check(r['mean'] > 0, f"burns without a connection, on-time {r['mean']}/128")
     await c.connect()
@@ -183,7 +199,7 @@ async def basics(c):
     await c.connection.disconnect()
     await asyncio.sleep(1)
     c.check((await c.report())['pwm'] > 0, 'keeps burning after the connection breaks')
-    await c.scan(1.5)
+    await c.scan(2.5)
     c.check(c.count > 0, 'can be found again')
 
 
@@ -250,19 +266,37 @@ async def idle(c):
 async def store(c):
     await c.connect()
     await c.command.write_value(b'\x02', with_response=True)
-    await asyncio.wait_for(c.gone.wait(), 6)
+    await c.connection.disconnect()
+    s = await c.heard(1.7)
+    c.check(s['flags'] & STORED, f'store: says so before it goes silent {s}')
     await asyncio.sleep(1.5)
-    c.check((await c.report())['pwm'] == 0, 'store: dark and disconnected')
+    c.check((await c.report())['pwm'] == 0, 'store: dark')
     c.check(await c.scan(4) == 0, 'store: radio silent')
     await asyncio.sleep(CHECK)
     r = await c.report()
     c.check(r['fed'] > 0 and r['supply'] == 0, 'store: watchdog is fed, supply at 2.6 V')
     c.set('d1')
     await asyncio.sleep(1)
-    c.check(await c.scan(1.5) > 0, 'dock wakes it')
+    c.check(await c.scan(2.5) > 0, 'dock wakes it')
     c.set('d0')
     await asyncio.sleep(2)
     c.check((await c.report())['pwm'] > 0, 'burns again after the dock')
+    await c.connect()
+    await c.command.write_value(b'\x02', with_response=True)
+    await asyncio.wait_for(c.gone.wait(), 6)
+    await asyncio.sleep(0.5)
+    c.check(await c.scan(3) == 0, 'store: ends a connection and stays silent')
+    c.set('d1')
+    s = await c.heard()
+    c.check(s['flags'] == DOCKED | ON, f'and wakes again {s}')
+    await c.connect()
+    c.set('d0')
+    await asyncio.sleep(0.5)
+    await c.command.write_value(b'\x02', with_response=True)
+    await asyncio.sleep(0.5)
+    c.set('d1')
+    await asyncio.sleep(3)
+    c.check((await c.state())['flags'] == DOCKED, 'docked just after the store command: stays awake')
 
 
 async def empty(c):
@@ -330,28 +364,29 @@ async def alone(c):
         return original(packet)
     c.controller.on_hci_command_packet = spy
     radio = c.controller.le_legacy_advertiser
-    c.check(radio.advertising_interval_min < 200, 'fast advertising at first')
-    await asyncio.sleep(7)
-    c.check(radio.enabled and radio.advertising_interval_min >= 500, 'then twice per second')
+
+    def calm():
+        return radio.enabled and radio.advertising_interval_min * 0.625 == 1000  # ms
+    while not radio.enabled:  # it starts at a random moment, within a second
+        await asyncio.sleep(0.05)
+    await asyncio.sleep(0.2)
+    c.check(calm(), 'one broadcast per second, also just after the start')
     sent.clear()
     await asyncio.sleep(9)
     c.check(not sent, f'and the radio is left alone: {len(sent)} commands in 9 s')
     c.set('d1')
     await asyncio.sleep(1)
     c.set('d0')
-    await asyncio.sleep(1)
-    c.check(radio.enabled and radio.advertising_interval_min < 200, 'fast again after the dock')
-    await asyncio.sleep(7)
-    c.check(radio.enabled and radio.advertising_interval_min >= 500, 'and slow again')
-    c.check(len(sent) < 15, f'without restarting over and over: {len(sent)} commands')
+    await asyncio.sleep(9)
+    c.check(calm() and len(sent) < 12, f'the dock only changes the message: {len(sent)} commands')
     await c.connect()
+    await c.write(0)
     await c.connection.disconnect()
-    await asyncio.sleep(1)
-    c.check(radio.enabled and radio.advertising_interval_min < 200, 'fast after a lost connection')
+    await asyncio.sleep(2)  # it waits a random time, up to a second
+    c.check(calm(), 'back after a connection')
     sent.clear()
     await asyncio.sleep(9)
-    c.check(radio.enabled and radio.advertising_interval_min >= 500 and len(sent) < 8,
-            f'then slow: {len(sent)} commands')
+    c.check(not sent, f'and left alone: {len(sent)} commands in 9 s')
 
 
 async def restart(c):
@@ -359,7 +394,11 @@ async def restart(c):
     async def again(*lines):
         if not c.gone.is_set():
             await c.connection.disconnect()
-            await asyncio.sleep(0.5)
+        # Here the radio sits behind a serial line. An answer that is on its way during
+        # the restart would confuse the next start, so wait for a quiet moment.
+        await asyncio.sleep(1.2)
+        while time.monotonic() - c.last_command < 0.3:
+            await asyncio.sleep(0.05)
         n = len(c.log)
         c.set('r')
         while not any('main : STACK' in l for l in c.log[n:]):
@@ -398,7 +437,7 @@ async def restart(c):
     c.set('b3500')
     c.set('d1')
     await asyncio.sleep(1)
-    c.check(await c.scan(1.5) > 0, 'and wakes up on the dock')
+    c.check(await c.scan(2.5) > 0, 'and wakes up on the dock')
     await asyncio.sleep(CHECK)
     c.check((await c.report())['fed'] > 0, 'the watchdog is still fed')
 

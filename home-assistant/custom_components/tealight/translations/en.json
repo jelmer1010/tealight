@@ -1,0 +1,57 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "This candle has already been added",
+      "already_in_progress": "This candle is already being added",
+      "no_devices_found": "No new candles heard. Lift a candle off the dock near a Bluetooth proxy and try again.",
+      "not_supported": "This candle has newer firmware than this integration understands"
+    },
+    "error": {
+      "nothing_chosen": "Choose at least one candle"
+    },
+    "flow_title": "{name}",
+    "step": {
+      "bluetooth_confirm": {
+        "description": "Do you want to add {name}?"
+      },
+      "user": {
+        "title": "Add candles",
+        "description": "These new candles are nearby.",
+        "data": {
+          "candles": "Candles"
+        }
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "docked": {
+        "name": "Dock"
+      },
+      "led_fault": {
+        "name": "LED"
+      }
+    },
+    "button": {
+      "find": {
+        "name": "Find"
+      },
+      "store": {
+        "name": "Store until docked"
+      }
+    },
+    "number": {
+      "flicker": {
+        "name": "Flicker"
+      }
+    },
+    "sensor": {
+      "battery_voltage": {
+        "name": "Battery voltage"
+      },
+      "led_current": {
+        "name": "LED current"
+      }
+    }
+  }
+}

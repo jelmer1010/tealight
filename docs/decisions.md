@@ -33,6 +33,28 @@ Parts cost is €5.51 per candle, of which €0.80 for the board is an estimate.
 | LED brightness | Measured, then corrected with supply voltage and on-time | LEDs differ, and a lower supply saves battery |
 | Timing in sleep | The chip's own oscillator, corrected with the 38.4 MHz crystal | No extra crystal. 500 ppm is within what Bluetooth allows |
 
+## Home Assistant (29 December 2026)
+
+| Subject | Choice | Reason |
+|---|---|---|
+| Where control lives | Our own Home Assistant integration, with standard ESPHome Bluetooth proxies | Owner's choice. The ESP32 needs no list of candles, and several ESP32s can share the work |
+| Number of candles | At least 20, tested with 50 | An ESP32-C3 has room for about 5 connections, so nobody stays connected |
+| Reading the state | From the broadcast | Costs no connection. One message holds everything |
+| Changing something | Connect, write, disconnect | A candle that listened for broadcasts itself would use far more current |
+| Pace | One broadcast per second, never faster | Owner's choice, against disturbance. Each extra one per second also costs about 9 µA |
+| Order | The candle that is about to broadcast goes first | An ESP32 can only connect just after a broadcast. This makes "all off" two to three times as fast by calculation |
+| Listening while connecting | All the time, with a build flag | ESPHome's default listens half of the time and misses half of the broadcasts |
+
+One broadcast takes 0.38 ms on each of three channels, which lie between the usual Wi-Fi channels:
+
+| Candles | Broadcasts per second | Channel in use | Lost to another candle |
+|---|---|---|---|
+| 20 | 1 | 0.75% | about 1 in 67 |
+| 50 | 1 | 2% | about 1 in 27 |
+| 50 | 5 | 9% | about 1 in 6 |
+
+A lost broadcast does no harm: the next one follows a second later. These are calculations, not measurements.
+
 ## Radio options compared
 
 Estimates at 4 hours a day, 90% brightness and 400 to 450 mAh usable. The scripts are in `estimates/`.
@@ -48,6 +70,8 @@ Estimates at 4 hours a day, 90% brightness and 400 to 450 mAh usable. The script
 | BLE, ESP32-C3 | 16–23 days | €5.74 |
 | BLE or Zigbee, ESP32-H2 | 22–29 days | €6.10 |
 | Wi-Fi, ESP32-C3 | 9–23 days | €5.68 |
+| Matter over Thread, ESP32-C6, asks every 15 s | 23–25 days | about €5.90 |
+| Same, asks every 1 to 2 s | 18–22 days | about €5.90 |
 
 These costs were estimated before the board was drawn. The finished BOM comes to €5.51.
 The ESP32-H21 may be an option later. It was not on sale when this was decided.

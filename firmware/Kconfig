@@ -11,19 +11,14 @@ config CANDLE_SAVE_SECONDS
 	help
 	  Spares the flash while someone moves a slider.
 
-config CANDLE_FAST_SECONDS
-	int "Seconds of fast advertising after a start or a lost connection"
-	default 30
-	help
-	  Easy to find first, then less often to save the battery.
-
 config CANDLE_BROADCAST_MS
-	int "Milliseconds between broadcasts after that"
+	int "Milliseconds between broadcasts"
 	range 100 5000
-	default 500
+	default 1000
 	help
-	  A command waits for the next broadcast. 1000 saves about 9 uA, which is
-	  2 % of the runtime, and makes the candle react twice as slowly.
+	  A command waits for the next broadcast. Shorter is quicker, but costs 9 uA
+	  per broadcast per second, and air time that all candles and other Bluetooth
+	  devices share: 50 candles use 2 % of it at 1000, and 9 % at 200.
 
 config CANDLE_IDLE_SECONDS
 	int "Seconds before a silent connection is ended"

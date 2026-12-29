@@ -69,13 +69,24 @@ static void report(void)
 	ble_update_status(&status, battery_percent(status.battery_mv));
 }
 
+/* Broadcasts "stored" twice before it goes silent, so that Home Assistant knows. */
+#define GOODBYE_SECONDS 2
+
+static void go_silent(struct k_work *work)
+{
+	if (state.stored) { /* not put on the dock in the meantime */
+		ble_stop();
+	}
+}
+static K_WORK_DELAYABLE_DEFINE(silent_work, go_silent);
+
 static void store(void)
 {
 	state.stored = 1;
 	state.flame.on = 1; /* burns again after the next charge */
 	show_flame();
 	report();
-	ble_stop();
+	k_work_reschedule(&silent_work, K_SECONDS(GOODBYE_SECONDS));
 	k_work_reschedule(&save_work, K_NO_WAIT);
 }
 
@@ -179,13 +190,12 @@ static void do_command(struct k_work *work)
 		break;
 	}
 }
-/* the short wait lets the reply to the write go out before the radio stops */
-static K_WORK_DELAYABLE_DEFINE(command_work, do_command);
+static K_WORK_DEFINE(command_work, do_command);
 
 static void on_command(uint8_t c)
 {
 	atomic_set(&command, c);
-	k_work_reschedule(&command_work, c == COMMAND_STORE ? K_SECONDS(2) : K_NO_WAIT);
+	k_work_submit(&command_work);
 }
 
 static const struct ble_events events = {.flame = on_flame, .command = on_command};

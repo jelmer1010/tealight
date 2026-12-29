@@ -8,6 +8,7 @@
 #include <zephyr/bluetooth/services/bas.h>
 #include <zephyr/bluetooth/uuid.h>
 #include <zephyr/kernel.h>
+#include <zephyr/random/random.h>
 #include <zephyr/settings/settings.h>
 
 #define CANDLE_UUID(n) \
@@ -142,7 +143,7 @@ static const struct bt_data reply[] = {
 
 /* Everyone nearby reads the state from here, without a connection. With the flags in
  * front this fills the 31 bytes of an advertisement exactly. firmware/README.md
- * describes it, and Home Assistant reads it: homeassistant/. */
+ * describes it, and Home Assistant reads it: home-assistant/. */
 static struct {
 	uint8_t uuid[16];
 	uint8_t version;
@@ -180,35 +181,28 @@ static void update_broadcast(void)
 	}
 }
 
-static void advertise(bool fast)
+/* Always the same calm pace, which Home Assistant uses to predict who is next. Not
+ * even faster just after the start or a connection: there may be fifty candles in the
+ * room, and "all off" would then set them all off at once. */
+static void advertise(struct k_work *work)
 {
-	const struct bt_le_adv_param *param =
-		fast ? BT_LE_ADV_PARAM(BT_LE_ADV_OPT_CONN, BT_GAP_MS_TO_ADV_INTERVAL(100),
-				       BT_GAP_MS_TO_ADV_INTERVAL(150), NULL)
-		     : BT_LE_ADV_PARAM(
-			       BT_LE_ADV_OPT_CONN,
-			       BT_GAP_MS_TO_ADV_INTERVAL(CONFIG_CANDLE_BROADCAST_MS),
-			       BT_GAP_MS_TO_ADV_INTERVAL(CONFIG_CANDLE_BROADCAST_MS * 11 / 10),
-			       NULL);
-
-	bt_le_adv_stop();
 	if (enabled && !connection) {
-		bt_le_adv_start(param, adverts, ARRAY_SIZE(adverts), reply, ARRAY_SIZE(reply));
+		/* fails when it is on already, which is fine */
+		bt_le_adv_start(
+			BT_LE_ADV_PARAM(BT_LE_ADV_OPT_CONN,
+					BT_GAP_MS_TO_ADV_INTERVAL(CONFIG_CANDLE_BROADCAST_MS),
+					BT_GAP_MS_TO_ADV_INTERVAL(CONFIG_CANDLE_BROADCAST_MS), NULL),
+			adverts, ARRAY_SIZE(adverts), reply, ARRAY_SIZE(reply));
 	}
 }
+static K_WORK_DELAYABLE_DEFINE(advertise_work, advertise);
 
-static void slow_down(struct k_work *work)
+/* After "all off" the candles hang up one after another, and would go on in step. A
+ * random moment spreads them, so fewer collide and the next command goes faster. */
+static void advertise_soon(void)
 {
-	advertise(false);
+	k_work_reschedule(&advertise_work, K_MSEC(sys_rand32_get() % CONFIG_CANDLE_BROADCAST_MS));
 }
-static K_WORK_DELAYABLE_DEFINE(slow_work, slow_down);
-
-static void speed_up(struct k_work *work)
-{
-	advertise(true);
-	k_work_reschedule(&slow_work, K_SECONDS(CONFIG_CANDLE_FAST_SECONDS));
-}
-static K_WORK_DEFINE(fast_work, speed_up);
 
 static void connected(struct bt_conn *conn, uint8_t err)
 {
@@ -233,7 +227,7 @@ static void disconnected(struct bt_conn *conn, uint8_t reason)
 static void recycled(void)
 {
 	if (atomic_clear(&lost) && enabled) {
-		k_work_submit(&fast_work);
+		advertise_soon();
 	}
 }
 
@@ -270,7 +264,7 @@ void ble_advertise(void)
 {
 	if (ready) {
 		enabled = true;
-		k_work_submit(&fast_work);
+		advertise_soon();
 	}
 }
 
@@ -280,7 +274,6 @@ void ble_stop(void)
 		return;
 	}
 	enabled = false;
-	k_work_cancel_delayable(&slow_work);
 	bt_le_adv_stop();
 	if (connection) {
 		bt_conn_disconnect(connection, BT_HCI_ERR_REMOTE_POWER_OFF);

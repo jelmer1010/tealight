@@ -1,0 +1,53 @@
+# Bluetooth for the tealights: an ESP32-C3 that passes Bluetooth on to Home Assistant.
+# It knows nothing about candles, so more candles need no change here. One per room or
+# floor: give each its own name below. Home Assistant uses the one that hears a candle best.
+substitutions:
+  name: tealight-proxy
+  friendly_name: Tealight proxy
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+  build_flags:
+    # While connecting, listen all the time (60 of 60 ms) and not half of it. Otherwise it
+    # misses every second broadcast, and a candle broadcasts only once per second.
+    - -DBTM_BLE_SCAN_FAST_WIN=96
+
+esp32:
+  variant: esp32c3
+  framework:
+    type: esp-idf
+
+logger:
+
+api:
+  encryption:
+    key: !secret api_key
+
+ota:
+  - platform: esphome
+    password: !secret ota_password
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  ap:
+    ssid: ${friendly_name}
+    password: !secret fallback_password
+
+captive_portal:
+
+esp32_ble:
+  max_connections: 5       # more is unreliable on an ESP32-C3
+
+esp32_ble_tracker:
+  scan_parameters:
+    active: false          # the candles' broadcast holds everything
+
+bluetooth_proxy:
+  active: true             # may connect, not only listen
+  connection_slots: 5      # the integration uses 3 at a time
+
+button:
+  - platform: restart
+    name: Restart

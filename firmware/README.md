@@ -12,7 +12,7 @@ Bluetooth LE firmware for the EFR32BG22C112F352GM32 on the 36 mm board, built wi
 | On the dock | Flame out, battery charges, Bluetooth stays on |
 | Connected | Home Assistant or a phone sets on/off, brightness and flicker |
 | Connection lost | Keeps burning with the last setting |
-| Battery at 3.0 V, or the store command | Flame and radio off until it is put on the dock |
+| Battery at 3.0 V, or the store command | Flame off. It broadcasts this for 2 seconds, then the radio goes off too, until it is put on the dock |
 | Restart after a crash or a power loss | Continues with the saved setting |
 
 Settings are saved 20 seconds after the last change.
@@ -20,11 +20,31 @@ v2.5 remembered on/off when it left the dock. v3.0 doesn't, because lifting it i
 
 ## Bluetooth
 
-The name is `Tealight XXXX`, the last four digits of its address. It is easy to find for 30 seconds after a start, after leaving the dock and after a lost connection. After that it advertises once per second.
+The name is `Tealight XXXX`, the last four digits of its address.
+
+The candle broadcasts its state once per second. Home Assistant reads that, and connects only for a moment to change something. This way one ESP32 can handle dozens of candles, although it has room for about five connections. [`home-assistant/`](../home-assistant/README.md) has that side.
+
+- The pace never goes up, so that many candles don't disturb each other or other Bluetooth devices. With 50 candles each broadcast channel is in use 2% of the time.
+- After a connection the candle waits a random time, up to a second, before it broadcasts again. Otherwise all candles would go on in step after "all off".
+- A connection that is not used for 2 minutes is ended. There is only one, so a forgotten phone would shut out Home Assistant.
+
+The pace and the 2 minutes are settings in `Kconfig`.
 
 There is no pairing: anyone within range can control the candle. There is no update over Bluetooth, new firmware goes in through the programming pads.
 
-Service `7ea11e00-5c3b-4f6a-9d0e-3b1c5a9f2d4e`. The others differ only in the first group:
+The broadcast carries this as service data of `7ea11e00-5c3b-4f6a-9d0e-3b1c5a9f2d4e`, low byte first:
+
+| Byte | Content |
+|---|---|
+| 0 | version, now 1 |
+| 1 | sum of: 1 docked, 2 battery low, 4 LED fault, 8 stored, 16 on |
+| 2, 3 | brightness, flicker |
+| 4 | battery in percent |
+| 5–6 | battery in mV, in steps of 10 |
+| 7–8 | LED current while it is on in µA, in steps of 100 |
+| 9 | last restart, the same numbers as below |
+
+With a connection there is more. Service `7ea11e00-5c3b-4f6a-9d0e-3b1c5a9f2d4e`. The others differ only in the first group:
 
 | Characteristic | Use | Content |
 |---|---|---|
