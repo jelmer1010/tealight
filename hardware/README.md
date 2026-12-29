@@ -5,8 +5,9 @@ Open `kicad/tealight.kicad_pro` in KiCad 8 or newer.
 ## Board
 - 36 mm round, 2 layers, **0.8 mm thick** (the radio matching expects this), ENIG finish.
 - All parts are on the top. The bottom has only contact pads, so it sits flat on a heater.
-- Smallest gap between nets: 0.148 mm. Smallest track: 0.2 mm. Vias: 0.5 mm with a 0.3 mm hole.
+- Smallest gap between nets: 0.15 mm. Smallest track: 0.2 mm. Vias: 0.5 mm with a 0.3 mm hole.
 - Notch at the bottom edge: 2 mm wide, 1.5 mm deep.
+- Antenna matching as in the EFR32BG22C112 data sheet (figure 5.4, table 5.1), from the chip: C15 1.2 pF to ground, L3 2.6 nH in series, C19 1.3 pF to ground, C16 18 pF in series. Order these exact parts from the BOM: a looser tolerance shifts the matching.
 
 ## Contacts, seen from below
 - Left 6 mm pad: ground. Right 6 mm pad: 5 V from the dock.
@@ -14,6 +15,7 @@ Open `kicad/tealight.kicad_pro` in KiCad 8 or newer.
 
 ## Assembly
 1. Print paste through a 0.1 mm stencil, place the parts, reflow on the heater. Leave C17 empty.
+   C15 has no printed label, there is no room. It is the middle one of the three small capacitors right above the chip, between C14 and C12.
 2. Solder the LED wires, then the battery wires last. Mind + and -.
 3. Insulate the battery from the parts. Keep the battery and wires out of the antenna strip.
 
@@ -21,15 +23,14 @@ Open `kicad/tealight.kicad_pro` in KiCad 8 or newer.
 - 134 schematic pins against 134 board pads: no differences. No open nets and no unwanted shorts.
 - The antenna is connected to ground at one end on purpose.
 - KiCad 9.0.2, 29 December 2026: ERC 0 findings. DRC no unconnected pads, no clearance errors, and the net names match the schematic.
-- DRC still reports 6 overlapping courtyards around L3, L4 and C15 to C17. The radio parts are close together on purpose; the pads don't overlap. Place them carefully.
+- DRC still reports 6 overlapping courtyards around L3, C12, C14 to C17 and C19. The radio parts are close together on purpose; the pads don't overlap. Place them carefully.
 - No via hole comes out inside a dock contact or programming pad.
 - All 32 pins of U3 against table 6.1 of the EFR32BG22C112 data sheet, revision 1.2: no differences. The supply voltages, crystal, coil and capacitors of the chip are within its limits too. It needs no 32 kHz crystal.
 
 ## Not checked
 - Footprints against the real parts: print the board 1:1 and lay the parts on it before ordering.
-- Antenna tuning and range: only a real board can show these.
+- Antenna tuning and range: only a real board can show these. The matching values are for a 50 ohm antenna; C17 is the spare spot to correct the antenna.
 - The firmware in `../firmware/` has never run on a board. Assemble one board first and follow its first power-up steps.
-- The antenna matching differs from the data sheet. That recommends 1.2 pF to ground at the chip, 2.6 nH in series, 1.3 pF to ground and 18 pF in series. This board has 2.7 nH, 1.2 pF to ground, 2.7 nH and 18 pF. With ideal parts the difference is about 0.3 dB.
 - The LED voltage. The LED gets at most 2.9 V, minus 0.11 V over R9 at 5 mA. Measure one LED at 5 mA before ordering boards: above about 2.77 V it is dimmer than planned.
 - No Gerber files yet: this version is for review.
 

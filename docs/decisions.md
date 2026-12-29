@@ -16,8 +16,9 @@ Goals: long runtime, under €8 in parts per candle, 1800 K light with CRI 90 or
 | Contacts | Two 6 mm pads and an index groove in the housing | Replaces the concentric rings of v2.5 |
 | Assembly | Parts placed by hand, reflowed on a small heater | All parts on top, flat bottom |
 | Board | 36 mm, 2 layers, 0.8 mm | |
+| Antenna matching | The circuit and values of the chip's data sheet | Our first version differed and lost about 0.3 dB on paper |
 
-Parts cost is €5.47 per candle, of which €0.80 for the board is an estimate. Shell, wire, shipping and VAT are not included.
+Parts cost is €5.51 per candle, of which €0.80 for the board is an estimate. Shell, wire, shipping and VAT are not included.
 
 ## Firmware (29 December 2026)
 
@@ -47,7 +48,7 @@ Estimates at 4 hours a day, 90% brightness and 400 to 450 mAh usable. The script
 | BLE or Zigbee, ESP32-H2 | 22–29 days | €6.10 |
 | Wi-Fi, ESP32-C3 | 9–23 days | €5.68 |
 
-These costs were estimated before the board was drawn. The finished BOM comes to €5.47.
+These costs were estimated before the board was drawn. The finished BOM comes to €5.51.
 The ESP32-H21 may be an option later. It was not on sale when this was decided.
 
 ## Housing

@@ -3,9 +3,9 @@ from design import P
 fx={'USD':.86,'GBP':1.15,'EUR':1.0}
 S={'U1':('LCSC','C440390',.0734,'USD','listed 10+'),'U2':('LCSC','C128606',.4968,'USD','listed 10+'),'U3':('Mouser','EFR32BG22C112F352GM32-CR',1.42,'USD','listed 10+'),
 'Q1':('LCSC','C20917',.0802,'USD','listed 5+'),'Y1':('LCSC','C5241174 (E3SB38E0X1806E)',.1388,'USD','listed 5+'),'L1':('LCSC','C5832372',.0806,'USD','listed 20+'),
-'L3':('LCSC','C162541 (LQG15HS2N7B02D)',.0418,'USD','listed 20+'),'FB1':('LCSC','C85824',.0074,'USD','listed 100+'),
+'L3':('LCSC','C7216787 (LQW15AN2N6B80D)',.0957,'USD','listed 5+'),'C19':('LCSC','C1517491 (GCM1555C1H1R3BA16D)',.0223,'USD','listed 20+'),'FB1':('LCSC','C85824',.0074,'USD','listed 100+'),
 'C1':('LCSC','C15850',.08,'USD','v2.5 price'),'C4':('LCSC','C19666',.02,'USD','estimate'),'C6':('LCSC','C52923, check number',.01,'USD','estimate'),'C8':('LCSC','C1525, check number',.005,'USD','estimate'),
-'C12':('LCSC','C695379 (CGA2B2C0G1H121JT0Y0F)',.01,'USD','estimate'),'C15':('LCSC','C880658 (TCC0402COG1R2C500AT)',.01,'USD','estimate'),'C16':('LCSC','C1549',.008,'USD','listed 100+'),
+'C12':('LCSC','C695379 (CGA2B2C0G1H121JT0Y0F)',.01,'USD','estimate'),'C15':('LCSC','C76899 (GJM1555C1H1R2WB01D)',.029,'USD','listed 20+'),'C16':('LCSC','C1549',.008,'USD','listed 100+'),
 'R1':('LCSC','C23159',.0018,'USD','v2.5 price'),'R2':('LCSC','C22935',.002,'USD','estimate'),'R4':('LCSC','C25803',.002,'USD','estimate'),'R9':('LCSC','C23345',.0032,'USD','listed'),
 'LED1':('Mouser','997-L1281890HA35B1',.196,'GBP','listed 1+'),'BT1':('Your source','',2.0,'EUR','your figure')}
 g={}

@@ -22,7 +22,7 @@ def place(t,cx,cy_,bw,bh,z=.8,far=2.6,angs=(0,90)):
     _,x,y,a,w,h=best;used.append((x,y,w+.12,h+.02));LAB.append((t,round(x,2),round(y,2),a,'F',z))
 for r,t in(('BT1','BAT'),('LED1','LED')):
     p=pads(r,pos[r]);place('+',p[0][1],p[0][2],1.1,1.2,1.0);place('-',p[1][1],p[1][2],1.1,1.2,1.0);place(t,*pos[r][:2],.3,1.2,1.0)
-dense=['C11','C12','L3','C15','L4','C16','C17','C14','C13','C8','C9','C4','C6','FB1','FB2']
+dense=['C11','C12','L3','C15','C19','C16','C17','C14','C13','C8','C9','C4','C6','FB1','FB2']
 for r in dense+[r for r in P if r not in dense and P[r][1]!='WIRE2']:
     w,h=ext(r,pos[r],3);place(r,*pos[r][:2],w/2,h/2)
 place('TEALIGHT 3.0',2.5,7.0,.1,.1,1.0,9,(0,))

@@ -4,9 +4,9 @@ Rechargeable, remote-controlled LED tealight. Read `docs/decisions.md` for the c
 Current work is v3.0. `archive/` is finished: leave it unchanged unless asked.
 
 ## Next steps (ask the owner which comes first)
-1. ERC and DRC are done (KiCad 9.0.2): only 6 known courtyard overlaps in the radio match remain. Rerun both after every board change. The ANT to GND connection is intended (antenna).
+1. ERC and DRC are done (KiCad 9.0.2): only 6 known courtyard overlaps around the radio parts remain. Rerun both after every board change. The ANT to GND connection is intended (antenna).
 2. Open `housing/tealight_housing.scad` in OpenSCAD, render it (F6), print `dock_test` and one shell.
-3. Before ordering: measure the LED voltage at 5 mA, and decide on the antenna matching (`hardware/README.md`, "Not checked"). The firmware is written and goes straight onto the v3.0 board, without an Explorer Kit. It has never run on hardware.
+3. Before ordering: measure the LED voltage at 5 mA (`hardware/README.md`, "Not checked"). The firmware is written and goes straight onto the v3.0 board, without an Explorer Kit. It has never run on hardware.
 4. Design the charging dock. It shows the charge state from its own output current.
 5. Move the ESPHome controller (ESP32-C3) from 433 MHz to BLE. The characteristics are in `firmware/README.md`.
 6. Make Gerbers, BOM and placement files for ordering.
@@ -50,5 +50,5 @@ Current work is v3.0. `archive/` is finished: leave it unchanged unless asked.
 
 ## Known limits
 - 902030 cells vary. The shell takes up to about 30.4 mm length at 20 mm width.
-- Antenna matching assumes a 0.8 mm board and has not been measured.
+- Antenna matching is the circuit of the EFR32BG22C112 data sheet on a 0.8 mm board. It has not been measured.
 - Runtime figures are estimates.

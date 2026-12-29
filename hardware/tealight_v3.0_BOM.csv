@@ -12,8 +12,9 @@ C8 C9 C11 C13 C18,5,100n,0402,CL05B104KO5NNNC,X7R 16 V,LCSC,"C1525, check number
 FB1 FB2,2,1k@100MHz,0603,BLM18AG102SN1D,Ferrite bead,LCSC,C85824,0.0074,USD,listed 100+,0.013,fit
 C12 C14,2,120p,0402,,C0G 50 V,LCSC,C695379 (CGA2B2C0G1H121JT0Y0F),0.01,USD,estimate,0.017,fit
 Y1,1,38.4MHz,XTAL3225,,"Crystal, 10 pF load, max 60 ohm",LCSC,C5241174 (E3SB38E0X1806E),0.1388,USD,listed 5+,0.119,fit
-L3 L4,2,2.7nH,0402,LQP/LQG series,RF inductor,LCSC,C162541 (LQG15HS2N7B02D),0.0418,USD,listed 20+,0.072,fit
-C15,1,1.2p,0402,,C0G +-0.1 pF,LCSC,C880658 (TCC0402COG1R2C500AT),0.01,USD,estimate,0.009,fit
+C15,1,1.2p,0402,GJM1555C1H1R2WB01D,C0G +-0.05 pF,LCSC,C76899 (GJM1555C1H1R2WB01D),0.029,USD,listed 20+,0.025,fit
+L3,1,2.6nH,0402,LQW15AN2N6B80D,RF inductor +-0.1 nH,LCSC,C7216787 (LQW15AN2N6B80D),0.0957,USD,listed 5+,0.082,fit
+C19,1,1.3p,0402,GCM1555C1H1R3BA16D,C0G +-0.1 pF,LCSC,C1517491 (GCM1555C1H1R3BA16D),0.0223,USD,listed 20+,0.019,fit
 C16,1,18p,0402,,C0G,LCSC,C1549,0.008,USD,listed 100+,0.007,fit
 C17,1,DNP,0402,,"Antenna tuning, empty at first",,,,,,0.000,leave empty
 R4 R5,2,100k,0603,0603WAF1003T5E,Dock sense divider,LCSC,C25803,0.002,USD,estimate,0.003,fit
@@ -22,4 +23,4 @@ R9,1,22,0603,0603WAF220JT5E,LED current limit and measurement,LCSC,C23345,0.0032
 BT1,1,LiPo 500 mAh,on wires,902030 500mAh with PCM,"902030 LiPo with protection, wires: 1=+ 2=-",Your source,,2.0,EUR,your figure,2.000,fit
 LED1,1,1800K CRI90,on wires,L128-1890HA35000B1,Flame LED on wires: 1=+ 2=-,Mouser,997-L1281890HA35B1,0.196,GBP,listed 1+,0.225,fit
 PCB,1,"36 mm, 2 layers, 0.8 mm, ENIG",,,,PCB maker,,0.8,EUR,estimate,0.800,
-,,,,,"Total without shell, wire, shipping, VAT and minimum quantities. USD 0.86, GBP 1.15 to EUR.",,,,,,5.47,
+,,,,,"Total without shell, wire, shipping, VAT and minimum quantities. USD 0.86, GBP 1.15 to EUR.",,,,,,5.51,

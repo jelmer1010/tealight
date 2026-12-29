@@ -35,8 +35,9 @@ a('C8','100n','0402',['VDCDC',G],'X7R 16 V','CL05B104KO5NNNC'); a('C9','100n','0
 a('FB1','1k@100MHz','0603',['VDCDC','RFVDD'],'Ferrite bead','BLM18AG102SN1D'); a('C11','100n','0402',['RFVDD',G],'X7R 16 V','CL05B104KO5NNNC'); a('C12','120p','0402',['RFVDD',G],'C0G 50 V','')
 a('FB2','1k@100MHz','0603',['VDCDC','PAVDD'],'Ferrite bead','BLM18AG102SN1D'); a('C13','100n','0402',['PAVDD',G],'X7R 16 V','CL05B104KO5NNNC'); a('C14','120p','0402',['PAVDD',G],'C0G 50 V','')
 a('Y1','38.4MHz','XTAL3225',['XI',G,'XO',G],'Crystal, 10 pF load, max 60 ohm','')
-a('L3','2.7nH','0402',['RF_IC','RF_M'],'RF inductor','LQP/LQG series'); a('C15','1.2p','0402',['RF_M',G],'C0G +-0.1 pF','')
-a('L4','2.7nH','0402',['RF_M','RF_50'],'RF inductor','LQP/LQG series'); a('C16','18p','0402',['RF_50','ANT'],'C0G','')
+# antenna matching: figure 5.4 and table 5.1 of the EFR32BG22C112 data sheet
+a('C15','1.2p','0402',['RF_IC',G],'C0G +-0.05 pF','GJM1555C1H1R2WB01D'); a('L3','2.6nH','0402',['RF_IC','RF_50'],'RF inductor +-0.1 nH','LQW15AN2N6B80D')
+a('C19','1.3p','0402',['RF_50',G],'C0G +-0.1 pF','GCM1555C1H1R3BA16D'); a('C16','18p','0402',['RF_50','ANT'],'C0G','')
 a('C17','DNP','0402',['ANT',G],'Antenna tuning, empty at first',dnp=True)
 a('R2','1M','0603',['VBAT','VBAT_S'],'Battery voltage divider','0603WAF1004T5E'); a('R3','1M','0603',['VBAT_S',G],'Battery voltage divider','0603WAF1004T5E'); a('C18','100n','0402',['VBAT_S',G],'X7R 16 V','CL05B104KO5NNNC')
 a('R4','100k','0603',['VCHG','DOCK'],'Dock sense divider','0603WAF1003T5E'); a('R5','100k','0603',['DOCK',G],'Dock sense divider','0603WAF1003T5E')

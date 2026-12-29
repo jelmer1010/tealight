@@ -76,8 +76,8 @@ for y,c1,c2,fb in((67,'C12','C11','FB1'),(74,'C14','C13','FB2')):
 w((63,79),(62,79),(62,82));w((63,80),(62,80));w((63,81),(62,81));gnd((62,82))
 lb('RFVDD',55.5,67,'n');lb('PAVDD',55.5,74,'n')
 # names for the remaining nets, so that KiCad and the board use the same ones
-for n,x,y in(('SW1',78.5,14),('SW2',61.5,52),('PROG',25.5,17),('LED_K',137,17),('DEC',58.5,59),('RF_IC',87.5,44),('RF_M',93.5,44),('RF_50',101.5,44),('ANT',107.5,44),('XI',90,52),('XO',90,56)):lb(n,x,y,'n')
-w((87,44),(89,44));put('L3','L_H',91,44);w((93,44),(97,44));put('C15','C_V',95,46);gnd((95,48));put('L4','L_H',99,44);w((101,44),(103,44));put('C16','C_H',105,44);w((107,44),(114,44));put('C17','C_V',110,46);gnd((110,48));put('AE1','ANT',114,42);w((116,44),(116,45));gnd((116,45))
+for n,x,y in(('SW1',78.5,14),('SW2',61.5,52),('PROG',25.5,17),('LED_K',137,17),('DEC',58.5,59),('RF_IC',87.5,44),('RF_50',99.2,44),('ANT',107.5,44),('XI',90,52),('XO',90,56)):lb(n,x,y,'n')
+w((87,44),(94,44));put('C15','C_V',91,46);gnd((91,48));put('L3','L_H',96,44);w((98,44),(103,44));put('C19','C_V',101,46);gnd((101,48));put('C16','C_H',105,44);w((107,44),(114,44));put('C17','C_V',110,46);gnd((110,48));put('AE1','ANT',114,42);w((116,44),(116,45));gnd((116,45))
 w((87,52),(95,52));w((87,56),(95,56));put('Y1','XTAL',95,54);w((97,54),(98,54),(98,56));w((97,55),(98,55));gnd((98,56))
 for n,y in(('RESETn',59),('SWCLK',61),('SWDIO',63),('DOCK',66),('PWM',68),('VSEL1',70),('VSEL2',72),('VBAT_S',74),('ISENSE',76)):w((87,y),(89,y));lb(n,89,y,'r')
 # 6 programming pads
@@ -92,7 +92,7 @@ for i,n in enumerate(('VCHG','VBAT','VDD','VDCDC','GND')):
     x=114+7*i;E_.append((f'#FLG{i+1:02d}','PWR_FLAG',x,84,None))
     if n=='GND':w((x,84),(x,85));gnd((x,85))
     else:w((x,84),(x+2.0,84));pw(n,x+2,84)
-tx('Notes, v3.0\\n\\n1. VSEL1 and VSEL2 set the supply: 00 = 2.6 V, 01 = 2.7 V, 10 = 2.8 V, 11 = 2.9 V (VSEL2 VSEL1).\\n    R6 and R7 give 2.6 V until the firmware takes over. The LED runs from the same supply.\\n2. PA05 dims the LED with the low-power timer. PD00 measures the LED current across R9 (22 ohm).\\n3. PA04 is high on the dock. It can wake the chip, so leaving the dock starts pairing.\\n4. PC03 measures half the battery voltage. The divider draws about 2 uA.\\n5. The chip makes its own 1.8 V (VDCDC) for the radio and the core.\\n6. L3, C15, L4 and C16 are the Silicon Labs T match. C17 stays empty until the antenna is tuned.\\n7. The charger must be the TPOWER version (4.2 V). The dock shows the charging state from its own current.',5,89,1.6)
+tx('Notes, v3.0\\n\\n1. VSEL1 and VSEL2 set the supply: 00 = 2.6 V, 01 = 2.7 V, 10 = 2.8 V, 11 = 2.9 V (VSEL2 VSEL1).\\n    R6 and R7 give 2.6 V until the firmware takes over. The LED runs from the same supply.\\n2. PA05 dims the LED with the low-power timer. PD00 measures the LED current across R9 (22 ohm).\\n3. PA04 is high on the dock. It can wake the chip, so leaving the dock starts pairing.\\n4. PC03 measures half the battery voltage. The divider draws about 2 uA.\\n5. The chip makes its own 1.8 V (VDCDC) for the radio and the core.\\n6. C15, L3, C19 and C16 are the matching circuit of the EFR32BG22C112 data sheet. C17 stays empty until the antenna is tuned.\\n7. The charger must be the TPOWER version (4.2 V). The dock shows the charging state from its own current.',5,89,1.6)
 P2=dict(P);P2['AE1']=('2.4 GHz','ANT_MIFA',{'1':'ANT','2':G},'Printed antenna, TI AN043','',False)
 for j,(n,x,y,d) in BP.items():P2[j]=(BPN[j],'PAD_%g'%d,{'1':n},'Contact pad, bottom side','',False)
 def pins(e):
