@@ -24,8 +24,8 @@ Current work is v3.0. `archive/` is finished: leave it unchanged unless asked.
 - `design.py` has the parts and nets, `pos.py` the placement, `rt.json` the finished routing.
 - `kicad.py` calls `fill.py`, which needs KiCad's Python module (`/usr/bin/python3`, `pcbnew`) for the ground fill. Without it, press B in KiCad.
 - KiCad joins wires only at their ends. `split()` in `sch.py` cuts them where parts connect; keep it after all drawing calls.
-- Keep via holes out of the dock contacts and programming pads: DRC doesn't check this, and solder can run through.
-- `route.py` and `finish.py` make a new routing. `finish.py <file>` overwrites `rt.json`.
+- Keep via holes out of the dock and programming contacts: DRC doesn't check this, and solder can run through.
+- `route.py` and `finish.py` make a new routing. `finish.py <file>` overwrites `rt.json`. After a small change use `reroute.py <seed> <seconds> <nets>`: it keeps the other tracks.
 
 ## Firmware (`firmware/`)
 - `setup.sh` installs the tools in `~/.local/share/tealight-tools`, `build.sh` builds, `flash.sh` writes it to the board, `tests/run.sh` runs all tests. Run the tests after every change, also after a change in `design.py`.
@@ -33,7 +33,7 @@ Current work is v3.0. `archive/` is finished: leave it unchanged unless asked.
 - The radio library takes 6.6 KB with malloc while it runs. `tests/check_radio_memory.py` guards that.
 - `bt_le_adv_stop()` leads to the `recycled` callback. Never start advertising from there without a real disconnect: it once looped forever and the chip never slept.
 - Only pins on ports A and B work with timers and interrupts in deep sleep. Ports C and D just keep their state.
-- Programmer: a Raspberry Pi Pico (about €2 to €4) with resistors in CLK and DIO, and `flash.sh`. Not a J-Link, that is too expensive. Its 3.3 V is too high for the 2.6 V chip without the resistors.
+- Programmer: a Raspberry Pi Pico (about €2 to €4) or DAPLink on a 6-pin PCB clamp, and `flash.sh`. Not a J-Link, that is too expensive. R10, R11 and D1 on the board make its 3.3 V safe for the 2.6 V chip. Don't replace them with resistors to ground: the pull-up in the chip would drain the battery.
 - The Silicon Labs start-up code keeps SWD on in deep sleep (EM2DBGEN, 0.5 µA). Keep it: `tests/check_pins.py` checks it. RST is then only a spare way in.
 - Data sheets: use the one of the EFR32BG22**C112**, not the family sheet. The Silicon Labs site refuses automatic downloads, so ask the owner.
 
@@ -53,7 +53,7 @@ Current work is v3.0. `archive/` is finished: leave it unchanged unless asked.
 - Housing: seen from above, x to the right, y up, antenna at +y, board notch at -y, z = 0 is the table.
 - Board (KiCad): the same, but y points down.
 - Contacts, seen from above in housing coordinates: 5 V at (-7.5, -4.6), ground at (7.5, -4.6), both 6 mm.
-- Programming pads at y = -12: VDD, DIO, GND, CLK, RST at x = -5.08, -2.54, 0, 2.54, 5.08.
+- Programming contacts at y = -13.5: 5V, GND, DIO, CLK, RST, empty at x = -6.35, -3.81, -1.27, 1.27, 3.81, 6.35. Each 1.9 x 3 mm.
 - Seen from below, left and right are swapped.
 
 ## Known limits

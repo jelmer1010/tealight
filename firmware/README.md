@@ -30,7 +30,7 @@ The candle broadcasts its state once per second. Home Assistant reads that, and 
 
 The pace and the 2 minutes are settings in `Kconfig`.
 
-There is no pairing: anyone within range can control the candle. There is no update over Bluetooth, new firmware goes in through the programming pads.
+There is no pairing: anyone within range can control the candle. There is no update over Bluetooth, new firmware goes in through the programming contacts.
 
 The broadcast carries this as service data of `7ea11e00-5c3b-4f6a-9d0e-3b1c5a9f2d4e`, low byte first:
 
@@ -84,7 +84,7 @@ The result is `build/candle/zephyr/zephyr.hex`. It uses 60% of the flash and 98%
 
 ### The programmer: a Raspberry Pi Pico, about €2 to €4
 
-A Pico or a clone with the RP2040 chip becomes a programmer with free firmware from Raspberry Pi. AliExpress had clones for $1 to $4 on 29 December 2026. You also need two resistors of 1 kΩ and two of 3.3 kΩ.
+A Pico or a clone with the RP2040 chip becomes a programmer with free firmware from Raspberry Pi. AliExpress had clones for $1 to $4 on 29 December 2026.
 
 Make the programmer once:
 
@@ -97,24 +97,27 @@ Make the programmer once:
 echo 'SUBSYSTEM=="usb", ATTR{idVendor}=="2e8a", ATTR{idProduct}=="000c", MODE="0660", TAG+="uaccess"' | sudo tee /etc/udev/rules.d/69-tealight.rules && sudo udevadm control --reload && sudo udevadm trigger
 ```
 
-### The wires
+### The clamp and the wires
 
-The pads on the bottom of the board, with the row at the bottom, left to right: RST, CLK, GND, DIO, VDD. They are 2.54 mm apart, so a strip of spring pins or a 5-pin test clip with that spacing fits.
+The board has six contacts in one row on the bottom, 2.54 mm apart. They fit a PCB clamp with spring pins from AliExpress: **2.54 mm, 6P, single row**. Seen from below, with the row at the bottom, from left to right:
 
-```
-Pico GP2 ---[1 kΩ]---+--- CLK
-                     +---[3.3 kΩ]--- GND
-Pico GP3 ---[1 kΩ]---+--- DIO
-                     +---[3.3 kΩ]--- GND
-Pico GP1 ---------------- RST
-Pico GND ---------------- GND
-                          VDD: leave open
-```
+| Contact | Pico | Pin on the Pico |
+|---|---|---|
+| (empty) | nothing | |
+| RST | GP1 | 2 |
+| CLK | GP2 | 4 |
+| DIO | GP3 | 5 |
+| GND | GND | 38 |
+| 5V | VBUS | 40 |
 
-- **Don't leave out the resistors.** The Pico gives 3.3 V. The chip runs at 2.6 V until the firmware raises it, and its pins may get at most 0.3 V more than that (data sheet, table 4.1). The resistors make it about 2.5 V, which the chip still reads as high.
-- RST may get up to 3.8 V, so it needs no resistors. The Pico only pulls it low.
-- **The board runs on its battery.** Connect that first, then the programmer. Never feed the VDD pad.
+- **No loose resistors.** They are on the board now: R10, R11 and D1 bring the 3.3 V of the Pico down to what the 2.6 V chip may get.
+- **No battery needed.** The 5 V of the Pico powers a bare board through its charger. If a battery is connected, it charges.
+- **Clamp on backwards?** That does no harm: the 5 V then lands on the empty contact.
+- **Put the clamp on before you solder the battery and LED wires.** Their pads lie right above the row, on the other side of the board. Later it still works, but the wires are in the way.
+- The parts behind the row are up to 1.3 mm high. If the clamp tilts on them, stick a strip of foam to its flat side.
 - Some guides for this chip use GP4 for reset. That is wrong for this Pico firmware: its source code says GP1.
+
+Shop pages don't say how far the pins of a clamp are from its edge. The contacts are 3 mm long, so pins between 3 and 6 mm from the edge of the board will hit them. The circuit, the clamp and running on 5 V without a battery have not been tried yet.
 
 ### The command
 
@@ -134,7 +137,7 @@ RST is a spare way in. The candle can be programmed while it sleeps, because the
 
 | Programmer | For this chip |
 |---|---|
-| DAPLink or other CMSIS-DAP stick | Should work with the same `flash.sh`. Use the same resistors if its signals are 3.3 V |
+| DAPLink or other CMSIS-DAP stick | Should work with the same `flash.sh` and the same wires, without extra parts. Its signals may be up to 3.3 V |
 | ESP32-S3 with CMSIS-DAP firmware | [One person did it](https://github.com/OpenDisplay/Firmware_Unified/issues/561) with this chip family, at 10 kHz and without RST. An ESP32-C3 can only do it over Wi-Fi |
 | ST-Link V2 clone | No report found for this chip. Made for STM32, and RST on most clones is not a usable reset. Take a Pico |
 | J-Link | Should work too, but expensive and not needed |
@@ -145,10 +148,10 @@ RST is a spare way in. The candle can be programmed while it sleeps, because the
 
 Do this with one board, before the others are assembled.
 
-1. **Without battery or LED:** measure the resistance from battery + to ground, and from VDD to ground. Neither may be a short.
+1. **Without battery or LED:** measure the resistance from battery + to ground, and from VDD (the LED + pad) to ground. Neither may be a short.
 2. **Use a lab supply instead of the battery:** 3.7 V, limited to 50 mA. VDD must read 2.6 V. If it doesn't, stop.
 3. **Solder the LED**, mind + and -.
-4. **Flash the firmware** and watch the LED:
+4. **Flash the firmware**, take the clamp off and restart the board. The clamp's 5 V counts as the dock, and there the flame stays out. Watch the LED:
 
 | LED | Meaning |
 |---|---|

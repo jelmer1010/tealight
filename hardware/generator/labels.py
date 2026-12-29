@@ -28,6 +28,6 @@ for r in dense+[r for r in P if r not in dense and P[r][1]!='WIRE2']:
 place('TEALIGHT 3.0',2.5,7.0,.1,.1,1.0,9,(0,))
 for j,(n,x,y,d) in BP.items():
     if d>3:LAB.append((BPN[j],x,round(y-d/2-1.0,2),0,'B',1.2))
-    else:LAB.append(({'VDD':'VDD','SWDIO':'DIO','GND':'GND','SWCLK':'CLK','RESET':'RST'}[BPN[j]],x,round(y+d/2+.85,2),0,'B',.8))
+    elif not n.startswith('NC_'):LAB.append((BPN[j],x,round(y-(d+BL[j])/2-.75,2),0,'B',.8))
 LAB+=[('TEALIGHT 3.0',0,-6.6,0,'B',1.2),('EFR32BG22  BLE',0,-4.8,0,'B',.9)]
 if __name__=='__main__':print(len(LAB),'texts, no room for',MISS)

@@ -12,8 +12,8 @@ for l in(0,1):
         if n!=G:far[w]=np.minimum(far[w],q-.21)
 for r,n,net,x,y,w_,h_ in PADS:
     g=(x,y,w_/2,h_/2);w=win('r',g,1);far[w]=np.minimum(far[w],dist('r',g,w)-.08)
-for n,x,y,dd in BP.values():
-    g=(x,y,dd/2);w=win('c',g,1);far[w]=np.minimum(far[w],dist('c',g,w)-.08)
+for j in BP:
+    n,k,g=bp(j);w=win(k,g,1);far[w]=np.minimum(far[w],dist(k,g,w)-.08)
 ok=(far>=.25)&(RR<17.0)&(Y>GE+.35)&~((abs(X)<NW/2+.8)&(Y>BR-ND-.8))
 vs=[v[1:] for v in VI];new=[]
 def add(x,y,s):

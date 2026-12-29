@@ -16,8 +16,8 @@ for n,m,z1 in(('board',4,3),('board_components',5,4),('battery',6,14),('led_and_
     o=vox(M(n),-.2,z1);V[:len(o)][o&(V[:len(o)]==0)]=m
 kl=int(round((fz+1.2+.2)/st));V[kl:][V[kl:]==7]=9
 X=np.arange(-20+st/2,20,st);YY,XX=np.meshgrid(X,X,indexing='ij');kb=int(round((v('rim')+.2)/st))
-for x,y,d in[*v('contacts'),*[p for p in v('prog_pads')]]:
-    q=(np.hypot(XX-x,YY-y)<d/2);V[kb][q&(V[kb]==4)]=8
+for x,y,d,l in[*[(*c,0) for c in v('contacts')],*v('prog_pads')]:
+    q=(np.hypot(XX-x,np.maximum(abs(YY-y)-l/2,0))<d/2);V[kb][q&(V[kb]==4)]=8
 COL=np.array([[0,0,0],[.93,.915,.88],[1.0,.72,.34],[.93,.9,.84],[.07,.36,.24],[.2,.2,.21],[.72,.74,.77],[.1,.1,.1],[.93,.74,.34],[1.0,.93,.62]],np.float32)
 def render(cam,look,W,H,fov=24,clip=None,glow=1,bg=(.955,.95,.94),floor=True,light=(-.45,-.55,.8)):
     A=V.copy()

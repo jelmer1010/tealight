@@ -7,11 +7,13 @@ rt=json.load(open('rt.json'));TR=[(t[0],t[1],tuple(t[2]),tuple(t[3]),t[4]) for t
 st=.025;M=18.5;ax=np.arange(-M,M+st/2,st,dtype=np.float32);X,Y=np.meshgrid(ax,ax);RR=np.hypot(X,Y);Nn=len(ax)
 ix=lambda v:int(round((v+M)/st))
 PADS=[(r,n,net or f'NC_{r}_{n}',x,y,w,h) for r in P for n,x,y,w,h,net in pads(r,pos[r])]
+def bp(j):
+    n,x,y,d=BP[j];e=BL.get(j,0)/2;return (n,'s',(x,y-e,x,y+e,d/2)) if e else (n,'c',(x,y,d/2))
 def shapes(l):
     """(net, kind, geometry): r=rect, c=circle, s=segment"""
     o=[]
     if l==0:o+=[(p[2],'r',(p[3],p[4],p[5]/2,p[6]/2)) for p in PADS]
-    else:o+=[(n,'c',(x,y,d/2)) for n,x,y,d in BP.values()]
+    else:o+=[bp(j) for j in BP]
     o+=[(t[0],'s',(*t[2],*t[3],t[4]/2)) for t in TR if t[1]==l]
     return o+[(v[0],'c',(v[1],v[2],.25)) for v in VI]
 def win(k,g,m):

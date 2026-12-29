@@ -20,7 +20,7 @@ def a(ref,val,fp,nets,desc,mpn='',dnp=False):
     P[ref]=(val,fp,nets,desc,mpn,dnp)
 G='GND'
 a('U1','TP4057','SOT-23-6',[None,G,'VBAT','VCHG',None,'PROG'],'Li-ion charger 4.2 V','TP4057 (TPOWER)')
-a('C1','10u','0805',['VCHG',G],'X5R 25 V','CL21A106KAYNNNE'); a('R1','4.3k','0603',['PROG',G],'Charge current about 233 mA','0603WAF4301T5E')
+a('C1','10u','0805',['VCHG',G],'X5R 25 V','CL21A106KAYNNNE'); a('R1','4.7k','0603',['PROG',G],'Charge current about 213 mA','0603WAF4701T5E')
 a('C2','10u','0805',['VBAT',G],'X5R 25 V','CL21A106KAYNNNE')
 a('U2','TPS62740','WSON12_2x3',{'1':'VBAT','2':'SW1','3':G,'4':G,'5':'VDD','6':None,'7':None,'8':'VBAT','9':G,'10':'VSEL2','11':'VSEL1','12':'VBAT','13':G},'Step-down converter, 360 nA','TPS62740DSSR')
 a('L1','2.2uH','L2520',['SW1','VDD'],'Power inductor 2.5x2.0 mm','FTC252012S2R2MBCA'); a('C3','10u','0805',['VDD',G],'X5R 25 V','CL21A106KAYNNNE')
@@ -45,9 +45,15 @@ a('Q1','AO3400A','SOT-23',['PWM','ISENSE','LED_K'],'N-MOSFET, low gate voltage',
 a('R8','1M','0603',['PWM',G],'Keeps the LED off during start-up','0603WAF1004T5E'); a('R9','22','0603',['ISENSE',G],'LED current limit and measurement','0603WAF220JT5E')
 a('BT1','LiPo 500 mAh','WIRE2',['VBAT',G],'902030 LiPo with protection, wires: 1=+ 2=-','902030 500mAh with PCM')
 a('LED1','1800K CRI90','WIRE2',['VDD','LED_K'],'Flame LED on wires: 1=+ 2=-','L128-1890HA35000B1')
-# contact pads on the flat bottom: net,x,y,diameter (seen from the top)
-BP={'J1':('VCHG',-7.5,4.6,6.0),'J2':(G,7.5,4.6,6.0),'J3':('VDD',-5.08,12.0,1.9),'J4':('SWDIO',-2.54,12.0,1.9),'J5':(G,0,12.0,1.9),'J6':('SWCLK',2.54,12.0,1.9),'J7':('RESETn',5.08,12.0,1.9)}
-BPN={'J1':'5 V','J2':'GND','J3':'VDD','J4':'SWDIO','J5':'GND','J6':'SWCLK','J7':'RESET'}
+# programming: the programmer gives 3.3 V, the pins of the chip may get 0.3 V more than its 2.6 V supply.
+# D1 passes the rest on to VDD (0.24 V at 0.1 mA), R10 and R11 keep that at 0.12 mA. Nothing leaks to ground in sleep.
+a('R10','4.7k','0603',['PRG_DIO','SWDIO'],'In series with the programmer','0603WAF4701T5E'); a('R11','4.7k','0603',['PRG_CLK','SWCLK'],'In series with the programmer','0603WAF4701T5E')
+a('D1','BAT54C','SOT-23',['SWDIO','SWCLK','VDD'],'Double Schottky diode, common cathode','BAT54C')
+# contact pads on the flat bottom: net,x,y,width (seen from the top). BL: extra length in y
+# Programming row for a 6-pin clamp, 2.54 mm. J8 is empty on purpose: there the 5 V lands when the clamp is put on backwards.
+BP={'J1':('VCHG',-7.5,4.6,6.0),'J2':(G,7.5,4.6,6.0),**{f'J{3+i}':(n,round(-6.35+2.54*i,2),13.5,1.9) for i,n in enumerate(('VCHG',G,'PRG_DIO','PRG_CLK','RESETn','NC_J8'))}}
+BL={f'J{i}':1.1 for i in range(3,9)}
+BPN={'J1':'5 V','J2':'GND','J3':'5V','J4':'GND','J5':'DIO','J6':'CLK','J7':'RST','J8':'empty'}
 FEED=(-4.6,-10.75); GE=-11.0   # antenna feed, ground edge
 _ant=[(2.45,-2.51),(4.45,-2.51),(4.45,-5.15),(7.15,-5.15),(7.15,-2.51),(9.15,-2.51),(9.15,-5.15),(11.85,-5.15),(11.85,-.71),(11.35,-.71),(11.35,-4.65),(9.65,-4.65),(9.65,-2.01),(6.65,-2.01),(6.65,-4.65),(4.95,-4.65),(4.95,-2.01),(1.95,-2.01),(1.95,-4.65),(.25,-4.65),(.25,.25),(-.25,.25),(-.25,-4.65),(-1.65,-4.65),(-1.65,.25),(-2.55,.25),(-2.55,-5.15),(2.45,-5.15)]
 ANT=[(FEED[0]+x,FEED[1]+y) for x,y in _ant]; ANTVIA=(FEED[0]-2.1,FEED[1])
