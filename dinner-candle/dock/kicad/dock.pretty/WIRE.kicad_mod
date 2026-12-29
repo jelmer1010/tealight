@@ -1,0 +1,86 @@
+(footprint "WIRE"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Hole and pad for a 0.5 mm2 wire")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "7a71cd3b-0602-46a9-927b-a11141bc9db7")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "WIRE"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "a1154633-de0e-4968-ac8a-d935431c1101")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e17fc965-139b-4cfe-8f86-b15eb76ddea1")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "eb04bb40-0217-4b9b-a2f7-a49bede32c14")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_rect
+		(start -1.4 -1.1)
+		(end 1.4 1.1)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "651ddc62-41aa-4191-9141-74da056a64a5")
+	)
+	(fp_rect
+		(start -1.3 -1)
+		(end 1.3 1)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "4ef75c7f-9460-422a-9744-7a8c2869c567")
+	)
+	(pad "1" thru_hole rect
+		(at 0 0)
+		(size 2.6 2)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "7c154b41-3394-40b3-a9c5-d7a586ac858c")
+	)
+	(embedded_fonts no)
+)

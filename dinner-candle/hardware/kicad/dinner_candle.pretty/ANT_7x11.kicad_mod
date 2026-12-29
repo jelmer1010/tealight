@@ -1,0 +1,100 @@
+(footprint "ANT_7x11"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Printed 2.4 GHz antenna, dimensions from Infineon/Cypress AN91445, for a board of 0.8 mm")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "5a6c76d0-a57e-428f-83ec-8aa3c2bb796b")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "ANT_7x11"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "0f4c1f5c-b592-4516-afb4-50fb6de25936")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "956fb064-d415-4544-af45-59e019fbcc7f")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "166b599e-d788-4c3f-87b6-5eabd07011a8")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd exclude_from_pos_files exclude_from_bom)
+	(net_tie_pad_groups "1,2")
+	(fp_poly
+		(pts
+			(xy -0.253999 0) (xy -0.253999 -7.112) (xy 1.397 -7.112) (xy 1.397 -3.302) (xy 2.032 -3.302) (xy 2.032 -7.112)
+			(xy 3.683 -7.112) (xy 3.683 -3.302) (xy 4.318 -3.302) (xy 4.318 -7.112) (xy 5.969 -7.112) (xy 5.969 -3.302)
+			(xy 6.604 -3.302) (xy 6.604 -7.112) (xy 10.795 -7.112) (xy 10.795 -6.604) (xy 7.112 -6.604) (xy 7.112 -2.794)
+			(xy 5.461 -2.794) (xy 5.461 -6.604) (xy 4.826 -6.604) (xy 4.826 -2.794) (xy 3.175 -2.794) (xy 3.175 -6.604)
+			(xy 2.54 -6.604) (xy 2.54 -2.794) (xy 0.889 -2.794) (xy 0.889 -6.604) (xy 0.254 -6.604) (xy 0.254 -1.27)
+			(xy 7.1882 -1.27) (xy 7.1882 -0.762) (xy 0.254 -0.762) (xy 0.254 0)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.Cu")
+		(uuid "35541aa3-09e0-4628-b524-fe5979ccc2a2")
+	)
+	(fp_rect
+		(start -0.553999 -7.412)
+		(end 11.095 0.3)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "47eda959-4b31-4e7e-a24d-f85528c88b0b")
+	)
+	(pad "1" connect rect
+		(at 0 0.1)
+		(size 0.5 0.4)
+		(layers "F.Cu")
+		(thermal_bridge_angle 45)
+		(uuid "45d3371d-1129-4a20-954c-dfb9773fba20")
+	)
+	(pad "2" thru_hole circle
+		(at 6.909 -1.016)
+		(size 0.5 0.5)
+		(drill 0.3)
+		(layers "F&B.Cu")
+		(remove_unused_layers no)
+		(zone_connect 2)
+		(uuid "41f6eaad-fbef-4067-aea4-efd583c48bc1")
+	)
+	(embedded_fonts no)
+)

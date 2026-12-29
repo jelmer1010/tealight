@@ -1,5 +1,5 @@
 #!/bin/bash
-# Makes the files of a GitHub release in release/out. Usage: make.sh 3.0.0   (about two minutes)
+# Makes the files of a GitHub release in release/out, for both candles. Usage: make.sh 3.1.0   (about three minutes)
 # Needs the tools of firmware/setup.sh, KiCad 9 (kicad-cli), OpenSCAD (or its path in $OPENSCAD),
 # and for the check a Python with trimesh, manifold3d and gerbonara in $PY.
 V=$1; [ -n "$V" ] || { echo "Which version?" >&2; exit 1; }
@@ -10,10 +10,13 @@ rm -rf "$O"; mkdir -p "$O"; W=$(mktemp -d); trap 'rm -rf "$W"' EXIT
 pack() { python3 -c 'import sys, shutil; shutil.make_archive(sys.argv[1][:-4], "zip", *sys.argv[2:])' "$@"; } # <zip> <in this folder> <what>
 # 1. housings, in the position in which they print
 print_files() {
-	dock/tools/export.sh "$W/stl"
-	d=$W/tealight-$V-print; mkdir -p "$d/candle"
-	for p in shell flame flame_plug; do cp "$W/stl/$p.stl" "$d/candle/"; done
-	for n in 12 6 3; do mkdir "$d/dock-$n-candles"; for p in tray base; do cp "$W/stl/${p}_$n.stl" "$d/dock-$n-candles/$p.stl"; done; done
+	tealight/dock/tools/export.sh "$W/stl"; dinner-candle/tools/export.sh "$W/stl2"
+	d=$W/tealight-$V-print; t=$d/tealight; c=$d/dinner-candle; mkdir -p "$t" "$c/dock-12-candles"
+	for p in shell flame flame_plug; do cp "$W/stl/$p.stl" "$t/"; done
+	for n in 12 6 3; do mkdir "$t/dock-$n-candles"; for p in tray base; do cp "$W/stl/${p}_$n.stl" "$t/dock-$n-candles/$p.stl"; done; done
+	for p in foot seat cradle wick_ring flame flame_plug sample; do cp "$W/stl2/$p.stl" "$c/"; done
+	for p in tray base; do cp "$W/stl2/$p.stl" "$c/dock-12-candles/"; done
+	cp "$W/stl2/shell_straight.stl" "$c/shell-straight.stl"; cp "$W/stl2/shell_taper.stl" "$c/shell-tapered.stl"; cp "$W/stl2/shell_twist.stl" "$c/shell-twisted.stl"
 	cp release/print.md "$d/README.md"
 }
 # 2. firmware with its flash script
@@ -39,8 +42,10 @@ home_assistant_files() {
 }
 bad=0
 print_files & a=$!; firmware_files & b=$!
-board_files candle-board hardware/kicad/tealight.kicad_pcb hardware/tealight_v3.0_BOM.csv F.Paste "BT1|LED1" || bad=1
-board_files dock-board dock/kicad/dock.kicad_pcb dock/dock_parts.csv F.Paste,B.Paste "J7|J8|J9|J10" || bad=1
+board_files tealight-board tealight/hardware/kicad/tealight.kicad_pcb tealight/hardware/tealight_v3.0_BOM.csv F.Paste "BT1|LED1" || bad=1
+board_files tealight-dock-board tealight/dock/kicad/dock.kicad_pcb tealight/dock/dock_parts.csv F.Paste,B.Paste "J7|J8|J9|J10" || bad=1
+board_files dinner-candle-board dinner-candle/hardware/kicad/dinner_candle.kicad_pcb dinner-candle/hardware/dinner_candle_v1.0_BOM.csv F.Paste "BT1|LED1|J1" || bad=1
+board_files dinner-candle-dock-board dinner-candle/dock/kicad/dock.kicad_pcb dinner-candle/dock/dock_parts.csv F.Paste,B.Paste "none" || bad=1
 cp release/boards.md "$W/tealight-$V-boards/README.md"
 home_assistant_files || bad=1
 wait $a || bad=1; wait $b || bad=1

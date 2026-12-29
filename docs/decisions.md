@@ -1,8 +1,10 @@
 # Decisions
 
+There are two candles: the tealight and, since 29 December 2026, the dinner candle. Radio, power, firmware and Home Assistant are the same for both.
+
 Goals: long runtime, under €8 in parts per candle, 1800 K light with CRI 90 or higher, control from Home Assistant.
 
-## v3.0 (29 December 2026)
+## Tealight v3.0 (29 December 2026)
 
 | Subject | Choice | Reason |
 |---|---|---|
@@ -58,9 +60,9 @@ One broadcast takes 0.38 ms on each of three channels, which lie between the usu
 
 A lost broadcast does no harm: the next one follows a second later. These are calculations, not measurements.
 
-## Charging dock (29 December 2026)
+## Charging dock of the tealight (29 December 2026)
 
-First design, not built. More in [`../dock/README.md`](../dock/README.md).
+First design, not built. More in [`../tealight/dock/README.md`](../tealight/dock/README.md).
 
 | Subject | Choice | Reason |
 |---|---|---|
@@ -73,6 +75,24 @@ First design, not built. More in [`../dock/README.md`](../dock/README.md).
 | Ground | The measuring resistors share one ground point | The current of the other boards shifted the level by up to 42 mV in the first layout, now 0.1 mV |
 | Holding the candle | Its own weight, no magnets | Owner's choice. About 8 g per pin by calculation: the candle rests on the tips of the pins. The first design had magnets and a steel washer |
 | Spring pins | Two per candle, 0.4 mm higher than the contacts | High enough to touch with all tolerances, low enough to lean only 1 degree. The index groove prevents a reversed contact |
+
+## Dinner candle (29 December 2026)
+
+First design, not built. More in [`../dinner-candle/README.md`](../dinner-candle/README.md).
+
+| Subject | Choice | Reason |
+|---|---|---|
+| Circuit and firmware | The same as the tealight, read from the same file | One firmware, one Home Assistant link, one programmer |
+| Battery | Protected 14500 (AA size) | Owner's choice. 1.6 to 2 times the capacity of the tealight's |
+| Board | 14 x 44 mm | Just narrower than the cell, which sets the thickness |
+| Antenna | Printed, from Infineon AN91445 | The tealight's antenna is wider than this board |
+| Shell | Printed in a filament that looks like wax, in one piece | Best look for the least work. Dipping in wax fills the twist and needs a deep pot of hot wax. Casting looks most real, but needs a mould per shape and much work per candle |
+| Shapes | Straight, tapered and twisted | Owner's choice, after the candles IKEA sells |
+| Foot | 21.6 mm thick, 19 mm high | Fits a candlestick for normal 22 mm candles |
+| Contact board | A snap-off part of the candle board | Owner's idea. Saves an order: $29.76 instead of $46.80 for 30, although JLCPCB charges it as a second design |
+| Dock | Its own, for up to 12 | Owner's choice: firmer than an adapter ring in the tealight's dock |
+| Dock board | One of 100 x 83.8 mm | Just inside the cheap size of 100 x 100 mm, so no wires between boards |
+| Contacts | 5 V at the back, ground at the front, a key in the dock | One position only. The candle stands on the floor and the springs press against it |
 
 ## Radio options compared
 
@@ -95,7 +115,7 @@ Estimates at 4 hours a day, 90% brightness and 400 to 450 mAh usable. The script
 These costs were estimated before the board was drawn. The finished BOM comes to €5.53.
 The ESP32-H21 may be an option later. It was not on sale when this was decided.
 
-## Housing
+## Housing of the tealight
 
 - 39 mm across, the same width as the IKEA SKATGÅS tealight. The shape is our own.
 - The flame is 25 mm high and 8.6 mm wide on a 3 mm wick, 43 mm in total. It was 12 mm. The example is the rechargeable set of 4 with charging dock from HEMA: about 26 x 9 mm on a wick of almost 4 mm, measured from its photos.

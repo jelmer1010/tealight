@@ -1,5 +1,7 @@
 # Connect Home Assistant
 
+This works for tealights and dinner candles. Both appear as `Tealight XXXX`.
+
 You need Home Assistant 2026.10 or newer and an ESP32-C3 board with USB. The ESP32 passes Bluetooth on to Home Assistant over Wi-Fi.
 
 **1. Flash the ESP32-C3.** Connect it with USB and run this in this folder, on Linux or macOS:

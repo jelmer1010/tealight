@@ -1,0 +1,163 @@
+(footprint "LED_RG_3MM"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(descr "Red/green 3 mm LED with shared plus side, XL-B324SURUGW (LCSC C2895554)")
+	(tags "LED")
+	(property "Reference" "REF**"
+		(at 2.54 -2.96 0)
+		(layer "F.SilkS")
+		(uuid "dd729cb8-55b9-4dfa-8b48-891a9998eca0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LED_RG_3MM"
+		(at 2.54 2.96 0)
+		(layer "F.Fab")
+		(uuid "71fddccf-cc9b-421e-9ade-b919ec5543a0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "d49d42a6-a67f-4028-bdbf-53be6d1a19e2")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "56e90850-c0bd-479e-bc19-fd9bc7e7dd41")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(fp_line
+		(start -1.15 -2.21)
+		(end -1.15 2.21)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "be480855-af76-4133-bb64-9af42da536d4")
+	)
+	(fp_line
+		(start -1.15 2.21)
+		(end 6.23 2.21)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "85bba1ee-2afb-48cf-a859-839ff4133300")
+	)
+	(fp_line
+		(start 6.23 -2.21)
+		(end -1.15 -2.21)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "4460abf5-32f6-4af9-b140-889c2779c273")
+	)
+	(fp_line
+		(start 6.23 2.21)
+		(end 6.23 -2.21)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "6aef6a47-6b16-4504-ab4f-25805b032963")
+	)
+	(fp_line
+		(start 1.04 -1.16619)
+		(end 1.04 1.16619)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b2d6d5db-e2af-42b4-8782-d14d905a613d")
+	)
+	(fp_arc
+		(start 1.04 -1.16619)
+		(mid 4.44 0)
+		(end 1.04 1.16619)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "93c0f670-256f-4cd0-baa4-5df18ed41de4")
+	)
+	(fp_circle
+		(center 2.54 0)
+		(end 4.04 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "8d370d8f-b396-4471-ab03-3ebd6c70f587")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 2.54 0 0)
+		(layer "F.Fab")
+		(uuid "9b89de1c-3808-40d9-a097-534057150416")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 5.08 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "24bca934-acc9-4dfe-98f1-a6350cddd5c2")
+	)
+	(pad "2" thru_hole rect
+		(at 0 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b6bf7f83-29de-4789-965f-4cee5cb55c56")
+	)
+	(pad "3" thru_hole circle
+		(at 2.54 0)
+		(size 1.7 1.7)
+		(drill 1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b4a7a52e-a43a-46ea-b58a-cbd321b51044")
+	)
+	(embedded_fonts no)
+)

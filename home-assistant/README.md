@@ -1,6 +1,6 @@
 # Home Assistant
 
-Home Assistant controls the candles over Bluetooth. An ESP32 passes the Bluetooth on, so the candles don't have to be near the computer that runs Home Assistant.
+Home Assistant controls both kinds of candle, tealights and dinner candles, over Bluetooth. An ESP32 passes the Bluetooth on, so the candles don't have to be near the computer that runs Home Assistant.
 
 ```
 candles  ~~Bluetooth~~  ESP32-C3 with ESPHome  ~~Wi-Fi~~  Home Assistant with the Tealight integration
@@ -35,7 +35,7 @@ It is made for Home Assistant 2026.10.
 
 Lift them off the dock, near a proxy. Then go to **Settings > Devices & services > Add integration > Tealight**. It shows all new candles it hears, already ticked, and adds them in one go. Home Assistant also reports each new candle by itself.
 
-They are called `Tealight XXXX`. Press **Find** and the candle flashes three times, so you know which one to rename.
+They are called `Tealight XXXX`, dinner candles too: Home Assistant sees no difference. Press **Find** and the candle flashes three times, so you know which one to rename.
 
 | Per candle | What it does |
 |---|---|

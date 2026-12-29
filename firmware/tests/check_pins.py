@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Runs the pin and converter setup from the finished firmware in a processor emulator and
-compares the registers with the nets in hardware/generator/design.py.
+compares the registers with the nets in tealight/hardware/generator/design.py.
 
 usage: check_pins.py zephyr.elf
 """
@@ -81,7 +81,7 @@ def call(function, *arguments):
 
 
 # --- Which nets are on which pins, according to the board ---
-design = Path(__file__).resolve().parents[2] / 'hardware/generator/design.py'
+design = Path(__file__).resolve().parents[2] / 'tealight/hardware/generator/design.py'
 nets = dict((net, int(pin)) for pin, net in re.findall(
     r"'(\d+)':'(\w+)'", re.search(r"^N\.update\((.*)\)", design.read_text(), re.M)[1]))
 # Table 6.1 of the EFR32BG22C112 data sheet, revision 1.2

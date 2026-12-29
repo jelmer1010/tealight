@@ -1,6 +1,6 @@
-# Candle firmware for board v3.0
+# Candle firmware
 
-Bluetooth LE firmware for the EFR32BG22C112F352GM32 on the 36 mm board, built with Zephyr 4.5.1.
+Bluetooth LE firmware for the EFR32BG22C112F352GM32, built with Zephyr 4.5.1. **The same file goes into both candles**, the [tealight](../tealight/README.md) and the [dinner candle](../dinner-candle/README.md): their boards have the same circuit.
 
 **It has never run on real hardware.** It is tested on a PC only, see [Tests](#tests).
 
@@ -20,7 +20,7 @@ v2.5 remembered on/off when it left the dock. v3.0 doesn't, because lifting it i
 
 ## Bluetooth
 
-The name is `Tealight XXXX`, the last four digits of its address.
+The name is `Tealight XXXX`, the last four digits of its address. A dinner candle uses the same name.
 
 The candle broadcasts its state once per second. Home Assistant reads that, and connects only for a moment to change something. This way one ESP32 can handle dozens of candles, although it has room for about five connections. [`home-assistant/`](../home-assistant/README.md) has that side.
 

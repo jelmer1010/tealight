@@ -1,0 +1,27 @@
+References,Qty,Value,Package,Manufacturer part,Description,Supplier,Order number,Unit price,Currency,Price basis,EUR per candle,Fit
+U1,1,TP4057,SOT-23-6,TP4057 (TPOWER),Li-ion charger 4.2 V,LCSC,C440390,0.0734,USD,listed 10+,0.063,fit
+C1 C2 C3,3,10u,0805,CL21A106KAYNNNE,X5R 25 V,LCSC,C15850,0.08,USD,v2.5 price,0.206,fit
+R1 R10 R11,3,4.7k,0603,0603WAF4701T5E,Charge current about 213 mA,LCSC,C23162,0.002,USD,estimate,0.005,fit
+U2,1,TPS62740,WSON12_2x3,TPS62740DSSR,"Step-down converter, 360 nA",LCSC,C128606,0.4968,USD,listed 10+,0.427,fit
+L1 L2,2,2.2uH,L2520,FTC252012S2R2MBCA,Power inductor 2.5x2.0 mm,LCSC,C5832372,0.0806,USD,listed 20+,0.139,fit
+R6 R7 R2 R3 R8,5,1M,0603,0603WAF1004T5E,Start voltage 2.6 V,LCSC,C22935,0.002,USD,estimate,0.009,fit
+U3,1,EFR32BG22C112,QFN32_4x4,EFR32BG22C112F352GM32-C,Bluetooth LE chip,Mouser,EFR32BG22C112F352GM32-CR,1.42,USD,listed 10+,1.221,fit
+C4 C5,2,4.7u,0603,CL10A475KO8NNNC,X5R 16 V,LCSC,C19666,0.02,USD,estimate,0.034,fit
+C6,1,1u,0402,CL05A105KA5NQNC,X5R 25 V,LCSC,C52923,0.01,USD,estimate,0.009,fit
+C8 C9 C11 C13 C18,5,100n,0402,CL05B104KO5NNNC,X7R 16 V,LCSC,C1525,0.005,USD,estimate,0.021,fit
+FB1 FB2,2,1k@100MHz,0603,BLM18AG102SN1D,Ferrite bead,LCSC,C85824,0.0074,USD,listed 100+,0.013,fit
+C12 C14,2,120p,0402,,C0G 50 V,LCSC,C695379 (CGA2B2C0G1H121JT0Y0F),0.01,USD,estimate,0.017,fit
+Y1,1,38.4MHz,XTAL3225,,"Crystal, 10 pF load, max 60 ohm",LCSC,C5241174 (E3SB38E0X1806E),0.1388,USD,listed 5+,0.119,fit
+C15,1,1.2p,0402,GJM1555C1H1R2WB01D,C0G +-0.05 pF,LCSC,C76899 (GJM1555C1H1R2WB01D),0.029,USD,listed 20+,0.025,fit
+L3,1,2.6nH,0402,LQW15AN2N6B80D,RF inductor +-0.1 nH,LCSC,C7216787 (LQW15AN2N6B80D),0.0957,USD,listed 5+,0.082,fit
+C19,1,1.3p,0402,GCM1555C1H1R3BA16D,C0G +-0.1 pF,LCSC,C1517491 (GCM1555C1H1R3BA16D),0.0223,USD,listed 20+,0.019,fit
+C16,1,18p,0402,,C0G,LCSC,C1549,0.008,USD,listed 100+,0.007,fit
+C17,1,DNP,0402,,"Antenna tuning, empty at first",,,,,,0.000,leave empty
+R4 R5,2,100k,0603,0603WAF1003T5E,Dock sense divider,LCSC,C25803,0.002,USD,estimate,0.003,fit
+Q1,1,AO3400A,SOT-23,AO3400A,"N-MOSFET, low gate voltage",LCSC,C20917,0.0802,USD,listed 5+,0.069,fit
+R9,1,22,0603,0603WAF220JT5E,LED current limit and measurement,LCSC,C23345,0.0032,USD,listed,0.003,fit
+BT1,1,"Li-ion 14500, protected",on wires,"Keeppower P1450C2 1000 mAh, or another one","14.2 to 14.6 mm thick, up to 53.5 mm long. Sold without solder tabs: have them welded on. 1=+ 2=-",NKON,,2.85,EUR,"listed 1+, 3.45 with VAT",2.850,fit
+LED1,1,1800K CRI90,on wires,L128-1890HA35000B1,Flame LED on wires: 1=+ 2=-,Mouser,997-L1281890HA35B1,0.196,GBP,listed 1+,0.225,fit
+D1,1,BAT54C,SOT-23,BAT54C,"Double Schottky diode, common cathode",LCSC,C2828464,0.0118,USD,listed 50+,0.010,fit
+PCB,1,"14 x 44 mm with the contact board for the foot, 18.6 x 63.9 mm in all, 2 layers, 0.8 mm, ENIG",,,,JLCPCB,,0.99,USD,"$29.76 for 30, as two designs",0.851,
+,,,,,"Total without shell, dock wires, screws, shipping, VAT and minimum quantities. USD 0.86, GBP 1.15 to EUR.",,,,,,6.43,

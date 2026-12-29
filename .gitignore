@@ -10,10 +10,10 @@ fp-info-cache
 *.kicad_sch-bak
 # Results of the check scripts
 *.npy
-hardware/generator/*.svg
-hardware/generator/*.png
-housing/tools/*.png
-housing/tools/t.svg
+tealight/hardware/generator/*.svg
+tealight/hardware/generator/*.png
+tealight/housing/tools/*.png
+tealight/housing/tools/t.svg
 # Passwords
 secrets.yaml
 .env
@@ -27,15 +27,18 @@ firmware/build/
 .pytest_cache/
 
 # Dock: made by the scripts
-dock/generator/board.json
-dock/generator/route_?.json
-dock/calc/copper.json
+tealight/dock/generator/board.json
+tealight/dock/generator/route_?.json
+tealight/dock/calc/copper.json
 
 # Files of a release
 release/out/
 
 # Dinner candle: made by the scripts
-dinner-candle/generator/route_*.json
-dinner-candle/generator/stuck.json
-dinner-candle/generator/fill.json
-dinner-candle/generator/*.svg
+dinner-candle/hardware/generator/route_*.json
+dinner-candle/hardware/generator/stuck.json
+dinner-candle/hardware/generator/fill.json
+dinner-candle/hardware/generator/*.svg
+dinner-candle/dock/generator/cell.json
+dinner-candle/dock/generator/route_?.json
+dinner-candle/dock/calc/copper.json

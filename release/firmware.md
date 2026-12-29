@@ -1,5 +1,7 @@
 # Flash the candle
 
+The firmware is the same for the tealight and the dinner candle.
+
 You need a Raspberry Pi Pico (about €4) and a PCB clamp with 6 pins in one row, 2.54 mm apart.
 
 **Once: make the programmer.** Download `debugprobe_on_pico.uf2` from the [Raspberry Pi releases](https://github.com/raspberrypi/debugprobe/releases/latest). Hold BOOTSEL on the Pico while you plug it in, and copy the file to the drive that appears.
@@ -14,6 +16,8 @@ You need a Raspberry Pi Pico (about €4) and a PCB clamp with 6 pins in one row
 | DIO | GP3 | 5 |
 | GND | GND | 38 |
 | 5V | VBUS | 40 |
+
+**Dinner candle:** snap off the round contact board first. The board has five contacts, RST to 5V. The empty pin of the clamp hangs beside it, next to RST: check that the 5 V wire is on `5V`.
 
 **Flash.** Put the clamp on the board, plug in the Pico, and run this in this folder, on Linux or macOS:
 
