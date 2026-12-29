@@ -1,14 +1,16 @@
 # Home Assistant
 
-Home Assistant controls both kinds of candle, tealights and dinner candles, over Bluetooth. An ESP32 passes the Bluetooth on, so the candles don't have to be near the computer that runs Home Assistant.
+Home Assistant controls both kinds of candle, tealights and dinner candles, over Bluetooth Low Energy (BLE). An ESP32 passes the BLE messages on, so the candles don't have to be near the computer that runs Home Assistant.
 
 ```
-candles  ~~Bluetooth~~  ESP32-C3 with ESPHome  ~~Wi-Fi~~  Home Assistant with the Tealight integration
+candles  ~~BLE~~  ESP32-C3 with ESPHome  ~~Wi-Fi~~  Home Assistant with the Tealight integration
 ```
 
 **It has never run with real candles or a real ESP32.** It is tested on a PC, see [Tests](#tests).
 
-## 1. Make the Bluetooth proxy
+Direct control without Home Assistant is planned, see [`firmware/README.md`](../firmware/README.md#direct-control-without-home-assistant).
+
+## 1. Make the BLE proxy
 
 An ESP32-C3 board is enough. It knows nothing about candles, so it needs no change when you add more.
 
@@ -56,7 +58,7 @@ To switch many candles at once, make a light group or use an area.
 - **Out of reach:** a new setting waits for 10 minutes and is sent when the candle is heard again. After that Home Assistant drops it, with a warning in the log.
 - **A phone that is connected** to a candle shuts out Home Assistant. The candle ends that connection after 2 minutes without use.
 - **An empty battery** switches off the flame and the radio. The candle then shows as unavailable until it is charged.
-- **No pairing:** anyone within Bluetooth range can control the candles.
+- **No pairing:** anyone within BLE range can control the candles.
 
 ## How long does switching take?
 

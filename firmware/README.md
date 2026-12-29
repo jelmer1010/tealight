@@ -1,6 +1,6 @@
 # Candle firmware
 
-Bluetooth LE firmware for the EFR32BG22C112F352GM32, built with Zephyr 4.5.1. **The same file goes into both candles**, the [tealight](../tealight/README.md) and the [dinner candle](../dinner-candle/README.md): their boards have the same circuit.
+Bluetooth Low Energy (BLE) firmware for the EFR32BG22C112F352GM32, built with Zephyr 4.5.1. **The same file goes into both candles**, the [tealight](../tealight/README.md) and the [dinner candle](../dinner-candle/README.md): their boards have the same circuit.
 
 **It has never run on real hardware.** It is tested on a PC only, see [Tests](#tests).
 
@@ -9,7 +9,7 @@ Bluetooth LE firmware for the EFR32BG22C112F352GM32, built with Zephyr 4.5.1. **
 | Situation | Behaviour |
 |---|---|
 | Lifted off the dock | Always lights up, also when it was switched off before |
-| On the dock | Flame out, battery charges, Bluetooth stays on |
+| On the dock | Flame out, battery charges, BLE stays on |
 | Connected | Home Assistant or a phone sets on/off, brightness and flicker |
 | Connection lost | Keeps burning with the last setting |
 | Battery at 3.0 V, or the store command | Flame off. It broadcasts this for 2 seconds, then the radio goes off too, until it is put on the dock |
@@ -18,19 +18,19 @@ Bluetooth LE firmware for the EFR32BG22C112F352GM32, built with Zephyr 4.5.1. **
 Settings are saved 20 seconds after the last change.
 v2.5 remembered on/off when it left the dock. v3.0 doesn't, because lifting it is the only switch it has.
 
-## Bluetooth
+## BLE
 
 The name is `Tealight XXXX`, the last four digits of its address. A dinner candle uses the same name.
 
 The candle broadcasts its state once per second. Home Assistant reads that, and connects only for a moment to change something. This way one ESP32 can handle dozens of candles, although it has room for about five connections. [`home-assistant/`](../home-assistant/README.md) has that side.
 
-- The pace never goes up, so that many candles don't disturb each other or other Bluetooth devices. With 50 candles each broadcast channel is in use 2% of the time.
+- The pace never goes up, so that many candles don't disturb each other or other BLE devices. With 50 candles each broadcast channel is in use 2% of the time.
 - After a connection the candle waits a random time, up to a second, before it broadcasts again. Otherwise all candles would go on in step after "all off".
 - A connection that is not used for 2 minutes is ended. There is only one, so a forgotten phone would shut out Home Assistant.
 
 The pace and the 2 minutes are settings in `Kconfig`.
 
-There is no pairing: anyone within range can control the candle. There is no update over Bluetooth, new firmware goes in through the programming contacts.
+There is no pairing: anyone within range can control the candle. There is no update over BLE, new firmware goes in through the programming contacts.
 
 The broadcast carries this as service data of `7ea11e00-5c3b-4f6a-9d0e-3b1c5a9f2d4e`, low byte first:
 
@@ -65,6 +65,25 @@ Status, low byte first:
 | 8 | last restart: 0 unknown, 1 power, 2 reset pin, 3 voltage drop, 4 watchdog, 5 software, 6 crash |
 | 9 | failed measurements |
 | 10–13 | seconds since the last restart |
+
+### Direct control without Home Assistant
+
+An app or web page of our own is planned. Until then a general BLE app that can write bytes, such as nRF Connect, can do the same. Connect to a candle and write to `7ea11e01-5c3b-4f6a-9d0e-3b1c5a9f2d4e`:
+
+| Bytes (hex) | Result |
+|---|---|
+| `01 FF 80` | On, full brightness, half flicker |
+| `01 40` | On, a quarter of the brightness, same flicker |
+| `00` | Off |
+
+This is tested with a simulated phone only. On the dock the flame stays out.
+
+What an app has to take into account:
+
+- **One connection per candle.** Connect, write and disconnect again, like Home Assistant does. While a phone is connected, Home Assistant can't reach that candle.
+- **The state is in the broadcast,** so showing all candles needs no connection.
+- **Home Assistant follows.** After the phone disconnects it reads the new state from the next broadcast, so both can be used next to each other.
+- **No pairing,** so nothing has to be set up, but anyone within range can do this.
 
 ## Build
 

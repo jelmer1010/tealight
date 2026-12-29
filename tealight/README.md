@@ -1,12 +1,12 @@
 # Tealight
 
-The size of a normal tealight: 39 mm wide and 43 mm high with its flame. It runs for about five weeks at 4 hours a day (estimate) and charges on a dock for 12, 6 or 3 candles.
+The size of a normal tealight: 39 mm wide and 43 mm high with its flame. It runs for about five weeks at 4 hours a day (estimate) and charges on a dock for 12, 6 or 3 candles. You control it over Bluetooth Low Energy (BLE).
 
 ![Assembled tealight](housing/pictures/candle.png)
 
 > **Designed and checked on the computer only.** Nothing has been built yet, see [what has not been checked](hardware/README.md#not-checked).
 
-A 36 mm board with a Bluetooth chip lies at the bottom, with a 500 mAh battery on top of it. The LED sits inside the printed flame. The contacts for the dock and the programmer are on the bottom of the board.
+A 36 mm board with a BLE chip lies at the bottom, with a 500 mAh battery on top of it. The LED sits inside the printed flame. The contacts for the dock and the programmer are on the bottom of the board.
 
 ![Tealight cut open](housing/pictures/cutaway.png)
 

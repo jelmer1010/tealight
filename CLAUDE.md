@@ -1,6 +1,6 @@
 # LED candles: working notes
 
-Two rechargeable LED candles for Home Assistant: `tealight/` (v3.0) and `dinner-candle/` (v1.0). Each folder has `hardware/`, `housing/` and `dock/`. `firmware/` and `home-assistant/` are shared. Read `docs/decisions.md` for the choices and reasons. `archive/` is finished: leave it unchanged unless asked.
+Two rechargeable LED candles, controlled over Bluetooth Low Energy (BLE) from Home Assistant: `tealight/` (v3.0) and `dinner-candle/` (v1.0). Each folder has `hardware/`, `housing/` and `dock/`. `firmware/` and `home-assistant/` are shared. Read `docs/decisions.md` for the choices and reasons. `archive/` is finished: leave it unchanged unless asked.
 
 ## Next steps (ask the owner which comes first)
 1. ERC and DRC are done (KiCad 9.0.2): only 6 known courtyard overlaps around the radio parts remain. Rerun both after every board change. The ANT to GND connection is intended (antenna).
@@ -10,6 +10,7 @@ Two rechargeable LED candles for Home Assistant: `tealight/` (v3.0) and `dinner-
 5. Try the Home Assistant link with real candles: `home-assistant/README.md`. It has only run against emulated ones.
 6. Order files, STL files, firmware and the integration for both candles are in the GitHub release v3.1.0. Make a new release after changes, see "Release".
 7. Dinner candle: print `sample` in two filaments and one shell, and measure a 14500 cell, before ordering boards.
+8. Later (owner's wish): direct control over BLE without Home Assistant. Keep the characteristics in `firmware/README.md` open and documented, and don't build anything that only works through Home Assistant.
 
 ## Rules
 - Goals: long runtime first, parts under €8 per candle, 1800 K and CRI 90 or higher.

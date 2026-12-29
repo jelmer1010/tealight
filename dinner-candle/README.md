@@ -1,6 +1,6 @@
 # Dinner candle
 
-A tall candle for a normal candlestick, in three shapes: straight, tapered and twisted. It has the same light, firmware and Home Assistant link as the [tealight](../tealight/README.md), runs 8 to 11 weeks at 4 hours a day (estimate) and charges on its own dock for up to 12.
+A tall candle for a normal candlestick, in three shapes: straight, tapered and twisted. It has the same light, firmware and control over Bluetooth Low Energy (BLE) as the [tealight](../tealight/README.md), runs 8 to 11 weeks at 4 hours a day (estimate) and charges on its own dock for up to 12.
 
 ![The three shapes in a candlestick](pictures/looks.png)
 

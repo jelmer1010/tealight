@@ -1,6 +1,8 @@
-# LED candles for Home Assistant
+# Rechargeable BLE candles
 
-Rechargeable LED candles with a warm 1800 K flame that you control from Home Assistant. There are two kinds. They share the same circuit, firmware and Home Assistant link, and each has its own charging dock.
+Rechargeable LED candles with a warm 1800 K flame, controlled over **Bluetooth Low Energy (BLE)**. You control them from Home Assistant. Direct control over BLE, without Home Assistant, is [planned](#control-over-ble).
+
+There are two kinds. They share the same circuit, firmware and Home Assistant link, and each has its own charging dock.
 
 | [Tealight](tealight/README.md) | [Dinner candle](dinner-candle/README.md) |
 |---|---|
@@ -26,7 +28,9 @@ Rechargeable LED candles with a warm 1800 K flame that you control from Home Ass
 ## Overview
 
 ```
- tealights and dinner candles  ~~Bluetooth~~  ESP32-C3 with ESPHome  ~~Wi-Fi~~  Home Assistant
+ tealights and dinner candles  ~~BLE~~  ESP32-C3 with ESPHome  ~~Wi-Fi~~  Home Assistant
+    |                     |
+    |                     ~~BLE~~  phone, without Home Assistant (planned)
     |
  charging docks, each on a USB-C charger
 ```
@@ -41,6 +45,15 @@ The candles have no buttons: they light up when you lift them off the dock and g
 |---|---|
 | ![Dinner candle cut open](dinner-candle/pictures/section.png) | ![Dock for 12 dinner candles](dinner-candle/pictures/dock.png) |
 
+## Control over BLE
+
+| Way | State |
+|---|---|
+| **Home Assistant** | Finished, not tried with real candles yet. An ESP32-C3 passes BLE on over Wi-Fi, so the candles only have to be near an ESP32: [guide](home-assistant/README.md) |
+| **Directly, for example from a phone** | Planned. The firmware already accepts a direct connection and its messages are [documented](firmware/README.md#direct-control-without-home-assistant). There is no app of our own yet |
+
+The candles use BLE because it runs about as long on one charge as the 433 MHz radio of the earlier version, and it works in both directions: a candle also reports its battery and whether it is on the dock.
+
 ## Goals
 
 | Goal | Where it stands |
@@ -49,6 +62,7 @@ The candles have no buttons: they light up when you lift them off the dock and g
 | Less than €8 in parts per candle | €5.53 and €6.43, without housing, shipping and VAT |
 | Light like a real flame: 1800 K, CRI 90 or higher | LED chosen for it, not measured yet |
 | Control from Home Assistant, at least 20 candles | Tested with 20 and 50 emulated candles |
+| Direct control over BLE, without Home Assistant | Planned, see [Control over BLE](#control-over-ble) |
 | Little radio traffic, also with 50 candles | One short message per candle per second |
 | Can be made at home | All parts on one side of the board, soldered on a small heater. The housings are 3D printed |
 | Cheap tools | Programming with a Raspberry Pi Pico of about €4 and a PCB clamp |
@@ -65,7 +79,7 @@ Everything you need is in the [latest release](https://github.com/jelmer1010/tea
 | `…-boards.zip` | Order files, parts lists and part positions for the boards of both candles and both docks |
 | `…-print.zip` | STL files of both candles and all docks |
 | `…-firmware.zip` | Candle firmware, the same for both, and the script that flashes it |
-| `…-home-assistant.zip` | Integration, and the script that makes the Bluetooth proxy |
+| `…-home-assistant.zip` | Integration, and the script that makes the BLE proxy |
 
 **You also need:** a small heater and solder paste, a 3D printer, a Raspberry Pi Pico, a 6-pin PCB clamp with 2.54 mm between the pins, and an ESP32-C3 board.
 
@@ -82,7 +96,7 @@ Choose a candle, build **one** with its dock first, and test them before you mak
 
    For the first board, follow the [first power-up steps](firmware/README.md#first-power-up).
 5. **Assemble the candle.** The steps for the tealight are at the top of [its housing model](tealight/housing/tealight_housing.scad), those for the dinner candle in [its guide](dinner-candle/README.md#building-it).
-6. **Make the Bluetooth proxy** with the ESP32-C3 on USB, in the folder of the Home Assistant package:
+6. **Make the BLE proxy** with the ESP32-C3 on USB, in the folder of the Home Assistant package:
 
    ```bash
    ./flash-proxy.sh
@@ -102,6 +116,7 @@ To change something and build it yourself: `firmware/setup.sh` installs the tool
 | Dock | Three sizes, checked by KiCad and script, not ordered or printed | One size, checked by KiCad and script, not ordered or printed |
 | Firmware | Finished, tested in an emulator, never run on a board | The same firmware |
 | Home Assistant link | Finished, tested with emulated candles, never used with real ones | The same link |
+| Direct control without Home Assistant | Planned. Ready in the firmware, no app yet | The same |
 
 ## Folders
 
@@ -109,7 +124,7 @@ To change something and build it yourself: `firmware/setup.sh` installs the tool
 |---|---|
 | [`tealight/`](tealight/README.md) | The tealight: `hardware/` (board), `housing/` and `dock/` |
 | [`dinner-candle/`](dinner-candle/README.md) | The dinner candle: `hardware/` (board), `housing/` and `dock/` |
-| [`firmware/`](firmware/README.md) | Bluetooth firmware for both candles, programming and the first power-up |
+| [`firmware/`](firmware/README.md) | BLE firmware for both candles, its messages, programming and the first power-up |
 | [`home-assistant/`](home-assistant/README.md) | Integration for both candles and the ESPHome file for the ESP32-C3 |
 | [`release/`](release/) | Script and texts for a release |
 | [`docs/`](docs/decisions.md) | Decisions, runtime and cost estimates, first design notes |

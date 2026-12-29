@@ -8,7 +8,7 @@ Goals: long runtime, under €8 in parts per candle, 1800 K light with CRI 90 or
 
 | Subject | Choice | Reason |
 |---|---|---|
-| Radio | Bluetooth LE | About the same runtime and cost as 433 MHz, but two-way |
+| Radio | Bluetooth Low Energy (BLE) | About the same runtime and cost as 433 MHz, but two-way |
 | Chip | EFR32BG22C112F352GM32 | Sleeps at very low current and includes the radio |
 | Power | TPS62740 step-down converter, 2.6 to 2.9 V | Longer runtime than the linear regulator in v2.5 |
 | Charger | TP4057 | Cheap and small. No charge LED on the candle |
@@ -34,7 +34,7 @@ Parts cost is €5.53 per candle, of which €0.80 for the board is an estimate.
 | Programmer | Raspberry Pi Pico, €2 to €4, or a DAPLink | A J-Link costs far more |
 | Programming contacts | Six in one row, 2.54 mm, for a cheap 6-pin PCB clamp | Owner's choice. One of them gives 5 V, so a bare board needs no battery. One stays empty, so a reversed clamp does no harm |
 | Level of the programmer | 4.7 kΩ in series and a double Schottky diode to the supply, on the board | 3.3 V is too much for the 2.6 V chip. Resistors to ground would draw about 55 µA all the time, through the pull-up inside the chip |
-| Updates | Only through the programming contacts | Updates over Bluetooth need room for a second copy |
+| Updates | Only through the programming contacts | Updates over BLE need room for a second copy |
 | LED brightness | Measured, then corrected with supply voltage and on-time | LEDs differ, and a lower supply saves battery |
 | Timing in sleep | The chip's own oscillator, corrected with the 38.4 MHz crystal | No extra crystal. 500 ppm is within what Bluetooth allows |
 
@@ -43,6 +43,7 @@ Parts cost is €5.53 per candle, of which €0.80 for the board is an estimate.
 | Subject | Choice | Reason |
 |---|---|---|
 | Where control lives | Our own Home Assistant integration, with standard ESPHome Bluetooth proxies | Owner's choice. The ESP32 needs no list of candles, and several ESP32s can share the work |
+| Direct control over BLE, without Home Assistant | Planned for later | Owner's wish. The firmware already accepts it, so the boards don't change. How is still open: an app, a web page or something else |
 | Number of candles | At least 20, tested with 50 | An ESP32-C3 has room for about 5 connections, so nobody stays connected |
 | Reading the state | From the broadcast | Costs no connection. One message holds everything |
 | Changing something | Connect, write, disconnect | A candle that listened for broadcasts itself would use far more current |
