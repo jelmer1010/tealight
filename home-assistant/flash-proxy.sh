@@ -31,5 +31,6 @@ if [ -z "$ESPHOME" ]; then
 	"$TOOLS/esphome/bin/python" -m pip install -q esphome==2026.12.3 || exit 1
 	ESPHOME=$TOOLS/esphome/bin/esphome
 fi
-"$ESPHOME" "${1:-run}" tealight-proxy.yaml || exit 1
-[ "${1:-run}" = run ] && echo "Home Assistant finds the proxy by itself. It asks for this key: $(sed -n 's/^api_key: "\(.*\)"/\1/p' secrets.yaml)"
+if [ "${1:-run}" = run ]; then set -- run --no-logs; fi # with logs it would never get to the last line
+"$ESPHOME" "$1" tealight-proxy.yaml "${@:2}" || exit 1
+[ "$1" != run ] || echo "Home Assistant finds the proxy by itself. It asks for this key: $(sed -n 's/^api_key: "\(.*\)"/\1/p' secrets.yaml)"

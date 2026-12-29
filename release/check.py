@@ -27,12 +27,14 @@ for z in glob.glob(O+'/*.zip'):
         if i.filename.endswith('.sh'): say(i.external_attr >> 16 & 0o111, i.filename, 'can be started after unpacking')
 # boards: all layers, outline, holes
 from gerbonara import LayerStack
-for n, w, h, parts in (('candle-board', 36, 36, 38), ('dock-board', 28, 96.8, 31)):
+for n, w, h in (('candle-board', 36, 36), ('dock-board', 28, 96.8)):
     s = LayerStack.open(one(f'*-boards/{n}/gerbers-{n}.zip')); (x0, y0), (x1, y1) = s.outline.bounding_box('mm') if s.outline else s.board_bounds('mm')
     need = [('top', 'copper'), ('bottom', 'copper'), ('top', 'mask'), ('bottom', 'mask'), ('top', 'silk'), ('bottom', 'silk'), ('top', 'paste')]; miss = [k for k in need if k not in s.graphic_layers or not s.graphic_layers[k].objects]
     holes = sum(len(d.objects) for d in s.drill_layers); say(not miss and abs(x1-x0-w) < .3 and abs(y1-y0-h) < .3 and holes > 20, f'{n}: {x1-x0:.1f} x {y1-y0:.1f} mm, {holes} holes, missing layers {miss}')
-    open(f'{O}/../{n}.svg', 'w').write(str(s.to_pretty_svg()))
-    p = list(csv.DictReader(open(one(f'*-boards/{n}/placement.csv')))); print('      parts in placement.csv:', len(p), ' '.join(r['Ref'] for r in p))
+    open(f'{O}/preview-{n}.svg', 'w').write(str(s.to_pretty_svg()))
+    p = list(csv.DictReader(open(one(f'*-boards/{n}/placement.csv')))); got = {r['Ref'] for r in p}
+    listed = {x for r in csv.DictReader(open(one(f'*-boards/{n}/parts.csv'))) for x in r['References'].split()}-{'BT1', 'LED1', 'PCB'}
+    say(got == listed, f'{n}: {len(got)} parts have a place, the same ones as in the parts list', *(got ^ listed))
 # Home Assistant
 m = json.load(open(one('*-home-assistant/custom_components/tealight/manifest.json'))); say(m['domain'] == 'tealight', 'integration', m['version'], 'with', sum('custom_components' in f for f in files), 'files')
 secret = [f for f in files if os.path.basename(f) in ('secrets.yaml', '.env')]+[f for f in files if not f.endswith(('.stl', '.zip')) and re.search(r'/home/\w+|@gmail|gh[op]_\w{20}', open(T+'/'+f, errors='ignore').read())]

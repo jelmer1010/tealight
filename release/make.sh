@@ -23,11 +23,12 @@ firmware_files() {
 	cp firmware/build/candle/zephyr/zephyr.hex "$d/tealight-firmware-$V.hex"; cp firmware/flash.sh "$d/"; cp release/firmware.md "$d/README.md"
 }
 # 3. boards: Gerbers and holes in one zip for the board maker, parts list, places of the parts
-board_files() { # <folder> <board file> <parts list> <paste layers>
+board_files() { # <folder> <board file> <parts list> <paste layers> <pads for wires, not parts>
 	d=$W/tealight-$V-boards/$1; g=$W/g-$1; mkdir -p "$d" "$g"
 	kicad-cli pcb export gerbers --subtract-soldermask -l "F.Cu,B.Cu,F.Mask,B.Mask,F.SilkS,B.SilkS,$4,Edge.Cuts" -o "$g/" "$2" > /dev/null &&
 		kicad-cli pcb export drill --excellon-separate-th -u mm -o "$g/" "$2" > /dev/null &&
-		kicad-cli pcb export pos --format csv --units mm --side both --use-drill-file-origin -o "$d/placement.csv" "$2" > /dev/null || return 1
+		kicad-cli pcb export pos --format csv --units mm --side both --use-drill-file-origin -o "$g/all.csv" "$2" > /dev/null || return 1
+	grep -vE "^\"?($5)\"?," "$g/all.csv" > "$d/placement.csv"; rm "$g/all.csv"
 	rm -f "$g"/*.gbrjob
 	pack "$d/gerbers-$1.zip" "$g" .; cp "$3" "$d/parts.csv"
 }
@@ -38,8 +39,8 @@ home_assistant_files() {
 }
 bad=0
 print_files & a=$!; firmware_files & b=$!
-board_files candle-board hardware/kicad/tealight.kicad_pcb hardware/tealight_v3.0_BOM.csv F.Paste || bad=1
-board_files dock-board dock/kicad/dock.kicad_pcb dock/dock_parts.csv F.Paste,B.Paste || bad=1
+board_files candle-board hardware/kicad/tealight.kicad_pcb hardware/tealight_v3.0_BOM.csv F.Paste "BT1|LED1" || bad=1
+board_files dock-board dock/kicad/dock.kicad_pcb dock/dock_parts.csv F.Paste,B.Paste "J7|J8|J9|J10" || bad=1
 cp release/boards.md "$W/tealight-$V-boards/README.md"
 home_assistant_files || bad=1
 wait $a || bad=1; wait $b || bad=1
