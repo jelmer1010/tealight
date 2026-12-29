@@ -30,4 +30,4 @@ A rechargeable LED candle for Home Assistant, the size of a normal tealight. It 
 - **Connect** an ESP32-C3 with USB: `./flash-proxy.sh`. Then copy the integration to Home Assistant and add the candles.
 - **Put the candle on the dock:** red is charging, green is full. Lift it, and it lights up.
 
-Each package has a guide inside. The [README](https://github.com/jelmerjan/tealight#quick-start) has the whole story.
+Each package has a guide inside. The [README](https://github.com/jelmer1010/tealight#quick-start) has the whole story.

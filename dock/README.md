@@ -46,7 +46,7 @@ Charging takes about 2.5 hours, and 80% is reached after 1.8 hours (calculated).
 
 ## Building it
 
-You need the parts in [`dock_parts.csv`](dock_parts.csv), which has a column for each size. The STL files and the order files for the board are in the [releases](https://github.com/jelmerjan/tealight/releases).
+You need the parts in [`dock_parts.csv`](dock_parts.csv), which has a column for each size. The STL files and the order files for the board are in the [releases](https://github.com/jelmer1010/tealight/releases).
 
 ![Top and bottom of the board](pictures/board.png)
 

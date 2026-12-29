@@ -45,7 +45,7 @@ The reasons behind the choices are in [`docs/decisions.md`](docs/decisions.md).
 
 ## Quick start
 
-Everything you need is in the [latest release](https://github.com/jelmerjan/tealight/releases), in four packages. Each has a short guide inside.
+Everything you need is in the [latest release](https://github.com/jelmer1010/tealight/releases), in four packages. Each has a short guide inside.
 
 | Package | Contents |
 |---|---|
