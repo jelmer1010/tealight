@@ -46,7 +46,7 @@ Current work is v3.0. `archive/` is finished: leave it unchanged unless asked.
 
 ## Housing scripts (`housing/tools/`)
 - Run them from that folder. `scad.py` is a small OpenSCAD reader made for this project, and it runs these checks. For rendering and STL export use OpenSCAD: `~/.local/share/tealight-tools/openscad/openscad` on the owner's PC.
-- `check.py` tests collisions, thin walls and overhangs and writes `shell.npy` and `flame.npy`. Add `dock` to test the index key. It takes several minutes. Run it on a copy of `housing/` in the background.
+- `check.py` tests collisions, thin walls and overhangs and writes `shell.npy` and `flame.npy`. Add `dock` to test the index key too. It takes two to three minutes: run it in the background.
 - Then: `check_insertion.py`, `render.py`, `label_pictures.py`.
 
 ## Dock (`dock/`)

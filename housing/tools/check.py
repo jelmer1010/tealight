@@ -23,6 +23,7 @@ def unsupported(v): # v[z] in print position, z up
             if x>m:m=x;w=k
             if x>.35:hz.append((round(k*st,1),round(float(x),2),round(float(new.sum()*st*st),1)))
     return m,w,hz
+def job_(j):return globals()['job'](j)
 if __name__=='__main__':
     g,E=scad.load('../tealight_housing.scad',part='none');M=lambda n:scad.module(E,n);v=lambda n:E.g('v',n)
     ax=grid([-20,-20,-.2],[20,20,15.6]);S=vox(M('shell'),ax);np.save('shell.npy',S)
@@ -51,13 +52,21 @@ if __name__=='__main__':
     inn=nd.binary_fill_holes(F.any(1).any(1));G=vox(M('flame_plug'),af);LD=scad.xf(M('led_and_wick'),(np.eye(3),np.array([0,0,-(v('body_h')+v('wick_gap'))])));LV=vox(LD,af);print('plug hits flame',int((F&G).sum()),'LED hits flame',int((F&LV).sum()),'wick hits plug',int((G&LV).sum()))
     import sys
     if 'dock' not in sys.argv:sys.exit()
-    # dock
+    # dock: the angles are tried on several processor cores
+    import multiprocessing as mp
     ad=grid([-22,-22,-.2],[22,22,8]);K=vox(M('dock_test'),ad);print('dock pieces',pieces(K)[:2],'overhang',unsupported(K[2:])[:2]);sh=M('shell');ft=2.4
-    def seat(a,dz):
-        c,s=math.cos(math.radians(a)),math.sin(math.radians(a));return vox(scad.xf(sh,(np.array([[c,-s,0],[s,c,0],[0,0,1]]),np.array([0,0,ft+dz+.001]))),[ad[0],ad[1],ad[2][24:60]])
-    K2=K[24:60];ok=[a for a in np.arange(-6,6.1,.5) if not (seat(a,0)&K2).any()];print('seats fully at angles',ok[0],'to',ok[-1]);
-    print('other angles that seat:',[a for a in range(8,353,4) if not (seat(a,0)&K2).any()]);
-    for a in(30,117,180):
+    K2=K[24:60];q=np.argwhere(K2);Q=np.c_[ad[0][q[:,2]],ad[1][q[:,1]],ad[2][24:60][q[:,0]]]  # only where the dock has material
+    near=np.arange(-6,6.1,.5);far=range(8,353,4)
+    def free(a,dz=0):
+        c,s=math.cos(math.radians(a)),math.sin(math.radians(a));g=scad.xf(sh,(np.array([[c,-s,0],[s,c,0],[0,0,1]]),np.array([0,0,ft+dz+.001])))
+        return not any(np.any(g(Q[i:i+200000])) for i in range(0,len(Q),200000))
+    def height(a):
         h=0
-        while (seat(a,h)&K2).any():h+=.1
-        print('turned',a,'deg: candle stays up at the key by %.1f mm'%h)
+        while not free(a,h):h+=.1
+        return h
+    def job(j):return free(j[1]) if j[0]=='free' else height(j[1])
+    globals()['job']=job;turned=(30,117,180);J=[('height',a) for a in turned]+[('free',a) for a in [*near,*far]]
+    with mp.get_context('fork').Pool(max(1,min(5,mp.cpu_count()-2))) as p:out=p.map(job_,J,chunksize=1)
+    fr=out[3:];ok=[a for a,f in zip(near,fr) if f];print('seats fully at angles',ok[0],'to',ok[-1])
+    print('other angles that seat:',[a for a,f in zip(far,fr[len(near):]) if f])
+    for a,h in zip(turned,out):print('turned',a,'deg: candle stays up at the key by %.1f mm'%h)
