@@ -6,9 +6,9 @@ Current work is v3.0. `archive/` is finished: leave it unchanged unless asked.
 ## Next steps (ask the owner which comes first)
 1. ERC and DRC are done (KiCad 9.0.2): only 6 known courtyard overlaps in the radio match remain. Rerun both after every board change. The ANT to GND connection is intended (antenna).
 2. Open `housing/tealight_housing.scad` in OpenSCAD, render it (F6), print `dock_test` and one shell.
-3. Write test firmware for the BGM220 Explorer Kit before ordering boards.
+3. Before ordering: measure the LED voltage at 5 mA, and decide on the antenna matching (`hardware/README.md`, "Not checked"). The firmware is written and goes straight onto the v3.0 board, without an Explorer Kit. It has never run on hardware.
 4. Design the charging dock. It shows the charge state from its own output current.
-5. Move the ESPHome controller (ESP32-C3) from 433 MHz to BLE.
+5. Move the ESPHome controller (ESP32-C3) from 433 MHz to BLE. The characteristics are in `firmware/README.md`.
 6. Make Gerbers, BOM and placement files for ordering.
 
 ## Rules
@@ -26,6 +26,15 @@ Current work is v3.0. `archive/` is finished: leave it unchanged unless asked.
 - KiCad joins wires only at their ends. `split()` in `sch.py` cuts them where parts connect; keep it after all drawing calls.
 - Keep via holes out of the dock contacts and programming pads: DRC doesn't check this, and solder can run through.
 - `route.py` and `finish.py` make a new routing. `finish.py <file>` overwrites `rt.json`.
+
+## Firmware (`firmware/`)
+- `setup.sh` installs the tools in `~/.local/share/tealight-tools`, `build.sh` builds, `tests/run.sh` runs all tests. Run the tests after every change, also after a change in `design.py`.
+- All decisions are made on the system work queue (`src/main.c`). There is no room for another stack: 98% of the memory is used.
+- The radio library takes 6.6 KB with malloc while it runs. `tests/check_radio_memory.py` guards that.
+- `bt_le_adv_stop()` leads to the `recycled` callback. Never start advertising from there without a real disconnect: it once looped forever and the chip never slept.
+- Only pins on ports A and B work with timers and interrupts in deep sleep. Ports C and D just keep their state.
+- Programming needs the RST pad too: in deep sleep the SWD connection is off.
+- Data sheets: use the one of the EFR32BG22**C112**, not the family sheet. The Silicon Labs site refuses automatic downloads, so ask the owner.
 
 ## Housing scripts (`housing/tools/`)
 - Run them from that folder. `scad.py` is a small OpenSCAD reader made for this project, because OpenSCAD was not available. With OpenSCAD installed, use that for rendering and STL export.

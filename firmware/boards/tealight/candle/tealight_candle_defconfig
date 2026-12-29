@@ -1,0 +1,18 @@
+CONFIG_ARM_MPU=y
+CONFIG_HW_STACK_PROTECTION=y
+CONFIG_GPIO=y
+CONFIG_REGULATOR=y
+CONFIG_PWM=y
+CONFIG_ADC=y
+CONFIG_WATCHDOG=y
+CONFIG_HWINFO=y
+CONFIG_PM=y
+CONFIG_PM_DEVICE=y
+# The radio libraries need the floating-point unit
+CONFIG_FPU=y
+# Keep the program out of the storage area at the end of the flash
+CONFIG_USE_DT_CODE_PARTITION=y
+# The radio library takes 6.6 KB from here when it starts: 6132 bytes of buffers plus
+# the connection and advertising tables. Reserved, so a build that doesn't fit fails
+# here and not on the board.
+CONFIG_COMMON_LIBC_MALLOC_ARENA_SIZE=7168

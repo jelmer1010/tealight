@@ -18,3 +18,6 @@ housing/tools/t.svg
 secrets.yaml
 .env
 .DS_Store
+
+# Firmware builds
+firmware/build/

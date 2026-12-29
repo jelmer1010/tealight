@@ -1,0 +1,52 @@
+/ {
+	chosen {
+		zephyr,bt-hci = &bt_hci_uart;
+		zephyr,flash-controller = &sim_flash;
+	};
+
+	/* Outside the normal memory, so saved settings survive a restart as on the board */
+	kept: memory@38300000 {
+		compatible = "zephyr,memory-region", "mmio-sram";
+		reg = <0x38300000 DT_SIZE_K(24)>;
+		zephyr,memory-region = "KEPT";
+	};
+
+	sim_flash: sim_flash {
+		compatible = "zephyr,sim-flash";
+		memory-region = <&kept>;
+		#address-cells = <1>;
+		#size-cells = <1>;
+		erase-value = <0xff>;
+
+		sim_flash0: flash@0 {
+			compatible = "soc-nv-flash";
+			reg = <0x0 DT_SIZE_K(24)>;
+			erase-block-size = <8192>;
+			write-block-size = <4>;
+
+			partitions {
+				compatible = "fixed-partitions";
+				#address-cells = <1>;
+				#size-cells = <1>;
+
+				storage_partition: partition@0 {
+					label = "storage";
+					reg = <0x0 DT_SIZE_K(24)>;
+				};
+			};
+		};
+	};
+};
+
+&uart1 {
+	status = "okay";
+
+	bt_hci_uart: bt_hci_uart {
+		compatible = "zephyr,bt-hci-uart";
+		status = "okay";
+	};
+};
+
+&ssram2_3 {
+	reg = <0x38000000 DT_SIZE_M(3)>;
+};

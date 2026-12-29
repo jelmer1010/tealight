@@ -10,7 +10,7 @@ Rechargeable LED candle for Home Assistant: a 36 mm round board, a 902030 batter
 |---|---|
 | Board v3.0 | Schematic and layout drawn, checked in KiCad 9.0.2 (ERC/DRC), not ordered |
 | Housing | OpenSCAD model finished, not yet opened in OpenSCAD or printed |
-| Candle firmware (BLE) | Not started |
+| Candle firmware (BLE) | Written and tested in an emulator, never run on a board |
 | ESPHome controller (BLE) | Not started. The v2.5 one uses 433 MHz |
 | Charging dock | Not started, only a test cup in the housing model |
 
@@ -21,6 +21,7 @@ Nothing has been tested on real hardware yet.
 | Folder | Contents |
 |---|---|
 | `hardware/` | v3.0 KiCad project, BOM, pictures, and the Python scripts that generate the board |
+| `firmware/` | Bluetooth firmware for the v3.0 board, with instructions for flashing and the first power-up |
 | `housing/` | OpenSCAD model, pictures and the scripts that check the fit |
 | `docs/` | Decisions, runtime and cost estimates, and the first design notes |
 | `archive/` | v2.5 (433 MHz, complete with firmware, controller and Gerbers) and the v2.4 board |

@@ -1,0 +1,158 @@
+/* LED tealight candle, board v3.0. Pins follow hardware/kicad/tealight.kicad_sch */
+/dts-v1/;
+#include <efr32bg22c112f352gm32.dtsi>
+#include <zephyr/dt-bindings/adc/silabs-adc.h>
+#include <zephyr/dt-bindings/pinctrl/silabs/xg22-pinctrl.h>
+#include <zephyr/dt-bindings/pwm/pwm.h>
+#include <zephyr/dt-bindings/regulator/silabs_dcdc.h>
+
+/ {
+	model = "LED tealight candle v3.0";
+	compatible = "tealight,candle";
+
+	chosen {
+		zephyr,bt-hci = &bt_hci_silabs;
+		zephyr,flash = &flash0;
+		zephyr,sram = &sram0;
+		zephyr,code-partition = &app_partition;
+	};
+
+	aliases {
+		watchdog0 = &wdog0;
+	};
+
+	zephyr,user {
+		dock-gpios = <&gpioa 4 GPIO_ACTIVE_HIGH>;	/* DOCK, half of the 5 V contact */
+		vsel-gpios = <&gpioc 0 GPIO_ACTIVE_HIGH>,	/* VSEL1, +0.1 V */
+			     <&gpioc 1 GPIO_ACTIVE_HIGH>;	/* VSEL2, +0.2 V */
+		pwms = <&letimer0_pwm 0 PWM_HZ(256) PWM_POLARITY_NORMAL>;	/* PWM, PA05 */
+		io-channels = <&adc0 0>, <&adc0 1>;
+		io-channel-names = "led", "battery";
+	};
+};
+
+&cpu0 {
+	clock-frequency = <38400000>;	/* the most the C112 is rated for */
+};
+
+/* 38.4 MHz crystal, 10 pF load. ctune is tuned on the first board. */
+&hfxo {
+	ctune = <140>;
+	precision = <50>;
+	status = "okay";
+};
+
+&sysclk {
+	clocks = <&hfxo>;
+};
+
+&em01grpaclk {
+	clocks = <&hfxo>;
+};
+
+&em01grpbclk {
+	clocks = <&hfxo>;
+};
+
+/* No 32 kHz crystal: the chip trims its own oscillator against the 38.4 MHz one. */
+&lfrco {
+	precision-mode;
+};
+
+&dcdc {
+	regulator-boot-on;
+	regulator-initial-mode = <SILABS_DCDC_MODE_BUCK>;
+	status = "okay";
+};
+
+&pinctrl {
+	letimer0_default: letimer0_default {
+		group0 {
+			pins = <LETIMER0_OUT0_PA5>;
+			drive-push-pull;
+			output-low;
+		};
+	};
+
+	iadc0_default: iadc0_default {
+		group0 {
+			silabs,analog-bus = <ABUS_CDEVEN0_IADC0>, <ABUS_CDODD0_IADC0>;
+		};
+	};
+};
+
+&letimer0 {
+	run-in-debug;
+	status = "okay";
+
+	letimer0_pwm: pwm {
+		pinctrl-0 = <&letimer0_default>;
+		pinctrl-names = "default";
+		status = "okay";
+	};
+};
+
+&adc0 {
+	pinctrl-0 = <&iadc0_default>;
+	pinctrl-names = "default";
+	#address-cells = <1>;
+	#size-cells = <0>;
+	status = "okay";
+
+	channel@0 {	/* ISENSE: LED current through R9, 22 ohm. Full scale 1.21 V = 55 mA */
+		reg = <0>;
+		zephyr,gain = "ADC_GAIN_1";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,vref-mv = <1210>;
+		zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+		zephyr,input-positive = <IADC_INPUT_PD0>;
+		zephyr,resolution = <12>;
+	};
+
+	channel@1 {	/* VBAT_S: half the battery voltage. Full scale 2.42 V = 4.84 V battery */
+		reg = <1>;
+		zephyr,gain = "ADC_GAIN_1_2";
+		zephyr,reference = "ADC_REF_INTERNAL";
+		zephyr,vref-mv = <1210>;
+		zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+		zephyr,input-positive = <IADC_INPUT_PC3>;
+		zephyr,resolution = <12>;
+	};
+};
+
+&gpio { status = "okay"; };
+&gpioa { status = "okay"; };
+&gpioc { status = "okay"; };
+&rtcc0 { status = "okay"; };
+&trng { status = "okay"; };
+&wdog0 { status = "okay"; };
+&hwinfo { status = "okay"; };
+&bt_hci_silabs { status = "okay"; };
+
+/* The C112 only has the 0 dBm amplifier. It runs from the 1.8 V of the chip's converter. */
+&radio {
+	pa-2p4ghz = "lp";
+	pa-initial-power-dbm = <0>;
+	pa-max-power-dbm = <0>;
+	pa-voltage-mv = <1800>;
+};
+
+&flash0 {
+	partitions {
+		ranges;
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		app_partition: partition@0 {
+			compatible = "zephyr,mapped-partition";
+			reg = <0x00000000 DT_SIZE_K(328)>;
+			label = "app";
+		};
+
+		storage_partition: partition@52000 {
+			compatible = "zephyr,mapped-partition";
+			reg = <0x00052000 DT_SIZE_K(24)>;
+			label = "storage";
+		};
+	};
+};

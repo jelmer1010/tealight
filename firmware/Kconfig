@@ -1,0 +1,30 @@
+config CANDLE_CHECK_SECONDS
+	int "Seconds between checks of battery and LED"
+	range 1 40
+	default 15
+	help
+	  Also feeds the watchdog, which waits 60 s.
+
+config CANDLE_SAVE_SECONDS
+	int "Seconds after the last change before settings are saved"
+	default 20
+	help
+	  Spares the flash while someone moves a slider.
+
+config CANDLE_FAST_SECONDS
+	int "Seconds of fast advertising after a start or a lost connection"
+	default 30
+	help
+	  Easy to find first, then once per second to save the battery.
+
+# Start values for the emulator, see tests/run.sh
+config SIM_START_DOCKED
+	bool "Start on the dock"
+	depends on !BOARD_TEALIGHT_CANDLE
+
+config SIM_BATTERY_MV
+	int "Battery voltage at the start"
+	default 3900
+	depends on !BOARD_TEALIGHT_CANDLE
+
+source "Kconfig.zephyr"

@@ -1,0 +1,3 @@
+# The chip on the board. Zephyr knows its siblings (C222, C224) but not the C112.
+socs:
+  - name: efr32bg22c112f352gm32

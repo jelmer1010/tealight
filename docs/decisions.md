@@ -19,6 +19,18 @@ Goals: long runtime, under €8 in parts per candle, 1800 K light with CRI 90 or
 
 Parts cost is €5.47 per candle, of which €0.80 for the board is an estimate. Shell, wire, shipping and VAT are not included.
 
+## Firmware (29 December 2026)
+
+| Subject | Choice | Reason |
+|---|---|---|
+| Base | Zephyr 4.5.1 with the Silicon Labs radio library | Open source, and it builds and tests from the command line |
+| First test | On the v3.0 board itself, no Explorer Kit | Owner's choice. Flash codes and a status message help to find faults |
+| Leaving the dock | Always lights the flame | Lifting is the only switch the candle has. v2.5 kept on or off |
+| Security | No pairing | A candle on a table. Anyone in range can control it |
+| Updates | Only through the programming pads | Updates over Bluetooth need room for a second copy |
+| LED brightness | Measured, then corrected with supply voltage and on-time | LEDs differ, and a lower supply saves battery |
+| Timing in sleep | The chip's own oscillator, corrected with the 38.4 MHz crystal | No extra crystal. 500 ppm is within what Bluetooth allows |
+
 ## Radio options compared
 
 Estimates at 4 hours a day, 90% brightness and 400 to 450 mAh usable. The scripts are in `estimates/`.

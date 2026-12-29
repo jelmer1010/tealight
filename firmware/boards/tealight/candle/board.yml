@@ -1,0 +1,6 @@
+board:
+  name: tealight_candle
+  full_name: LED tealight candle, board v3.0
+  vendor: tealight
+  socs:
+    - name: efr32bg22c112f352gm32
