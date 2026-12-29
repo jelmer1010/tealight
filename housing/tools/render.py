@@ -12,13 +12,13 @@ S=np.load('shell.npy');V[:len(S)][S]=1
 F=np.load('flame.npy');fz=v('body_h')+v('wick_gap');k0=int(round((fz)/st)); # flame grid starts at -0.2
 V[k0:k0+len(F),140:260,140:260][F]=2
 P=vox(M('flame_plug'),0,1.2,6);V[k0+2:k0+2+len(P),140:260,140:260][P]=3
-for n,m,z1 in(('board',4,3),('board_components',5,4),('battery',6,14),('led_and_wick',7,29)):
+for n,m,z1 in(('board',4,3),('board_components',5,4),('battery',6,14),('led_and_wick',7,29),('candle_washer',10,2)):
     o=vox(M(n),-.2,z1);V[:len(o)][o&(V[:len(o)]==0)]=m
 kl=int(round((fz+1.2+.2)/st));V[kl:][V[kl:]==7]=9
 X=np.arange(-20+st/2,20,st);YY,XX=np.meshgrid(X,X,indexing='ij');kb=int(round((v('rim')+.2)/st))
 for x,y,d,l in[*[(*c,0) for c in v('contacts')],*v('prog_pads')]:
     q=(np.hypot(XX-x,np.maximum(abs(YY-y)-l/2,0))<d/2);V[kb][q&(V[kb]==4)]=8
-COL=np.array([[0,0,0],[.93,.915,.88],[1.0,.72,.34],[.93,.9,.84],[.07,.36,.24],[.2,.2,.21],[.72,.74,.77],[.1,.1,.1],[.93,.74,.34],[1.0,.93,.62]],np.float32)
+COL=np.array([[0,0,0],[.93,.915,.88],[1.0,.72,.34],[.93,.9,.84],[.07,.36,.24],[.2,.2,.21],[.72,.74,.77],[.1,.1,.1],[.93,.74,.34],[1.0,.93,.62],[.74,.75,.77]],np.float32)
 def render(cam,look,W,H,fov=24,clip=None,glow=1,bg=(.955,.95,.94),floor=True,light=(-.45,-.55,.8)):
     A=V.copy()
     if clip is not None:A[clip]=0
@@ -54,7 +54,7 @@ def render(cam,look,W,H,fov=24,clip=None,glow=1,bg=(.955,.95,.94),floor=True,lig
         ao=np.clip(1.12-1.1*samp(amb,Q+N*1.4,2),.25,1);df=np.clip(N@L1,0,1)*(1-.8*sh);sky=.5+.5*N[:,2]*np.sign(L1[2])
         c=COL[m]*(.27*ao[:,None]+.25*(sky*ao)[:,None]+.50*df[:,None])
         l=fl-Q;dl=np.linalg.norm(l,axis=1);wm=np.clip((l*N).sum(1)/dl,0,1)*np.exp(-dl/9)*1.0*glow;c+=(COL[m]*np.array([1.0,.55,.18]))*wm[:,None]*(m!=2)[:,None]
-        H_=L1-D[hit];H_/=np.linalg.norm(H_,axis=1)[:,None];sp=np.clip((N*H_).sum(1),0,1)**40*(1-sh);c+=sp[:,None]*np.where(np.isin(m,(6,8)),.35,.08)[:,None]
+        H_=L1-D[hit];H_/=np.linalg.norm(H_,axis=1)[:,None];sp=np.clip((N*H_).sum(1),0,1)**40*(1-sh);c+=sp[:,None]*np.where(np.isin(m,(6,8,10)),.35,.08)[:,None]
         q=m==2
         if q.any():
             zz=(Q[q,2]-fz)/v('flame_h');fr=np.abs((N[q]*D[hit][q]).sum(1));core=(.35+.65*fr)

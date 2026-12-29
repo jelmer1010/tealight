@@ -14,6 +14,7 @@ Open `kicad/tealight.kicad_pro` in KiCad 8 or newer.
 - Small row, left to right: empty, RST, CLK, DIO, GND, 5V (2.54 mm apart, each 1.9 x 3 mm). It fits a 6-pin PCB clamp with spring pins. A Raspberry Pi Pico or DAPLink connects directly, see `../firmware/README.md`.
 - The empty contact is there on purpose: with the clamp on backwards, the 5 V lands on it.
 - To measure the supply (VDD), use the + pad of the LED.
+- The printed ring is the place for a steel washer, M3 wide (DIN 9021, 9 x 0.8 mm). The magnet in the dock pulls on it.
 
 ## Programming circuit
 The programmer gives 3.3 V, but the chip runs at 2.6 V at first and its pins may get at most 0.3 V more. R10 and R11 (4.7 kΩ) limit the current to about 0.12 mA and D1 passes that on to the supply. At that current D1 drops at most 0.24 V according to its data sheet. Plain resistors to ground would also work, but they would drain the battery: the chip holds DIO high all the time.
@@ -23,7 +24,8 @@ The programmer gives 3.3 V, but the chip runs at 2.6 V at first and its pins may
    C15 has no printed label, there is no room. It is the middle one of the three small capacitors right above the chip, between C14 and C12.
 2. Program the board now, with the clamp on the bare edge.
 3. Solder the LED wires, then the battery wires last. Mind + and -.
-4. Insulate the battery from the parts. Keep the battery and wires out of the antenna strip.
+4. Glue the steel washer in the printed ring on the bottom. Stainless ones are often not magnetic. The board under it has only the green solder mask as insulation, so use a glue or tape that covers the whole ring.
+5. Insulate the battery from the parts. Keep the battery and wires out of the antenna strip.
 
 ## Checked
 - 142 schematic pins against 142 board pads: no differences. No open nets and no unwanted shorts.

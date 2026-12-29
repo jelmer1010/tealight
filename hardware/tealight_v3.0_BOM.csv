@@ -24,4 +24,5 @@ BT1,1,LiPo 500 mAh,on wires,902030 500mAh with PCM,"902030 LiPo with protection,
 LED1,1,1800K CRI90,on wires,L128-1890HA35000B1,Flame LED on wires: 1=+ 2=-,Mouser,997-L1281890HA35B1,0.196,GBP,listed 1+,0.225,fit
 D1,1,BAT54C,SOT-23,BAT54C,"Double Schottky diode, common cathode",LCSC,C2828464,0.0118,USD,listed 50+,0.010,fit
 PCB,1,"36 mm, 2 layers, 0.8 mm, ENIG",,,,PCB maker,,0.8,EUR,estimate,0.800,
-,,,,,"Total without shell, wire, shipping, VAT and minimum quantities. USD 0.86, GBP 1.15 to EUR.",,,,,,5.53,
+Washer,1,"M3, 9 x 0.8 mm",DIN 9021,,"Steel, on the bottom, for the magnet in the dock",DIY shop,,0.02,EUR,estimate,0.020,
+,,,,,"Total without shell, wire, shipping, VAT and minimum quantities. USD 0.86, GBP 1.15 to EUR.",,,,,,5.55,

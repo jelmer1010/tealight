@@ -8,7 +8,8 @@
 //
 // Assembly:
 //  1. Push the LED wires through the plug and through the top of the shell, from above.
-//  2. Solder the wires to the board. Leave them long enough to fold flat above the battery.
+//  2. Stick the steel washer under the board, in the printed ring. The magnet in the dock pulls on it.
+//     Solder the LED wires to the board. Leave them long enough to fold flat above the battery.
 //  3. Tape over the parts on the board, put the battery on it, wires in the groove under the top.
 //  4. Line up the notch in the board with the key in the shell and press until it clicks.
 //  5. Push the flame over the LED and the plug. A tiny drop of glue holds it.
@@ -30,6 +31,8 @@ parts_h = 1.9;     // tallest part is 1.45 mm, the rest is for insulation
 notch_w = 2.0;     // notch in the board edge
 notch_l = 1.5;
 board_play = 0.05; // gap above the board
+washer = [9, 3.2, 0.8];  // wide M3 steel washer (DIN 9021) under the board: outside, hole, thickness
+washer_y = 1.8;
 snap_bite = 0.25;  // how far the snaps reach under the board edge
 
 /* [Battery] */
@@ -77,6 +80,7 @@ prog_pads = [for (i = [0 : 5]) [2.54 * i - 6.35, -13.5, 1.9, 1.1]]; // 5V, GND, 
 // ---- checks
 diag = norm([batt_l / 2, batt_w / 2]);
 assert(diag + 0.1 <= Ri, str("Battery does not fit. Set outer_d to at least ", 2 * (diag + 0.1 + wall)));
+assert(washer[2] + 0.1 <= rim, "Washer sticks out below the rim");
 assert(Ri >= Rp + 0.15, "Board does not fit: increase outer_d");
 echo(body_height = body_h, total_height = body_h + wick_gap + flame_h);
 echo(longest_battery_at_this_width = 2 * sqrt(pow(Ri - 0.1, 2) - pow(batt_w / 2, 2)));
@@ -209,7 +213,7 @@ board_parts = [ // x, y, length, width, height
     [-11.2,6.3,1.6,0.8,0.9], [-8.5,6.3,1,0.5,0.55], [-6.15,5.7,1,0.5,0.55], [1,4,3.2,2.5,0.9], [-4.6,6.15,0.5,1,0.55],
     [-5.85,6.95,1,0.5,0.55], [-4.6,7.75,0.5,1,0.55], [-4.6,9.35,0.5,1,0.55], [12.5,-4.6,0.8,1.6,0.9], [12.5,-1.2,0.8,1.6,0.9],
     [5.6,3.8,1,0.5,0.55], [-14.9,-1.3,0.8,1.6,0.9], [-14.9,2,0.8,1.6,0.9], [9.4,-9.9,2.9,2.5,1.12], [12.7,-8.3,1.6,0.8,0.9],
-    [6.1,-9.4,1.6,0.8,0.9]];
+    [6.1,-9.4,1.6,0.8,0.9], [0,-7.3,2.9,2.5,1.12], [-1.7,-10,1.6,0.8,0.9], [1.7,-10,1.6,0.8,0.9]];
 module board() {
     translate([0, 0, rim]) difference() {
         cylinder(d = pcb_d, h = pcb_t);
@@ -220,6 +224,12 @@ module board() {
 module board_components() {
     for (p = board_parts) translate([p[0] - p[2] / 2, p[1] - p[3] / 2, z_top]) cube([p[2], p[3], p[4]]);
     for (x = [-7.8, -5, 5, 7.8]) translate([x - 1, -15.1, z_top]) cube([2, 2.2, 1.5]); // soldered wires
+}
+module candle_washer() {
+    translate([0, washer_y, rim - 0.1 - washer[2]]) difference() {
+        cylinder(d = washer[0], h = washer[2]);
+        translate([0, 0, -1]) cylinder(d = washer[1], h = washer[2] + 2);
+    }
 }
 module battery() { translate([-batt_l / 2, -batt_w / 2, z_batt]) cube([batt_l, batt_w, batt_t]); }
 module led_and_wick() {
@@ -232,6 +242,7 @@ module assembly() {
     translate([0, 0, body_h + wick_gap]) { color("orange", 0.8) flame(); color("white") flame_plug(); }
     if (show_inside) {
         color("darkgreen") board();
+        color("lightgray") candle_washer();
         color("dimgray") board_components();
         color("silver") battery();
         color("black") led_and_wick();

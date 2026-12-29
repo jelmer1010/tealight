@@ -18,7 +18,7 @@ for (v,fp,d),rs in g.items():
     assert s,rs
     e=s[2]*fx[s[3]]*len(rs);tot+=e;n+=len(rs);rows.append([' '.join(rs),len(rs),v,{'WIRE2':'on wires'}.get(fp,fp),p[4],p[3],s[0],s[1],s[2],s[3],s[4],'%.3f'%e,'fit'])
 tot+=.80;rows.append(['PCB',1,'36 mm, 2 layers, 0.8 mm, ENIG','','','','PCB maker','',.80,'EUR','estimate','0.800',''])
-rows.append(['','','','','','Total without shell, wire, shipping, VAT and minimum quantities. USD 0.86, GBP 1.15 to EUR.','','','','','','%.2f'%tot,''])
+tot+=.02;rows.append(['Washer',1,'M3, 9 x 0.8 mm','DIN 9021','','Steel, on the bottom, for the magnet in the dock','DIY shop','',.02,'EUR','estimate','0.020','']);rows.append(['','','','','','Total without shell, wire, shipping, VAT and minimum quantities. USD 0.86, GBP 1.15 to EUR.','','','','','','%.2f'%tot,''])
 with open('../tealight_v3.0_BOM.csv','w',newline='') as f:
     w=csv.writer(f);w.writerow(['References','Qty','Value','Package','Manufacturer part','Description','Supplier','Order number','Unit price','Currency','Price basis','EUR per candle','Fit']);w.writerows(rows)
 print('total EUR %.2f'%tot,'parts',n,'lines',len(g))
