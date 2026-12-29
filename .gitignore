@@ -33,3 +33,9 @@ dock/calc/copper.json
 
 # Files of a release
 release/out/
+
+# Dinner candle: made by the scripts
+dinner-candle/generator/route_*.json
+dinner-candle/generator/stuck.json
+dinner-candle/generator/fill.json
+dinner-candle/generator/*.svg
