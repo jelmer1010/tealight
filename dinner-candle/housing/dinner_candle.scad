@@ -75,7 +75,8 @@ module outside() { // solid candle above the foot
 module front(w, d, z0, z1, r) { translate([-w / 2, -r - 1, z0]) cube([w, d + 1, z1 - z0]); } // block at the front, from r + 1 to r - d
 
 // ---- shell: the part in the foot, a cone that centres it on the foot, and the candle
-module spigot() rotate_extrude() polygon([[0, z_shell], [Rs - 0.3, z_shell], [Rs, z_shell + 0.3], [Rs, foot_h - (Rf - Rs)], [Rf, foot_h], [Rf, foot_h + e], [0, foot_h + e]]);
+rj = Rf - 0.02;                    // a hair inside the candle above it: two circles of the same size leave slivers in the STL file
+module spigot() rotate_extrude() polygon([[0, z_shell], [Rs - 0.3, z_shell], [Rs, z_shell + 0.3], [Rs, foot_h - (rj - Rs) - 0.02], [rj, foot_h - 0.02], [rj, foot_h + e], [0, foot_h + e]]);
 module shell() difference() {
     union() { spigot(); outside(); }
     translate([0, 0, z_shell - 1]) cylinder(r = Rb, h = z_cone - z_shell + 1);
